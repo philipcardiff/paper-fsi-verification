@@ -1,0 +1,679 @@
+[33mcommit 4a6c5d9262d579cf9a96241de3eb60102b22745f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mAnsysResults[m[33m, [m[1;31morigin/AnsysResults[m[33m)[m
+Author: Emad Tandis <emadtandis64@gmail.com>
+Date:   Wed Nov 4 16:40:26 2026 +0000
+
+    comsol - cavityFlexibleBottom results - update force calculation based on deformed frame
+
+[33mcommit 4f8a5824dfffdf18694fa90e1ffdb6b0459514b1[m
+Author: Emad Tandis <emadtandis64@gmail.com>
+Date:   Mon Nov 2 12:46:25 2026 +0000
+
+    update comsol results with higher digits
+
+[33mcommit 551e91e114c1a95863c3052d3df3d2b8c4b59d76[m
+Author: Emad Tandis <emadtandis64@gmail.com>
+Date:   Fri Oct 23 12:54:52 2026 +0100
+
+    comsol - cavityFlexibleBottom results - steadyState
+
+[33mcommit fe69944e54f9ea63dd497c720a56cfb82df58cf3[m
+Author: Emad Tandis <emadtandis64@gmail.com>
+Date:   Tue Oct 20 15:32:39 2026 +0100
+
+    adding mesh size 0.0125 for cavityBottomFlexible
+
+[33mcommit 3d5ccd4e79eb277e46825ddffdfd0a40d7ea3a25[m
+Author: Emad Tandis <emadtandis64@gmail.com>
+Date:   Sun Oct 18 12:46:03 2026 +0100
+
+    cavityFlaxibleBottom- Ansys results updated
+
+[33mcommit 3b4d1780bbe59d4473585da1bb929689944dd5aa[m
+Author: Emad Tandis <emadtandis64@gmail.com>
+Date:   Sun Oct 18 10:15:34 2026 +0100
+
+    cavityFlaxibleBottom- Ansys results updated
+
+[33mcommit 7f1120989ea856e1007943a61a7b8a6bc31e8f9d[m
+Author: Emad Tandis <tandise@aston.ac.uk>
+Date:   Sun Oct 18 10:09:19 2026 +0100
+
+    Ansys result-cavityFlexibleBotton-Updated
+
+[33mcommit d0913caaeeef2ae888f10190c84b241d87ad5ead[m
+Author: Emad Tandis <emadtandis64@gmail.com>
+Date:   Thu Oct 15 13:29:47 2026 +0100
+
+    Add ANSYS mesh sensitivity results for cavityFlexibleBottom
+
+[33mcommit e543cfa4b199ad0a78a298328ad6b488d99dd8f7[m
+Author: Emad Tandis <emadtandis64@gmail.com>
+Date:   Tue Oct 13 14:36:26 2026 +0100
+
+    cavityFlexibleBottom-Dx0.05
+
+[33mcommit 821e5d5cf67f873e4c42bb1dca43e5a01fc8ca68[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m
+Merge: 7f302de f16058f
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sun Oct 11 16:08:16 2026 +0100
+
+    Merge pull request #5 from philipcardiff/manuscript/evidence-update-2026-10
+    
+    Manuscript: update to the October 2026 verification evidence
+
+[33mcommit f16058fa3fc2203734588079514373d3d8f3a40f[m[33m ([m[1;31morigin/manuscript/evidence-update-2026-10[m[33m)[m
+Merge: fe259c5 7f302de
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sun Oct 11 11:56:32 2026 +0100
+
+    Merge remote-tracking branch 'origin/main' into manuscript/evidence-update-2026-10
+
+[33mcommit 7f302dede3140d23f7fd51184cbebad49d5ee12a[m
+Merge: 87561bf 038503b
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sun Oct 11 11:55:53 2026 +0100
+
+    Merge pull request #4 from philipcardiff/evidence/hronturek-fsi3-4x
+    
+    Hron–Turek FSI3: 4x verification findings
+
+[33mcommit 87561bfb8e0a3763ec8d3d199f789d1f0b97de46[m
+Merge: 9fd6cd8 30ec6cf
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sun Oct 11 11:55:39 2026 +0100
+
+    Merge pull request #3 from philipcardiff/evidence/3dtube-level3
+    
+    3dTube: level-3 verification findings
+
+[33mcommit 9fd6cd8c2e7c1c2eebe1d8c5f87a6b02a11c45e2[m
+Merge: 5938e09 0b08caa
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sun Oct 11 11:55:23 2026 +0100
+
+    Merge pull request #1 from philipcardiff/womersley-temporal-diagnosis
+    
+    womersleyTube: report the diagnosed and corrected temporal order
+
+[33mcommit fe259c5e5b5b70da0749843f3f470a168fc228e8[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sun Oct 11 09:19:33 2026 +0100
+
+    Hron-Turek: update the diagnosis to the mesh-creep, wall-pressure and limiter findings
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 038503bbdf07bd4148efcc6941733f2a05111732[m[33m ([m[1;31morigin/evidence/hronturek-fsi3-4x[m[33m)[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sun Oct 11 09:18:46 2026 +0100
+
+    paper-data: section 18 (PR #546 exposure, energy balance) and section 19 (later fluid-side findings)
+    
+    Section 18 is the energy-balance section previously numbered 16 on
+    evidence/hronturek-energy-balance, renumbered after this branch's
+    sections 16-17.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit d9ce9fcfabb2ee798fe6af70b9628a0f85fe7ea1[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat Oct 10 17:28:46 2026 +0100
+
+    paper-data: add section 17 (wall-pressure condition on the replay, 1x and 2x)
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+[33mcommit f2c0bac6365a690710b2280c91bee1d64a059b64[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sat Oct 10 15:43:55 2026 +0100
+
+    Hron-Turek: singularity hypothesis rejected by surface localisation of the in-phase load
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 3187f517da76c97b9836b9fe1ffdbb8660a68e9e[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sat Oct 10 15:08:18 2026 +0100
+
+    Hessenthaler: record the completed PR #546 A/B check
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 51c55554048488a927b514b5bed9e32cbbb8fc54[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sat Oct 10 15:07:41 2026 +0100
+
+    paper-data: change log of the October 2026 manuscript update
+    
+    List every changed claim (old -> new) with its evidence source, the
+    remaining TODOs, and the evidence conflicts that need a decision.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 227374daf5859fafcf34519178937c1ef53bd65a[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sat Oct 10 15:06:14 2026 +0100
+
+    Cleanup: unsupported extrapolations, in-progress rows, versions and platforms
+    
+    Remove the blobInTreacle Richardson value (0.12026 m from a super-nominal
+    order 2.4), the mokLidDrivenCavity limit (0.285 m) and the
+    cavityFlexibleBottom second-order claim (one triple, level 4 diverged);
+    report these as observed self-convergence behaviour only. Update the
+    beamInCrossFlow and Hessenthaler rows of the overview, order, QoI,
+    published-value, cost and tier tables to 'in progress', replace the
+    beamInCrossFlow near-wall hypothesis in the cross-benchmark text, add the
+    convergence test and toolchain to the reporting requirements, and replace
+    the stale version/platform statement (3dTube levels 1-2 v2512 confirmed on
+    v2412, level 3 v2412; Hron-Turek FSI3 v2512).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit bdf217208e52840c39259478557e7cb83a614005[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sat Oct 10 15:04:46 2026 +0100
+
+    Methodology and iterative error: convergence-test finding, toolchain, limit-cycle lesson; beam and Hessenthaler in progress
+    
+    Add the Hessenthaler convergence-test finding (solids4foam issue #552,
+    verification/hessenthaler-phaseI 9f33c42a2) to the iterative-error
+    methodology and the cross-benchmark discussion: the legacy min(r1, r2)
+    test accepts unconverged steps in quasi-steady phases (after 1 s every
+    step accepted with r1 > 1e-4, median ~6.8e-2; tip creep +0.003-0.005 mm/s;
+    strict max(r1, r2) plateau flat to +-0.0002 mm; restarts retain history),
+    and a steadiness check on the QoI cannot detect it. Add the FSI3 force-noise
+    tolerance evidence. Add a 'code, build and platform' paragraph and a
+    'defects exposed by verification' subsection (toolchain in the
+    verification matrix), and the coupled limit-cycle lesson (disagrees vs not
+    yet resolved). Mark beamInCrossFlow and Hessenthaler as in progress with no
+    invented results: cite Richter (2012) for the beam values, withdraw the
+    comparison against the non-matching earlier problem definition, and keep
+    Hessenthaler primarily validation with a separate verification campaign.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 42120729865d9c93cc1bf5c3d4ea29ca1f18344e[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sat Oct 10 15:02:23 2026 +0100
+
+    Hron-Turek: FSI3 three-level results, reference uncertainty and component diagnosis
+    
+    Replace the two-level FSI3 apparent orders (2.6-3.8, artefacts of a sequence
+    crossing the reference) and the stale 'within 1.2-3.1%' / '~1%' statements
+    with the 1x/2x/4x study (evidence/hronturek-fsi3-4x): u_x mean
+    -2.232/-2.788/-3.085 mm, u_y amplitude 29.85/34.18/36.23 mm, observed
+    orders ~0.9-1.1, Featflow level 3->4 changes of 1.6-4.5% (reference
+    uncertain by 3-5% in u_x and force amplitudes). Add the component
+    diagnosis: CSM2/CSM3 solid approaching second order, solid refinement ~5%
+    of the u_y change (section 12's claim retracted in section 13), rigid CFD3
+    within 0.05-0.16% of Featflow, no PR #546 effect, and replayed-motion Q_in
+    converging at order 1.1-1.3 under every valid fluid treatment (the
+    withdrawn 'gcl' variant is not cited); u_x mean ~A^2, so not independent.
+    The geometric-singularity explanation is stated as a hypothesis. Split the
+    FSI2 two-level errors into their own table; update the suite, order, QoI,
+    published-value, cost and tier tables.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 20a0e21144c57b98f4e2a59d3d8a09664ff0c3ba[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sat Oct 10 14:59:43 2026 +0100
+
+    3dTube: corrected three-level results, the two solids4foam defects, time-integration explanation
+    
+    Replace the superseded two-level 3dTube numbers with the corrected
+    three-level study (evidence/3dtube-level3, section 12.6): u_r,max
+    0.15978/0.15946/0.15851 mm with growing changes (no order, spatial
+    convergence not established), u_z,min order 0.87, arrival-time order 0.72,
+    temporal error 0.1-0.2% on the fine levels. Describe the -O3 tmp-reuse
+    aliasing defect in the wall viscous force and the scale-dependent
+    barycentric degeneracy in the point transfer, both fixed in solids4foam
+    PR #546 (with ~15 further sites fixed by its audit). Restate the literature
+    discrepancy as a time-integration effect (implicit Euler reproduces
+    92-115% of the gap; Eken's fluid is finite volume). Update the 3dTube rows
+    of the overview, order, QoI, published-value, cost and suite tables.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 3935d96c330adc09bcadf96e5dbd820de1bd4aaa[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sat Oct 10 14:58:08 2026 +0100
+
+    Front matter and method: partitioned solids4foam framework, not the quasi-monolithic solver
+    
+    Rewrite the title, abstract, keywords, introduction and contribution list
+    around the verification thesis (benchmark problems vs benchmark solutions,
+    reference categories A/B/C/C-weak) and around the partitioned procedures
+    that produced every result. Replace the quasi-monolithic numerical-methods
+    section by a concise description of the pimpleFluid ALE fluid, mesh motion,
+    the standard and high-order finite volume solids, interface transfer,
+    Dirichlet-Neumann (fixed relaxation, Aitken, IQN-ILS) and Robin-Neumann
+    coupling, the coupling convergence test (min/max of r1, r2) and the
+    toolchain. The old section is preserved outside the build in
+    sectionNumericalModelQuasiMonolithic.tex. Fix the Robin citation
+    (Tukovic2018b, not the beam paper Tukovic2019).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 49f51ef76d17c6e10bd528c31887e8fcd7489ed7[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat Oct 10 03:14:05 2026 +0100
+
+    paper-data: add section 16 (fluid-only replay of the coupled FSI3 trajectory) and data
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+[33mcommit c2c1510b4b770dbedfedd82ae4993f04036ac70f[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Fri Oct 9 00:35:58 2026 +0100
+
+    paper-data: add section 15 (prescribed-motion fluid-only ALE test) and data
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+[33mcommit 004582b9457601c3e1322110cf97cd08f5689d17[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Thu Oct 8 03:38:23 2026 +0100
+
+    paper-data: add section 14 (CFD3 fluid-only convergence diagnosis) and CFD3 data
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+[33mcommit 0dbc4670af05c0dd7ec496b6e83f249dacb05dc8[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Wed Oct 7 18:49:33 2026 +0100
+
+    Hron-Turek FSI3: solid-only refinement at fixed fluid 2x (section 13)
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+[33mcommit 30ec6cf22db4b51e0663af4c9cb7002e57d0f33c[m[33m ([m[1;31morigin/evidence/3dtube-level3[m[33m)[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Tue Oct 6 22:41:19 2026 +0100
+
+    3dTube findings: provenance of the fixes; small-dt instability rerun
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 2b4b954369089738f302e875f7ed132facc09d62[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Tue Oct 6 22:41:02 2026 +0100
+
+    3dTube: cross-platform u_z investigation; corrected three-level results
+    
+    Adds Section 12: the u_z,min platform split was two solids4foam defects
+    (tmp aliasing miscompiled at -O3 in the fluid wall viscous force;
+    degenerate barycentric weights in the FSI point transfer on levels 2-3),
+    both fixed. Sections 1-11 are marked superseded where they give numbers or
+    convergence verdicts; the mesh-study table is replaced by the corrected one.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 9ca1d22b68ac7f3472622d6c1359eb006385d606[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Tue Oct 6 22:11:12 2026 +0100
+
+    CSM3 section: tidy numbers
+
+[33mcommit 3917b70a877cbac8bfaf221b23d27b308c08c13d[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Tue Oct 6 22:10:51 2026 +0100
+
+    Hron-Turek: CSM3 structural convergence diagnosis (section 12)
+
+[33mcommit 8fbbd96d685751744b21137eba1fc68cbd6a9d64[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Tue Oct 6 10:09:40 2026 +0100
+
+    Hron-Turek FSI3: 4x verification findings
+    
+    Evidence report for the Hron-Turek FSI3 benchmark before any manuscript
+    change: the completed 1x/2x/4x study, the time-step and coupling
+    diagnostics on the 2x mesh, and the provenance and uncertainty of the
+    Featflow reference. Adds paper-data/hronturek_fsi3_4x_findings.md and a
+    CSV of the three-level QoI table; no .tex file is touched.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit a64e49e54872e24da4cfb3e38da1ca17bcd39966[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Mon Oct 5 00:59:02 2026 +0100
+
+    3dTube: level-3 verification findings (evidence report, no manuscript edits)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 0b08caa8416b53a3ba135bf0ee0e5af6ba3f617a[m[33m ([m[1;31morigin/womersley-temporal-diagnosis[m[33m)[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sun Oct 4 07:56:04 2026 +0100
+
+    womersleyTube: numbers from the production Allverify path (solids4foam a507bfd41)
+    
+    All womersleyTube values now come from the tutorial's verification driver
+    (Allverify) with fluxConsistentPatches and exact old-time boundary values set
+    in the tutorial (solids4foam PR #533, commit a507bfd41; OpenFOAM-v2512,
+    Linux): time orders 1.86-2.14 (50/100/200) and 1.91-2.07 (100/200/400),
+    finest-mesh wave speed 1.4e-5, IQN-ILS/Robin agreement 2.2e-4. The
+    start-up transient is described as a tutorial-initialisation issue, fixed
+    in the tutorial and absent from the analysed periods; the v2412/v2512
+    Robin shift is confined to it. The O(dt h) qualification is kept.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 201900738fa19814bb497a7eb0b37fd59c7262a6[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat Oct 3 23:10:34 2026 +0100
+
+    womersleyTube: qualify the corrected temporal order (O(dt h) boundary term)
+    
+    The flux-consistent end treatment leaves an O(dt h) boundary-flux term
+    (the boundary-cell pressure gradient differs from the fixed-value normal
+    gradient by -(h/4) d2p/dn2). At fixed mesh the scheme is therefore formally
+    first order in time as dt -> 0, with a coefficient that vanishes with h,
+    and second order under joint refinement; the observed order turns towards
+    one only beyond ~3200 (m1) / ~6400 (study mesh) steps per period. Qualify
+    'second order' in sec:womersley, the lesson and the cross-benchmark text,
+    note the ddtCorr floor, and point to solids4foam commit e76f9cffc.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 8ce5e48a9d80fb8522d26ef945888c9f5cc23bfd[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat Oct 3 20:34:08 2026 +0100
+
+    womersleyTube: report the diagnosed and corrected temporal order
+    
+    The sub-nominal temporal order (1.3-1.8, falling towards one at 400 steps
+    per period) came from an O(dt) mass-flux inconsistency at the artificial
+    tube ends, not from the coupling. With the end flux made consistent
+    (solids4foam pimpleFluid option fluxConsistentPatches, commit 80009e6fc),
+    every QoI converges at second order in time (1.85-2.14), and the mesh study
+    on the finest mesh gives smaller errors. Updates sec:womersley,
+    tab:womersley, the cross-benchmark synthesis, the suite table, the
+    discussion theme and the paper-data notes. The start-up transient and the
+    v2412/v2512 Robin shift are explained as start-up effects.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 5938e090b3d8cbab5248402d8829cfce3d717e84[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat Oct 3 15:25:50 2026 +0100
+
+    Refine convergence wording
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01AwwYPxvJ13jeAucbJzGf7x
+
+[33mcommit aeff50fa1e12c03d3fa58e26a2fd8a0b26bf4c6e[m[33m ([m[1;31morigin/compress-sections-4-7[m[33m)[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat Oct 3 15:11:49 2026 +0100
+
+    Compress and correct verification Sections 4-7
+    
+    - Broaden reference Class B to allow a small, quantified model-form
+      difference (collapsibleChannel beam vs continuum stated explicitly).
+    - Clarify that self-convergence does not establish the correct continuum
+      limit; refine the observed-order criterion (3 vs >=4 levels); present
+      the error decomposition as conceptual, not additive.
+    - Replace the fixed core-suite study matrix with proportionate control
+      of the error sources that affect each QoI.
+    - Restructure Section 5 (merged Hron-Turek family, grouped provisional
+      cases), synthesise Section 6, shorten Section 7; weaken claims not
+      supported by the evidence (Womersley reference role, 3dTube, cost).
+    - Re-prioritise paper-data/manuscript_todos.md.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01AwwYPxvJ13jeAucbJzGf7x
+
+[33mcommit 49f9e26b88d844b7793f3977791f351a2f36fa1f[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat Oct 3 14:27:00 2026 +0100
+
+    Draft structure for test cases
+
+[33mcommit 8675ecc7bac2579e7996b0cc087c978e6a41f1b1[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat Oct 3 13:08:38 2026 +0100
+
+    Add paper-data
+
+[33mcommit 0bc0ce870530585fba16c6d5d073bc81d7ded18b[m
+Author: iBatistic <ivan.batistic2@gmail.com>
+Date:   Mon May 25 10:19:54 2026 +0200
+
+    Update beamInCrossFlow image
+
+[33mcommit 72414f730b32632584c907d88bbfa06a4a087b12[m
+Author: iBatistic <ivan.batistic2@gmail.com>
+Date:   Mon May 25 09:35:37 2026 +0200
+
+    Added beaminCrossFlow case figure
+
+[33mcommit 238cc923825353484606df8f626858eaafec33dd[m
+Author: iBatistic <ivan.batistic2@gmail.com>
+Date:   Mon May 25 08:41:42 2026 +0200
+
+    updated case geometry figures
+
+[33mcommit f36b3c5a0ca14d9adf9e867089e35bdb2bad612c[m
+Author: iBatistic <ivan.batistic2@gmail.com>
+Date:   Sun May 24 14:14:46 2026 +0200
+
+    Added figure for 3dTube
+
+[33mcommit 8cb584e5d1c62e539ae66c5b075ff2e0715a1fbf[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat May 23 21:46:19 2026 +0100
+
+    Update
+
+[33mcommit 30779d4440332a76a7284e02aa5fc5c7b2f90ecf[m
+Merge: 2d772ce f8911df
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat May 23 20:37:11 2026 +0100
+
+    Merge commit
+
+[33mcommit 2d772ce8031bcfedd0730fb284f7d3925ec3733b[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sat May 23 20:35:53 2026 +0100
+
+    Test cases: cavity update
+
+[33mcommit f8911dfc15958a8ad00b058cd690891787ae4df2[m
+Author: iBatistic <ivan.batistic2@gmail.com>
+Date:   Sat May 23 09:28:58 2026 +0200
+
+    Added figure for HronTurek3 case
+
+[33mcommit 9c99f9106f728339d1ab04b6f975ca054dd9dd3f[m
+Author: iBatistic <ivan.batistic2@gmail.com>
+Date:   Sat May 23 07:06:12 2026 +0200
+
+    Added cavityFlexibleBottom-geometry figure
+
+[33mcommit 1b984e802bf1ce311c1fe2f71468a9c5e60e5dfc[m
+Author: iBatistic <ivan.batistic2@gmail.com>
+Date:   Wed May 20 21:11:55 2026 +0200
+
+    Added blobInTreacle case figure
+
+[33mcommit 61bf1acc7fefbdb435ceaab69d9eed92dc1a3e92[m
+Author: iBatistic <ivan.batistic2@gmail.com>
+Date:   Wed May 20 13:17:39 2026 +0200
+
+    Added figure for perpendicularFlap case
+
+[33mcommit 6fbefcdc43ed7637ecce772197793567cdfcdf60[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Wed May 20 10:47:36 2026 +0100
+
+    Update test case 1
+
+[33mcommit 20936d1f76aebb6162eef0a5aaed78608e7ff973[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Mon May 18 11:44:09 2026 +0100
+
+    Address remainder of Ivan's comments
+
+[33mcommit 6e3f9030b035a6a58f889d74f825b3c7c4f7b6e7[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Mon May 18 11:23:12 2026 +0100
+
+    First half of fixes from Ivan
+
+[33mcommit 4d8e528a37830b90abb1979f8ab6481a4aa9e4dd[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Thu May 14 17:41:36 2026 +0100
+
+    Remove Cardiff - monolithic FSI - early draft.pdf
+
+[33mcommit 68f89a5d25aad1552f312da4471d62aab70b0b2e[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Wed May 13 16:37:30 2026 +0100
+
+    Clean up LS gradient definition
+
+[33mcommit 30124f0d0abf7a59da23ed2b14bfb998ff581696[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Wed May 13 16:23:09 2026 +0100
+
+    Fix typos and wording
+
+[33mcommit 5d69e81551c7e1cb542213eade94205f16965aae[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Tue May 12 21:59:19 2026 +0100
+
+    Drafts of Section 1 is essentially ready - Sections 1-3 are submission ready
+
+[33mcommit a64edb91e39b5551de2e034ee8c5476836b54b71[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Tue May 12 17:38:44 2026 +0100
+
+    Updates to Section 1 and also add literature summary markdowns - generated by Codex and Claude from my PDFs
+
+[33mcommit 6ec382e527892a3c67aeb307b85fb02d1473cdaa[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Tue May 12 11:55:06 2026 +0100
+
+    Claude checks addressed for Sections 2 and 3
+
+[33mcommit c3b2cf2067306c69669edeb438c6692c1ed82d0e[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Mon May 11 17:50:06 2026 +0100
+
+    Updates for math and numerics
+
+[33mcommit 9225f971adc487131a90f0ea8da1f5516e836696[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Mon May 11 11:44:45 2026 +0100
+
+    First draft of sections 2 and 3 are ready
+
+[33mcommit 966d675028227e861dc5dd832d5926882ac9721d[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Mon May 11 11:18:20 2026 +0100
+
+    More updates to math and numerical methods
+
+[33mcommit 11cdadf79d07153345dee75f81a4d443a7403b64[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sun May 10 16:52:48 2026 +0100
+
+    Updates to approx Jacobian
+
+[33mcommit 9bfb5a62b8d7b31846c0646489d4b296760b9fb0[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sun May 10 16:38:18 2026 +0100
+
+    Fix for references
+
+[33mcommit 8170ed5852439cd2d33d48e565ddfc69e4a6c300[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sun May 10 16:02:38 2026 +0100
+
+    Updates for math and numerical models
+
+[33mcommit 9123eaa77d52303227b65ef54d83aa56dd435e53[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Sun May 10 15:58:59 2026 +0100
+
+    Updates for math and numerical models
+
+[33mcommit 95adb076a38ebc668f33dd3434b114e9f847fa73[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Fri May 8 21:45:23 2026 +0100
+
+    Updates
+
+[33mcommit 5c0e0efc44298664a833dc1b8a33e8326b8cb6d0[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Fri May 8 18:32:15 2026 +0100
+
+    Update notation consistently
+
+[33mcommit 73b6ee55c2af23ddc435eee59da0affe537159e7[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Fri May 8 18:28:05 2026 +0100
+
+    Update numerics notation consistently
+
+[33mcommit d46a2f81303c47e6fc84add7bd7bb1e7f75e1871[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Fri May 8 18:22:57 2026 +0100
+
+    More updates to the numerics
+
+[33mcommit 52f64d071a0cdf18c4dfc7377115701e8e1dba41[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Fri May 8 18:07:43 2026 +0100
+
+    Update numerical methods
+
+[33mcommit 2374d6764e21927be79aba02a96d75dd2515365a[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Fri May 8 12:17:45 2026 +0100
+
+    Update math and numerical model and test cases => alignment with quasi-monolithic approach
+
+[33mcommit 085aed38370a546e38192cc159d8c109eec970d3[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Mon May 5 10:16:25 2025 +0100
+
+    Discretisation of residuals and Jacobians mostly completed; notation and text to be cleaned
+
+[33mcommit 57eac235b6ee51a300504490119bdfa153c3f737[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sun Apr 27 19:40:53 2025 +0100
+
+    More discretisation updates: all terms defined to some degree but notation is inconsistent
+
+[33mcommit 54fc4e0a45c3dbf74f9a5c08bbe2a1a65800c12c[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Sun Apr 27 14:52:22 2025 +0100
+
+    Progress on discretisation and Jacobian
+
+[33mcommit a6aa0985461812246cec8eff6db94800bbd4099d[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Mon Apr 21 16:55:36 2025 +0100
+
+    Discretisation updates
+
+[33mcommit 70e78dbd15b9b367f82b24dd0273d1054c88b6fa[m
+Author: Philip Cardiff <philipcardiff@gmail.com>
+Date:   Fri Apr 18 17:22:48 2025 +0100
+
+    Progress on Section 2 and start of 3: consistant nomenclature still be to decided
+
+[33mcommit 697e247e0f50f25d48468263a28436454bb98c32[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Mon Apr 7 12:51:29 2025 +0100
+
+    Start on math model and numerical methods
+
+[33mcommit aa47da4b9f1c07eac0aa0293a03ff262ca02a302[m
+Author: Philip Cardiff <philip.cardiff@ucd.ie>
+Date:   Fri Mar 21 15:01:22 2025 +0000
+
+    Initial commit copying the paper template from the JFNK paper
