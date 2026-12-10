@@ -69,7 +69,8 @@ crit = {
     "partitioned_legacy_test": "partitioned, default residual test; level-4 coupling not converged (r1 ~ 1): Fy not accepted",
     "monolithic_pre597": "quasi-monolithic Newton before solids4foam #597; dt 0.5 s; inlet ramp 20 s; 200 s",
     "monolithic_597": "quasi-monolithic Newton including #597; dt 0.5 s; inlet ramp 20 s; 300 s",
-    "monolithic_618": "quasi-monolithic on the #618 build (paper PR 23 file); dt not recorded in that file"}
+    "monolithic_618": "quasi-monolithic on the #618 build (paper PR 23 file); dt not recorded in that file",
+    "partitioned_skew_corrected": "partitioned, skew-corrected continuity flux (paper PR #107, paper-data/cavity_partitioned_skew/levels.csv); Aitken, requireAllResidualMeasures; dt 0.5/0.25/0.125/0.0625 s halves with dx; the paper's current partitioned sequence"}
 rows = []
 for v in vs:
     rr = [x for x in ref if x["variant"] == v]

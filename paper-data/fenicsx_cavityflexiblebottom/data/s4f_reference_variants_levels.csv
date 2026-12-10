@@ -23,3 +23,7 @@ monolithic_618,1,0.1,not_recorded_in_file,-0.203601,7.44615e-05,-5.122626
 monolithic_618,2,0.05,not_recorded_in_file,-0.231044,9.07937e-05,-5.226559
 monolithic_618,3,0.025,not_recorded_in_file,-0.238200,9.53734e-05,-5.250356
 monolithic_618,4,0.0125,not_recorded_in_file,-0.239986,9.65473e-05,-5.255992
+partitioned_skew_corrected,1,0.1,0.5,-0.204831,,-5.160695
+partitioned_skew_corrected,2,0.05,0.25,-0.231268,,-5.233332
+partitioned_skew_corrected,3,0.025,0.125,-0.238225,,-5.251155
+partitioned_skew_corrected,4,0.0125,0.0625,-0.239986,,-5.256073
