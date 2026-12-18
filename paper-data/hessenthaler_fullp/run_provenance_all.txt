@@ -1,0 +1,24 @@
+== F_rF0
+job 5584166 on mel0398 Tue Dec 15 17:17:05 CET 2026 ranks 40
+solids4Foam <build>/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+solids4foam commit ab0d18ba9680ed33c8427eb85a866d25f0c58365
+Model name:          AMD EPYC 7H12 64-Core Processor
+run exit=0 Wed Dec 16 14:04:28 CET 2026
+== A_rF0
+job 5584166 on mel0398 Tue Dec 15 17:17:05 CET 2026 ranks 40
+solids4Foam <build>/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+solids4foam commit ab0d18ba9680ed33c8427eb85a866d25f0c58365
+Model name:          AMD EPYC 7H12 64-Core Processor
+run exit=0 Wed Dec 16 12:46:25 CET 2026
+== F_rF1
+job 5584166 on mel0398 Tue Dec 15 17:17:09 CET 2026 ranks 48
+solids4Foam <build>/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+solids4foam commit ab0d18ba9680ed33c8427eb85a866d25f0c58365
+Model name:          AMD EPYC 7H12 64-Core Processor
+run exit=0 Wed Dec 16 17:14:22 CET 2026
+== F_rF2
+job 5584044 on mel0270 Tue Dec 15 16:52:57 CET 2026 ranks 128
+solids4Foam <build>/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+solids4foam commit ab0d18ba9680ed33c8427eb85a866d25f0c58365
+Model name:          AMD EPYC 7H12 64-Core Processor
+run exit=0 Thu Dec 17 04:57:15 CET 2026

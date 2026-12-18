@@ -245,7 +245,7 @@ For the flexible-bottom cavity the QoIs are the steady vertical displacement $u_
 	\centering
 	\footnotesize
 	\setlength{\tabcolsep}{4pt}
-	\caption{Flexible-bottom cavity, beam in cross-flow, Hessenthaler flap and blob in treacle: finest-level values, extrapolated values with their uncertainty where the rules of Section~\ref{sec:convergence_method} allow them, and the reference category. Cavity: partitioned, Richardson values at the observed order ($1.93$ for $u_y$, $1.86$ for $F_y$) from the three finest levels, with GCI; beam: corrected inflow, conditional Richardson values from L2--L4; Hessenthaler: acceleration-only interface pressure condition (no viscous term), no extrapolation (three-level mesh sensitivity); blob: provisional Richardson values of $u_x$, steady at the observed order $1.71$ and at $t = 1\,\mathrm{s}$ at $1.80$, with provisional GCIs; steady $u_y$ not extrapolated (observed orders $1.26$ and $1.31$); $\Delta t = 0.01\,\mathrm{s}$ on L1--L3 and $0.005\,\mathrm{s}$ on L4.}
+	\caption{Flexible-bottom cavity, beam in cross-flow, Hessenthaler flap and blob in treacle: finest-level values, extrapolated values with their uncertainty where the rules of Section~\ref{sec:convergence_method} allow them, and the reference category. Cavity: partitioned, Richardson values at the observed order ($1.93$ for $u_y$, $1.86$ for $F_y$) from the three finest levels, with GCI; beam: corrected inflow, conditional Richardson values from L2--L4; Hessenthaler: full interface pressure condition, no extrapolation (three-level mesh sensitivity); blob: provisional Richardson values of $u_x$, steady at the observed order $1.71$ and at $t = 1\,\mathrm{s}$ at $1.80$, with provisional GCIs; steady $u_y$ not extrapolated (observed orders $1.26$ and $1.31$); $\Delta t = 0.01\,\mathrm{s}$ on L1--L3 and $0.005\,\mathrm{s}$ on L4.}
 	\label{tab:refvals_other}
 	\begin{tabular}{llrrrl}
 		\toprule
@@ -255,7 +255,7 @@ For the flexible-bottom cavity the QoIs are the steady vertical displacement $u_
 		 & $F_y$ (N/m) & $-5.256237$ (L4) & $-5.258119$ & GCI $0.045\%$ & \\
 		Beam in cross-flow & $u_x(A)$ ($10^{-5}\,\mathrm{m}$) & 5.944 (L4) & 5.998 & conditional & C \\
 		 & $F_x$ (N) & 1.3272 (L4) & 1.3325 & conditional & \\
-		Hessenthaler flap & $u_y$ (mm) & 16.726 (L3) & -- & -- & D \\
+		Hessenthaler flap & $u_y$ (mm) & 16.735 (L3) & -- & -- & D \\
 		Blob in treacle & $u_x$, steady (m) & 0.1392455 (L4) & 0.139913 & GCI $0.60\%$ (p) & C \\
 		 & $u_y$, steady (m) & $-0.0138423$ (L4) & -- & -- & \\
 		 & $u_x$, $t = 1\,\mathrm{s}$ (m) & 0.0608266 (L4) & 0.0609950 & GCI $0.35\%$ (p) & \\
@@ -265,5 +265,5 @@ For the flexible-bottom cavity the QoIs are the steady vertical displacement $u_
 
 The reference limits of the cavity are those of the independent SU2--CalculiX solution, $u_y = -0.240559\,\mathrm{m}$ and $F_y = -5.257784\,\mathrm{N/m}$, and of the independent FEniCSx solution, $u_y = -0.240544\,\mathrm{m}$ and $F_y = -5.257801\,\mathrm{N/m}$ (Table~\ref{tab:cavity_refs}); ours agree with them to $0.013\%$ ($u_y$) and $0.006\%$ ($F_y$).
 The published reference values of the beam in cross-flow are $u_x(A) = 5.95\times10^{-5}\,\mathrm{m}$ and $F_x = 1.33\,\mathrm{N}$~\citep{Richter2012}, computed with the corrected inflow.
-The measured tip deflection of the Hessenthaler flap is $16.41\,\mathrm{mm}$; with the zero-gradient interface pressure condition L3 gives $16.724\,\mathrm{mm}$.
+The measured tip deflection of the Hessenthaler flap is $16.41\,\mathrm{mm}$; L3 gives $16.726\,\mathrm{mm}$ with the acceleration-only and $16.724\,\mathrm{mm}$ with the zero-gradient interface pressure condition.
 The independent Kratos solution of the blob in treacle gives, on L5, $u_x = 0.1400699\,\mathrm{m}$ and $u_y = -0.0136773\,\mathrm{m}$ at the steady state and $u_x = 0.0610324\,\mathrm{m}$ at $t = 1\,\mathrm{s}$, and provisional Richardson values of $0.1404819$, $-0.0138962$ and $0.0610772\,\mathrm{m}$ (Section~\ref{sec:blob}).
