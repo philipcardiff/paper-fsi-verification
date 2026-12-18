@@ -1,0 +1,19 @@
+== n128u last t 70.0 End nonconv 0 first nonconv t None max coupling it 72
+   5: p1=48 drift/5s=- nonOrtho=34.2689736465 minV=3.6325199346e-06. skew=1.53536870853
+   10: p1=54 drift/5s=1.33e-01 nonOrtho=44.5236675524 minV=2.15193301645e-06. skew=2.51400976157
+   15: p1=55 drift/5s=3.29e-02 nonOrtho=61.7794638852 minV=1.75974756053e-06. skew=4.78230779456
+   20: p1=55 drift/5s=7.18e-03 nonOrtho=61.4583815275 minV=1.68816753686e-06. skew=4.69096597343
+   25: p1=55 drift/5s=9.59e-04 nonOrtho=61.5637126692 minV=1.68435433528e-06. skew=4.74288311731
+   30: p1=55 drift/5s=4.52e-04 nonOrtho=61.8698849674 minV=1.68528910791e-06. skew=4.80539790834
+   35: p1=55 drift/5s=2.66e-04 nonOrtho=61.8978457283 minV=1.68357899751e-06. skew=4.8179410547
+   40: p1=55 drift/5s=8.12e-05 nonOrtho=61.8854676627 minV=1.68301514555e-06. skew=4.81375220989
+   45: p1=55 drift/5s=6.81e-05 nonOrtho=61.9176153478 minV=1.68339242244e-06. skew=4.81614835789
+   50: p1=55 drift/5s=4.95e-05 nonOrtho=61.9115469521 minV=1.68320624517e-06. skew=4.81838160728
+   55: p1=55 drift/5s=1.69e-05 nonOrtho=61.9086256472 minV=1.68306189333e-06. skew=4.81741634926
+   60: p1=55 drift/5s=6.27e-05 nonOrtho=61.921922906 minV=1.68332635626e-06. skew=4.8175173951
+   65: p1=55 drift/5s=6.32e-05 nonOrtho=61.9105991954 minV=1.68310370578e-06. skew=4.81768864324
+   70: p1=55 drift/5s=5.11e-05 nonOrtho=61.9219909287 minV=1.68322875023e-06. skew=4.81769843492
+     12  ***Error in face pyramids: 2 faces are incorrectly oriented.
+     12 Failed 2 mesh checks.
+      3 Mesh OK.
+     12   <<Writing 2 faces with incorrect orientation to set wrongOrientedFaces

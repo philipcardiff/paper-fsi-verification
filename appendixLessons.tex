@@ -119,8 +119,8 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		repeat one level at a second $\Delta t$ &
 		with $\Delta t\propto h$, mixed into the mesh convergence &
 		state $\Delta t$ per level for steady studies \\
-		Path-dependent mesh motion (FSI3, uniform family) &
-		first-order displacements crossing the reference between 2x and 4x; spurious two-level orders $2.6$--$3.8$ &
+		Path-dependent mesh motion (FSI3, uniform family; Mok) &
+		first-order displacements crossing the reference between 2x and 4x; spurious two-level orders $2.6$--$3.8$; Mok: drift of $3\,\mathrm{mm}$ per lid period on $16^2$ &
 		Laplacian of the mesh velocity: mesh drifts from cycle to cycle, levels compared at different elapsed times &
 		isolate components: solid alone, rigid flag (CFD3), fluid with prescribed interface motion; drift of the in-phase force &
 		apparent convergence and agreement were artefacts &
@@ -194,6 +194,12 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		freeze the interface; check the field-solver residuals &
 		looks like a coupling failure; relaxed non-final outer correctors meet the all-measure test in every step &
 		check the field solves before changing the coupling algorithm \\
+		Lagged mesh correction (Mok) &
+		coupling stalls on $128^2$; fluid converged &
+		non-orthogonal correction lagged by one coupling iteration &
+		mesh residual per coupling iteration &
+		looks like a coupling failure &
+		check the mesh solver too \\
 		Start-up, restart and convection robustness (FSI3, Hessenthaler) &
 		late added-mass instability; diverging restarts; flap-tip divergence at $t\approx5\,\mathrm{s}$ &
 		relaxed first iterate without predictor; restart files without the second old-time level; unlimited linear-upwind at sharp corners (probable) &

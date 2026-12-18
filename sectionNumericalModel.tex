@@ -29,7 +29,7 @@ On the OpenFOAM releases used, the non-orthogonal correction of the wall-normal 
 
 \paragraph{Mesh motion.}\label{sec:fluid_mesh_motion}
 The interior fluid mesh is moved once per coupling iteration by a Laplacian equation, with a diffusivity varying with the inverse square of the distance to the interface (for FSI1, to the flag and the cylinder)~\citep{Tukovic2018}, in all cases except the Mok cavity and the Turek--Hron FSI2 and FSI3 Gmsh sequences.
-The equation is solved for the cell displacement in the manufactured solution and for the cell motion velocity in the others; the Mok cavity uses the motion velocity with a uniform diffusivity \hl{[rerun pending]}.
+The equation is solved for the cell displacement in the manufactured solution and the Mok cavity and for the cell motion velocity in the others; the Mok cavity uses a uniform diffusivity and no non-orthogonal correction in the mesh equation, which the motion solver would lag by one coupling iteration.
 For the FSI2 and FSI3 sequences, the mesh is a quasi-static linear elastic pseudo-solid, with a stiffness varying with the inverse distance to the flag and the cylinder, for the total displacement from the initial mesh, solved by Newton--Krylov iterations, so the mesh depends only on the current interface position and not on its history; on these unstructured meshes the Laplacian folds cells at the full FSI3 amplitude (Appendix~\ref{app:lessons}).
 
 %%--------------------------------------------------------------------------------------------------------------------%%
