@@ -36,7 +36,8 @@ factor 4, 100 steps per period, high-order solid).
 The Turek-Hron FSI1 values are those of the cubic-solid study with solids4foam 2134edf0d
 (1x, 2x, 4x; Table `tab:fsi1_ho`); the four-level standard-solid rows come from an earlier
 build (a421f063d, zero-gradient interface pressure) and must not be combined with them.
-The Turek-Hron FSI3 values are pending reruns with the interface-face viscous term. The FSI3
+The Turek-Hron FSI3 values are those of L3 of the v2 Gmsh family with the full interface pressure
+condition (solids4foam 482fa4623; `../hronturek_fsi3_gmsh_v2/`, Table `tab:hronturek_gmsh`). The FSI3
 reference is category B (uncertainty about 0.3%, 0.6% for the drag amplitude), except for the
 frequency, which only Featflow gives (category C). The Turek-Hron FSI2 values are those of L3 of the Gmsh family over the
 last five full periods before t = 16 s, with conditional Richardson values for the u_x mean and

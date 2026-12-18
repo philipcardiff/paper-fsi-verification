@@ -40,7 +40,7 @@ The solid (Section~\ref{sec:solid_model}) is discretised by a cell-centred finit
 The \emph{standard} spatial variant uses a linear least-squares reconstruction of the displacement and a compact-stencil (Rhie--Chow-type) momentum stabilisation scaled by a user factor~\citep{Cardiff2026}; it is formally second order, but the stabilisation stiffens thin, bending-dominated structures on coarse meshes (Section~\ref{sec:fsi1}).
 The \emph{high-order} variant reconstructs the displacement with a cubic moving-least-squares fit on an extended stencil and integrates the face fluxes by quadrature of the reconstructed stress~\citep{Batistic2026}.
 The coupled scheme remains formally second order with either variant; the high-order variant reduces the error constant for thin structures (static Turek--Hron flap with 6 cells through the thickness: $0.17\%$ from the converged tip deflection, against $21.6\%$).
-The total Lagrangian solids take the deformed area of a traction boundary, $J|\bb{F}^{-T}\bb{N}|$, from the adjacent cell, an $O(h)$ error; the optional face evaluation that removes it is used for the manufactured solution, the flexible-bottom cavity and the blob in treacle (Appendix~\ref{app:lessons}).
+The total Lagrangian solids take the deformed area of a traction boundary, $J|\bb{F}^{-T}\bb{N}|$, from the adjacent cell, an $O(h)$ error; the optional face evaluation that removes it is used for the manufactured solution, the flexible-bottom cavity, the blob in treacle and Turek--Hron FSI3 (Appendix~\ref{app:lessons}).
 
 %%--------------------------------------------------------------------------------------------------------------------%%
 \subsection{Interface transfer}\label{sec:interface_transfer}

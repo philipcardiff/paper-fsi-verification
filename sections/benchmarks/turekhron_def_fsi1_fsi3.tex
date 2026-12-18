@@ -23,9 +23,9 @@ The QoIs are the displacements $u_x$ and $u_y$ of the flag-tip point A and the d
 For FSI2 and FSI3, in each period of $u_y$ the mean of a quantity is (max+min)/2 and its amplitude (max$-$min)/2, both averaged over the analysis window, and the frequency is that of $u_y$~\citep{Turek2006}.
 
 FSI1 is computed on a uniform block-structured family (1x, 2x, 4x: 5\,336 to 85\,376 fluid and 630 to 10\,080 solid cells, ratio 2) with the high-order cubic solid, integrated in pseudo-time to $t = 30\,\mathrm{s}$ ($\Delta t = 0.025$, $0.025$ and $0.0125\,\mathrm{s}$) with IQN-ILS, the all-measure test at $10^{-5}$ with an absolute floor of $10^{-10}\,\mathrm{m}$, and the full interface pressure condition~\eqref{eq:interface_pressure}.
-FSI3 is computed on a geometrically refined, quadrilateral-dominant Gmsh~\citep{geuzaine2009gmsh} family of three levels: structured layers surround the cylinder, the flag and the walls, the size field elsewhere grows with the distance from the body, and every size, including the first cell at the two flag-tip corners ($0.30$, $0.212$ and $0.150\,\mathrm{mm}$), scales by $1/\sqrt{2}$ per level \hl{[pending v2 results]}.
+FSI3 is computed on a geometrically refined, quadrilateral-dominant Gmsh~\citep{geuzaine2009gmsh} family of three levels: structured layers surround the cylinder, the flag and the walls, the size field elsewhere grows with the distance from the body, and every size, including the first cell at the two flag-tip corners ($0.30$, $0.212$ and $0.150\,\mathrm{mm}$), scales by $1/\sqrt{2}$ per level; the unstructured region is regenerated on each level (\texttt{paper-data/hronturek\_fsi3\_gmsh\_v2/mesh\_family/}).
 The solid is refined with the fluid and the time step by the same ratio (Table~\ref{tab:hronturek_gmsh}), so the study is scaled.
-Convection is linear-upwind with an unlimited least-squares gradient, and the fluid mesh follows a pseudo-elastic equation for its total displacement (Section~\ref{sec:fluid_mesh_motion}); each fluid step takes three outer correctors with three pressure correctors and one non-orthogonal corrector, with linear solvers converged to $10^{-9}$; the coupling is IQN-ILS with the all-measure test at $10^{-6}$ (at most 50 iterations, secant information of the last five steps reused); the flag carries the acceleration-only interface pressure condition \hl{[rerun pending]}.
+Convection is linear-upwind with an unlimited least-squares gradient, and the fluid mesh follows a pseudo-elastic equation for its total displacement (Section~\ref{sec:fluid_mesh_motion}); each fluid step takes three outer correctors with three pressure correctors and one non-orthogonal corrector, with linear solvers converged to $10^{-9}$; the coupling is IQN-ILS with the all-measure test at $10^{-6}$ (at most 50 iterations, secant information of the last five steps reused); the flag carries the full interface pressure condition, its viscous term evaluated at the interface faces without the sharp-edge filter of the released code (on L1 and L2 the filter changes every QoI by at most $0.06\%$ and $0.035\%$, about halving per level, below the precision reported), and the deformed traction area is evaluated at the faces (\#756).
 The QoIs are taken over the last five full periods before $t = 6\,\mathrm{s}$.
 
 \paragraph{Reference solution.}
@@ -34,7 +34,7 @@ A partitioned SU2--CalculiX solution, independent of solids4foam in the fluid, t
 
 For FSI3 the reference is the independent six-level sequence of~\citet{Failer2020} (monolithic $Q_2$ finite elements, up to $1.28$ million unknowns, $\Delta t$ down to $0.001\,\mathrm{s}$); its level-5$\to$6 and time-step changes are at most $0.3\%$ for the displacements, the drag mean and the lift amplitude, which we take as its uncertainty, and $0.6\%$ for the drag amplitude; hence, this reference is categorised as B for these six QoIs.
 It gives no frequency, for which the only reference is the Featflow level-4 value, of category C.
-It averages over $t = 9$--$10\,\mathrm{s}$; using that window and its max/min statistic on our L1 and L2, continued to $t = 10.2\,\mathrm{s}$, changes every QoI by at most $0.06\%$.
+It averages over $t = 9$--$10\,\mathrm{s}$; using that window and its max/min statistic on our L1 and L2 of an earlier mesh family, continued to $t = 10.2\,\mathrm{s}$, changes every QoI by at most $0.06\%$.
 
 Two sets of Featflow values are published for FSI2 and FSI3 (Table~\ref{tab:hronturek_ref}).
 The frequently quoted summary values are the ``ref.''\ rows of~\citet{Turek2006}, its level 4 (15\,872 elements); the detailed tables~\citep{FeatflowFSI,Turek2010} are later computations per level and time step, published with their histories, and the Featflow pages keep the summary values only as superseded ``old values''.
@@ -103,19 +103,19 @@ With the standard second-order solid, in an earlier four-level study with the ze
 	\centering
 	\footnotesize
 	\setlength{\tabcolsep}{3pt}
-	\caption{Turek--Hron FSI3 on the Gmsh family, levels L1--L3 (96\,712, 194\,183 and 387\,219 fluid cells; $\Delta t = 2\times10^{-4}$, $1.414\times10^{-4}$ and $10^{-4}\,\mathrm{s}$; scaled, effective ratio $r = 1.415$), five periods before $t = 6\,\mathrm{s}$ \hl{[rerun pending]}. $\delta_{12}$, $\delta_{23}$: successive changes relative to the coarser level; $p$: observed order, given only where the changes are monotone and decreasing; GCI: provisional indicator (Section~\ref{sec:convergence_method}), centred on L3. Units: mm, Hz, N/m. Source: \texttt{paper-data/hronturek\_fsi3\_gmsh/}.}
+	\caption{Turek--Hron FSI3 on the Gmsh family, levels L1--L3 (96\,712, 191\,266 and 381\,514 fluid cells; $\Delta t = 2\times10^{-4}$, $1.414\times10^{-4}$ and $10^{-4}\,\mathrm{s}$; scaled, effective ratio $r = 1.409$), five periods before $t = 6\,\mathrm{s}$. $\delta_{12}$, $\delta_{23}$: successive changes relative to the coarser level; $p$: observed order, given only where the changes are monotone and decreasing; GCI: provisional indicator (Section~\ref{sec:convergence_method}), centred on L3. Units: mm, Hz, N/m. Source: \texttt{paper-data/hronturek\_fsi3\_gmsh\_v2/}.}
 	\label{tab:hronturek_gmsh}
 	\begin{tabular}{lrrrrrrrrr}
 		\toprule
 		Quantity & L1 & L2 & L3 & $\delta_{12}$ & $\delta_{23}$ & $p$ & GCI & Ref.$^r$ & L3 vs ref. \\
 		\midrule
-		$u_x$ (max+min)/2 & $-2.890$ & $-2.941$ & $-2.947$ & $-1.77\%$ & $-0.20\%$ & 6.2 & $0.03\%$ & $-2.890$ & $-2.0\%$ \\
-		$u_x$ amplitude & 2.737 & 2.782 & 2.786 & $+1.65\%$ & $+0.14\%$ & 7.0 & $0.02\%$ & 2.729 & $+2.1\%$ \\
-		$u_y$ amplitude & 34.98 & 35.24 & 35.33 & $+0.74\%$ & $+0.25\%$ & 3.1 & $0.16\%$ & 35.03 & $+0.85\%$ \\
-		frequency & 5.4714 & 5.4737 & 5.4746 & $+0.04\%$ & $+0.02\%$ & 3.0 & $0.01\%$ & 5.460$^F$ & $+0.27\%$ \\
-		drag (max+min)/2 & 461.0 & 461.2 & 461.3 & $+0.04\%$ & $+0.02\%$ & 1.5 & $0.04\%$ & 460.5 & $+0.17\%$ \\
-		drag amplitude & 28.43 & 28.28 & 28.33 & $-0.50\%$ & $+0.18\%$ & -- & -- & 27.91 & $+1.5\%$ \\
-		lift amplitude & 163.7 & 160.9 & 159.1 & $-1.70\%$ & $-1.13\%$ & 1.2 & $2.6\%$ & 156.6 & $+1.6\%$ \\
+		$u_x$ (max+min)/2 & $-2.887$ & $-2.924$ & $-2.919$ & $-1.28\%$ & $+0.15\%$ & -- & -- & $-2.890$ & $-1.0\%$ \\
+		$u_x$ amplitude & 2.734 & 2.764 & 2.759 & $+1.12\%$ & $-0.19\%$ & -- & -- & 2.729 & $+1.1\%$ \\
+		$u_y$ amplitude & 34.97 & 35.17 & 35.22 & $+0.59\%$ & $+0.14\%$ & 4.1 & $0.06\%$ & 35.03 & $+0.55\%$ \\
+		frequency & 5.4724 & 5.4727 & 5.4754 & $+0.01\%$ & $+0.05\%$ & -- & -- & 5.460$^F$ & $+0.28\%$ \\
+		drag (max+min)/2 & 460.9 & 460.9 & 461.0 & $+0.01\%$ & $+0.03\%$ & -- & -- & 460.5 & $+0.12\%$ \\
+		drag amplitude & 28.36 & 28.10 & 28.14 & $-0.94\%$ & $+0.16\%$ & -- & -- & 27.91 & $+0.84\%$ \\
+		lift amplitude & 163.1 & 160.1 & 158.1 & $-1.82\%$ & $-1.23\%$ & 1.2 & $3.0\%$ & 156.6 & $+0.97\%$ \\
 		\bottomrule
 		\multicolumn{10}{l}{\footnotesize $^r$~\citet{Failer2020}, level 6, $\Delta t = 0.001\,\mathrm{s}$; $^F$~Featflow level 4 (category C), not given there.}
 	\end{tabular}
@@ -124,23 +124,25 @@ With the standard second-order solid, in an earlier four-level study with the ze
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=\textwidth]{figures/fsi3_gmsh_histories}
-	\caption{Turek--Hron FSI3 on the Gmsh family, levels L1--L3 \hl{[rerun pending]}: (a) tip displacement $u_y$, (b) $u_x$, (c) lift and (d) drag per unit depth on cylinder and flag over the five-period QoI window of L3, and enlargements of (e) a $u_y$ maximum, (f) a $u_x$ minimum and (g) a lift maximum (grey bands in a--c). Each level is shifted in time so that its last upward $u_y$ crossing of the mean before $t = 6\,\mathrm{s}$ is at $t - t_0 = 0$. Horizontal lines: (max+min)/2 $\pm$ amplitude of~\citet{Failer2020} (level 6) and of the Featflow level-4 table; for $u_y$ and the lift they are centred on the L3 value of (max+min)/2. Panels (e)--(g) show single periods; Table~\ref{tab:hronturek_gmsh} averages five.}
+	\caption{Turek--Hron FSI3 on the Gmsh family, levels L1--L3: (a) tip displacement $u_y$, (b) $u_x$, (c) lift and (d) drag per unit depth on cylinder and flag over the five-period QoI window of L3, and enlargements of (e) a $u_y$ maximum, (f) a $u_x$ minimum and (g) a lift maximum (grey bands in a--c). Each level is shifted in time so that its last upward $u_y$ crossing of the mean before $t = 6\,\mathrm{s}$ is at $t - t_0 = 0$. Horizontal lines: (max+min)/2 $\pm$ amplitude of~\citet{Failer2020} (level 6) and of the Featflow level-4 table; for $u_y$ and the lift they are centred on the L3 value of (max+min)/2. Panels (e)--(g) show single periods; Table~\ref{tab:hronturek_gmsh} averages five. Source: \texttt{paper-data/hronturek\_fsi3\_gmsh\_v2/histories/}.}
 	\label{fig:fsi3_histories}
 \end{figure}
 
 \emph{FSI3} (Table~\ref{tab:hronturek_gmsh}, Fig.~\ref{fig:fsi3_histories}).
-Every QoI except the drag amplitude changes monotonically, with a smaller change on the second refinement, but at observed orders far from the formal value, from $1.2$ (lift amplitude) to $6$--$7$ ($u_x$) \hl{[rerun pending]}.
-The sequence is therefore not shown to be asymptotic: no Richardson value is given, and the GCIs are provisional indicators, which orders far above two make small by construction.
-On L1, tightening the coupling tolerance to $10^{-7}$ changes every QoI by at most $0.002\%$, and halving the time step by at most $0.05\%$ (drag amplitude), so the level-to-level changes are spatial; Robin--Neumann coupling agrees with IQN-ILS to $0.002\%$, at $8.85$ against $5.05$ coupling iterations per step and $1.4$ times the wall time.
-The flag-tip corners are a material error source: halving the first corner cell of L2 alone changes the displacements and the drag amplitude by $0.13$--$0.36\%$, towards the reference, so the family refines the corner with the rest of the mesh \hl{[pending v2 results]}.
+Only the $u_y$ and lift amplitudes change monotonically with a smaller change on the second refinement, at observed orders of $4.1$ and $1.2$; the $u_x$ mean and amplitude and the drag amplitude reverse between L2 and L3 by $0.15$--$0.19\%$, more than their period-to-period spread ($\leq0.06\%$), and the frequency and drag mean change by at most $0.05\%$, more on the second refinement than on the first.
+The sequence is therefore not shown to be asymptotic: no Richardson value is given, and the two GCIs are provisional indicators; that of the $u_y$ amplitude is small because its order is far above two.
+On L1, with an earlier build and the acceleration-only interface pressure condition, tightening the coupling tolerance to $10^{-7}$ changes every QoI by at most $0.002\%$, and halving the time step by at most $0.05\%$ (drag amplitude), so the level-to-level changes are spatial; Robin--Neumann coupling agrees with IQN-ILS to $0.002\%$, at $8.85$ against $5.05$ coupling iterations per step and $1.4$ times the wall time.
+The flag-tip corners and the mesh realisation are material error sources: halving the first corner cell of an earlier L2 mesh alone changed the displacements and the drag amplitude by $0.13$--$0.36\%$, so this family refines the corner with the rest of the mesh.
+On L2, the regenerated mesh of this family changes the $u_x$ mean by $0.51\%$ from that earlier mesh, at most about half of it from the corner refinement, whereas the code and settings account for $0.09\%$ (\texttt{paper-data/hronturek\_fsi3\_gmsh\_v2/l2\_ab/}).
+This exceeds the L2-to-L3 change of $u_x$, so the $u_x$ changes do not measure its discretisation error, and $u_x$ is not extrapolated.
 
-Against~\citet{Failer2020} the drag mean agrees to $0.17\%$ and the lift amplitude approaches the reference ($+4.5$, $+2.7$ and $+1.6\%$ on L1--L3), within its provisional GCI \hl{[rerun pending]}.
-The displacements cross the reference between L1 and L2 and then move away from it as their changes shrink: their L3 differences, $0.85$--$2.1\%$, exceed the reference uncertainty and their provisional GCIs several times over \hl{[rerun pending]}.
-Three levels cannot show whether our sequence turns at finer levels, as orders this high allow, or converges to a different discrete limit; no modelling difference is indicated.
-Against the Featflow level-4 table the L3 differences, $0.17$--$3.4\%$, lie within the uncertainty of that table, whose lift amplitude is $1.7\%$ below the converged value of~\citet{Failer2020} \hl{[rerun pending]}.
+Against~\citet{Failer2020} the drag mean agrees to $0.12\%$ and the lift amplitude approaches the reference ($+4.1$, $+2.2$ and $+1.0\%$ on L1--L3), within its provisional GCI ($3.0\%$); its last change, $1.2\%$, exceeds the remaining difference, so this agreement is not evidence of convergence.
+The displacements agree with the reference to $0.2\%$ on L1, but differ from it by $0.4$--$1.3\%$ on L2 and $0.55$--$1.1\%$ on L3, more than the reference uncertainty; $u_x$ turns slightly back towards it on L3, and the $u_y$ amplitude moves further away.
+Three levels cannot show where the sequence settles; no modelling difference is indicated.
+Against the Featflow level-4 table the L3 differences, $0.12$--$2.7\%$, lie within the uncertainty of that table, whose lift amplitude is $1.7\%$ below the converged value of~\citet{Failer2020}.
 Reference and finest-level values are collected in Tables~\ref{tab:refvals_fsi1} and~\ref{tab:refvals_fsi3}.
 
 \paragraph{Key findings.}
 The de facto standard requires care: the two published Featflow sets differ by up to $18\%$, so the source of a reference value must be stated, and the Featflow FSI3 table is uncertain by $3$--$5\%$ in $u_x$ and the force amplitudes, which an independent finer sequence~\citep{Failer2020} resolves to about $0.3\%$ ($0.6\%$ for the drag amplitude).
 In FSI1 the streamwise tip displacement is limited by the re-entrant corners of the flag; convergence orders should be judged on QoIs away from such corners, or the corners refined locally.
-In FSI3 agreement with a category-B reference on one level was a crossing: the displacements move away from the reference under refinement while their changes shrink, so ``our result disagrees with the reference'' and ``our result is not yet resolved'' must be kept apart (Section~\ref{sec:cross_convergence}).
+In FSI3 the displacements agree with a category-B reference to $0.2\%$ on the coarsest level but only to $0.55$--$1.1\%$ on the finest, and a regenerated mesh of the same resolution changes $u_x$ by more than a refinement level, so ``our result disagrees with the reference'' and ``our result is not yet resolved'' must be kept apart (Section~\ref{sec:cross_convergence}).

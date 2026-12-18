@@ -1,0 +1,8 @@
+qoi,unit,L1,L2,L3,change_L1_L2_pct,change_L2_L3_pct,r_eff,observed_order,gci_provisional_pct,label,L3_vs_FailerRichter_pct,L3_vs_Featflow_pct
+ux_midrange,mm,-2.8867,-2.9236,-2.9193,-1.279,+0.148,1.4093,,,not monotone: no order,-1.01,-1.36
+ux_amplitude,mm,2.7337,2.7643,2.7591,+1.120,-0.191,1.4093,,,not monotone: no order,+1.10,+1.44
+uy_amplitude,mm,34.967,35.172,35.223,+0.589,+0.144,1.4093,4.10,0.058,monotone; order not close to 2: provisional GCI,+0.55,+0.67
+frequency,Hz,5.4724,5.4727,5.4754,+0.006,+0.048,1.4093,,,not monotone: no order,,+0.28
+drag_midrange,N/m,460.89,460.93,461.05,+0.008,+0.025,1.4093,,,not monotone: no order,+0.12,+0.12
+drag_amplitude,N/m,28.365,28.099,28.144,-0.935,+0.158,1.4093,,,not monotone: no order,+0.84,+1.46
+lift_amplitude,N/m,163.07,160.09,158.13,-1.824,-1.230,1.4093,1.20,3.044,monotone; order not close to 2: provisional GCI,+0.97,+2.74
