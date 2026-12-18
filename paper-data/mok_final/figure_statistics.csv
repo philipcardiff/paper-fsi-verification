@@ -1,0 +1,14 @@
+variant,nx,peak,trough,mean
+kratos_fixed_openings,16,0.28752,0.20523,0.24583
+kratos_fixed_openings,32,0.28820,0.20779,0.24733
+kratos_fixed_openings,64,0.28500,0.20633,0.24492
+kratos_fixed_openings,96,0.28393,0.20588,0.24420
+kratos_fixed_openings,128,0.28348,0.20574,0.24392
+final,16,0.29317,0.19407,0.24221
+final,32,0.28860,0.19817,0.24224
+final,64,0.28680,0.20179,0.24346
+final,96,0.28602,0.20353,0.24403
+final,128,0.28527,0.20475,0.24430
+groupB_envelope,peak,0.2695,0.2769,
+groupB_envelope,trough,0.1967,0.1967,
+groupB_envelope,mean,0.2321,0.2466,

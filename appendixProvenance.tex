@@ -63,8 +63,7 @@ For the results whose commit is marked as an upper bound the working tree of the
 		Case / sequence & Cl. & solids4foam commit; OpenFOAM; build & Interface $p$ & Coupling; test; $\epsilon$; limit & Fluid / solid tolerance & Fixes absent; covering check & Released set-up \\
 		\midrule
 		3-D tube & H & \texttt{206437983}; v2512; G11.5 (Hookean: C, GCC 13.3 \texttt{-O3}) & acc. & RN, IQN-ILS; E; $10^{-6}$; 100 (not reached) & rel.\ $10^{-3}$ / $10^{-6}$ & \#760, \#860 ($0.021\%$); all tolerances tightened (Hookean): $\le3\times10^{-6}$ \hl{[rerun]} & full form default \\
-		Mok cavity & H & \texttt{482fa4623}; v2512; G11.5 & full & IQN-ILS; A; $10^{-5}$; 50 ($128^2$: 100) & up to 100 relaxed outer correctors, residual control / $10^{-10}$ & none; 30 instead of 100 correctors $\le2\times10^{-6}\,$m & as released \\
-		Mok cavity, Fig.~\ref{fig:mok_refs}(b) & H & \texttt{6e69ddb6c}$^a$; v2412; C & zero & IQN-ILS; E and A; $10^{-5}$; 50 & 4 outer correctors$^c$ / $10^{-10}$ & \#671, \#760, \#777, \#860; within $0.3\%$ of Table~\ref{tab:mok} & -- \\
+		Mok cavity & H & \texttt{62860e03f}; v2512; G11.5; displacement mesh motion & full & IQN-ILS; A; $10^{-5}$; 50 ($128^2$: 100) & up to 100 relaxed outer correctors, residual control / $10^{-10}$ & none; sensitivities with the earlier mesh motion & tutorial: corrected mesh Laplacian \hl{[PR]} \\
 		Flexible-bottom cavity & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & Aitken; A, $\epsilon_\mathrm{abs}=10^{-10}\,$m; $10^{-5}$; 20 (L4: 40) & $10^{-6}$ (L4: $10^{-8}$) & none & as released \\
 		Blob in treacle & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & IQN-ILS; A, $\epsilon_\mathrm{abs}=10^{-9}\,$m; $10^{-8}$; -- (max.\ 21) & $10^{-10}$ / $10^{-11}$; 20 outer correctors & none; $10^{-6}$ against $10^{-8}$: $u_y$ $0.35\%$ & \hl{[check]} \\
 		Beam in cross-flow & H & \texttt{aee0c8e35}; v2412; G13.3 & zero & IQN-ILS; A; $10^{-5}$; 30, allow \hl{[count]} & $10^{-10}$ / $10^{-6}$ & \#860 ($+0.9\%$, $-0.2\%$ on two tutorial meshes) \hl{[rerun]} & as released \\
@@ -95,7 +94,7 @@ Table~\ref{tab:cost} summarises the cost of the studies (Section~\ref{sec:cost})
 		Turek--Hron FSI3 & L3: $\approx190$\,h on 128 ranks & $\approx2.7\times10^{4}$ core-hours \\
 		Turek--Hron FSI2 & L3: $\approx185$\,h on 48 ranks & $\approx1.1\times10^{4}$ core-hours (Gmsh family) \\
 		3-D pressure-pulse tube & L4: 58.6\,h on 46 ranks & $\approx2.9\times10^{3}$ core-hours \\
-		Mok lid-driven cavity & $128^2$: 7.8\,h on 8 ranks & $\approx90$ core-hours \\
+		Mok lid-driven cavity & $128^2$: 9.1\,h on 8 ranks & $\approx105$ core-hours \\
 		Flexible-bottom cavity & L4: 5.5\,h serial & $\approx6$ core-hours \\
 		Beam in cross-flow & L4: $\approx45$ node-hours (128 cores) & $\approx2.0\times10^{4}$ core-hours \\
 		Blob in treacle & L4: 1.4\,h on 4 ranks (all levels) & $\approx12$ core-hours \\

@@ -1,0 +1,62 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       dictionary;
+    location    "constant/solid";
+    object      solidProperties.withDefaultValues;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solidModel      nonLinearGeometryTotalLagrangianTotalDisplacement;
+
+nonLinearGeometryTotalLagrangianTotalDisplacementCoeffs
+{
+    solutionAlgorithm PETScSNES;
+    predictor       yes;
+    highOrderCoeffs
+    {
+        highOrderResidual true;
+        displacement
+        {
+            polynomialOrder 3;
+            faceStencilExtraCells 15;
+            weightFunctionCoeffs
+            {
+                type            radiallySymmetricExponential;
+                k               6;
+            }
+            calcConditionNumber false;
+        }
+    }
+    stabilisation
+    {
+        momentum
+        {
+            type            alpha;
+            scaleFactor     0.1;
+        }
+        pressure
+        {
+            type            diffStencilLaplacian;
+            scaleFactor     0.5;
+        }
+    }
+    dampingCoeff    dampingCoeff [ 0 0 -1 0 0 0 0 ] 0;
+    infoFrequency   100;
+    nCorrectors     10000;
+    writeResidualField false;
+    relaxationMethod fixed;
+    restart         false;
+}
+
+
+// ************************************************************************* //

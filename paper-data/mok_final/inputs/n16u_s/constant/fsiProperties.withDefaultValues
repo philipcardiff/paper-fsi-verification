@@ -1,0 +1,81 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       IQNILS;
+    location    "constant";
+    object      fsiProperties.withDefaultValues;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+fluidSolidInterface IQNILS;
+
+"fixedRelaxationCoeffs|AitkenCoeffs|IQNILSCoeffs"
+{
+    solidPatch      interface;
+    fluidPatch      interface;
+    predictor       yes;
+    predictSolid    yes;
+    relaxationFactor 0.1;
+    outerCorrTolerance 1e-05;
+    nOuterCorr      50;
+    coupled         yes;
+    interfaceTransferMethod directMap;
+    couplingReuse   5;
+    minSignificant  1e-12;
+    writeResidualsToFile yes;
+    requireAllResidualMeasures yes;
+    allowUnconvergedCoupling false;
+    additionalMeshCorrection false;
+    couplingStartTime -1;
+    interfaceDeformationLimit 0;
+    incrementalResiduals true;
+    outerCorrAbsoluteTolerance 0;
+    separatePressureTransfer false;
+    robinPressureTolerance 0.0001;
+    robinFluxTolerance 0.0001;
+    robinConvergence residual;
+    robinSlowRate   0.9;
+    robinStallRate  0.97;
+    robinStallIterations 4;
+    robinStallToleranceFactor 10;
+    robinFluxReferenceVelocity 0;
+    robinPressureReference 0;
+    interpolatorUpdateFrequency 0;
+    GGICoeffs
+    {
+    }
+    AMICoeffs
+    {
+    }
+    RBFCoeffs
+    {
+    }
+    directMapCoeffs
+    {
+    }
+    relMinSignificant 0.001;
+    normalizeCouplingColumns 0;
+    qrSolveTolerance 1e-10;
+    qrFilterTolerance -1;
+    combinedCouplingSystem 0;
+    preciceStyleCouplingQR 0;
+    reusePreviousStepModes 0;
+    minPreviousStepModesForReuse 1;
+    maxReuseUpdateNormRatio -1;
+    reorthogonalizeCouplingColumns 0;
+    residualSumPreconditioning 0;
+    residualPreconditioningEpsilon 1e-15;
+    skipModesOnSolidPredictor 1;
+}
+
+
+// ************************************************************************* //
