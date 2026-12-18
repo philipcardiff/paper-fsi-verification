@@ -33,7 +33,7 @@ The QoI is the steady vertical tip deflection $u_y$, averaged over $t = 40$--$45
 
 The fluid meshes L1--L3 are non-nested cfMesh octree meshes~\citep{Juretic2015cfMesh} refined around the flap and the path of its tip (Table~\ref{tab:hessenthaler_meshes}, Fig.~\ref{fig:hessenthaler_geom}b); the solid mesh ($12 \times 8 \times 65$ hexahedra, total Lagrangian) is the same on every level.
 The fluid uses $\Delta t = 0.002\,\mathrm{s}$ and a blend of $75\%$ linear and $25\%$ linear-upwind convection (first-order upwind lowers the tip deflection by $17\%$); the coupling is IQN-ILS with AMI transfer and the all-measure test at $10^{-4}$, with at most 60 iterations per step.
-The primary solutions use the acceleration-only interface pressure condition (Section~\ref{sec:coupling_algorithms}), whose viscous term was not computed here; a zero normal gradient is a sensitivity check.
+The primary solutions use the full interface pressure condition~\eqref{eq:interface_pressure} (acceleration and viscous terms; the fluid carries no body force); the acceleration-only form and a zero normal gradient, computed with an earlier code version that gives the same L1 tip to $0.005\,\mathrm{mm}$, are sensitivity checks.
 
 \begin{table}[htbp]
 	\centering
@@ -52,35 +52,35 @@ The primary solutions use the acceleration-only interface pressure condition (Se
 \end{table}
 
 \paragraph{Reference solution.}
-No independent numerical solution exists, so the reference is categorised as D. Quasi-monolithic solutions on the same meshes~\citep{CardiffBatistic2026QM}, of the same lineage, also increase with refinement and lie within $0.5\%$ of ours on L3, a consistency check rather than a reference.
+No independent numerical solution exists, so the reference is categorised as D. Quasi-monolithic solutions on the same meshes~\citep{CardiffBatistic2026QM}, of the same lineage, also increase with refinement and lie within $0.6\%$ of ours on L3, a consistency check rather than a reference.
 
 \paragraph{Verification results.}
 \begin{table}[htbp]
 	\centering
 	\small
 	\setlength{\tabcolsep}{4pt}
-	\caption{Hessenthaler flap: tip deflection $u_y$ (mm, mean over $t = 40$--$45\,\mathrm{s}$) of the partitioned solutions with the acceleration and the zero-gradient interface pressure conditions, their difference, and IQN-ILS coupling iterations per step over the same window. Last two rows: changes between meshes. ${}^{\ddagger}$Iteration limit reached in many steps (see text). Source: \texttt{paper-data/hessenthaler\_rF/}.}
+	\caption{Hessenthaler flap: tip deflection $u_y$ (mm, mean over $t = 40$--$45\,\mathrm{s}$) of the partitioned solutions with the full, the acceleration-only and the zero-gradient interface pressure conditions, the difference full minus acceleration-only, and IQN-ILS coupling iterations per step over the same window. Last two rows: changes between meshes. ${}^{\ddagger}$Iteration limit reached in some steps (see text). Source: \texttt{paper-data/hessenthaler\_fullp/} and \texttt{paper-data/hessenthaler\_rF/}.}
 	\label{tab:hessenthaler_results}
-	\begin{tabular}{lrrrrr}
+	\begin{tabular}{lrrrrrrr}
 		\toprule
-		 & \multicolumn{3}{c}{$u_y$ (mm)} & \multicolumn{2}{c}{Iter./step} \\
-		\cmidrule(lr){2-4}\cmidrule(lr){5-6}
-		Mesh & acceleration & zero gradient & difference & acceleration & zero gradient \\
+		 & \multicolumn{4}{c}{$u_y$ (mm)} & \multicolumn{3}{c}{Iter./step} \\
+		\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+		Mesh & full & acc. & zero grad. & full$-$acc. & full & acc. & zero grad. \\
 		\midrule
-		L1 & $16.252$ & $16.305$ & $+0.053$ & 4.66 & 4.21 \\
-		L2 & $16.553$ & $16.661$ & $+0.108$ & 4.41 & 4.61 \\
-		L3 & $16.726$ & $16.724$ & $-0.002$ & $46.0^{\ddagger}$ & $22.8^{\ddagger}$ \\
+		L1 & $16.189$ & $16.252$ & $16.305$ & $-0.063$ & 4.77 & 4.66 & 4.21 \\
+		L2 & $16.698$ & $16.553$ & $16.661$ & $+0.145$ & 4.51 & 4.41 & 4.61 \\
+		L3 & $16.735$ & $16.726$ & $16.724$ & $+0.009$ & $9.1^{\ddagger}$ & $46.0^{\ddagger}$ & $22.8^{\ddagger}$ \\
 		\midrule
-		L1$\to$L2 & $+0.301$ & $+0.356$ & & & \\
-		L2$\to$L3 & $+0.173$ & $+0.063$ & & & \\
+		L1$\to$L2 & $+0.509$ & $+0.301$ & $+0.356$ & & & & \\
+		L2$\to$L3 & $+0.037$ & $+0.173$ & $+0.063$ & & & & \\
 		\bottomrule
 	\end{tabular}
 \end{table}
-The tip deflection increases with refinement, by $1.8\%$ and $1.0\%$ (acceleration) and $2.2\%$ and $0.4\%$ (zero gradient), and the two conditions, $0.3$--$0.7\%$ apart on L1 and L2, agree on L3 (Table~\ref{tab:hessenthaler_results}).
-On L1 and L2 the tip wanders slowly, by $0.1$--$0.2\,\mathrm{mm}$ peak to peak, so their window means are uncertain by about as much as the second change; only L3 settles.
-No observed order, Richardson value or GCI is therefore given: the result is a three-level mesh sensitivity, $16.73\,\mathrm{mm}$ on L3 with a last change of $1.0\%$ or less, not an error bound.
+The tip deflection increases with refinement, by $3.1\%$ and $0.2\%$ with the full condition ($1.8\%$ and $1.0\%$ acceleration only, $2.2\%$ and $0.4\%$ zero gradient), and the three conditions, up to $0.9\%$ apart on L1 and L2, agree on L3 to $0.07\%$ (Table~\ref{tab:hessenthaler_results}).
+On L1 and L2 the tip wanders slowly, by up to $0.25\,\mathrm{mm}$ (L1) and $0.08\,\mathrm{mm}$ (L2) peak to peak, and their $5\,\mathrm{s}$ window means differ by up to $0.03$--$0.06\,\mathrm{mm}$, so their window means are uncertain by about as much as the second change; only L3 settles. On L1 the viscous term lowers the tip by $0.07\,\mathrm{mm}$ ($0.4\%$, same code version), about the size of the window-mean wander, so this effect is only marginally resolved.
+No observed order, Richardson value or GCI is therefore given: the result is a three-level mesh sensitivity, $16.735\,\mathrm{mm}$ on L3 with a last change of $0.2\%$, not an error bound.
 The solid mesh adds an error of similar size: on a different fluid mesh, three nested solid meshes converge at an observed order of $2.2$ to a tip deflection $0.75\%$ above that on the mesh used here (\texttt{paper-data/hessenthaler\_phaseI\_verification.md}).
-On L3, many steps reach the iteration limit with the residual measure $r_1$ stalled (median $2$--$3\times10^{-4}$, maximum $1.8\times10^{-3}$), while the tip varies by less than $10^{-3}\,\mathrm{mm}$ over the window and $r_2 \approx 3\times10^{-12}$ (maximum $6\times10^{-11}$): a purely relative measure cannot be met at a steady state (Appendix~\ref{app:lessons}).
+On L3, 45 steps (20 of the 2\,501 in the window; with the acceleration-only form 2\,044, and 441 with the zero gradient) reach the iteration limit with the residual measure $r_1$ stalled (median $2.4\times10^{-4}$, maximum $1.3\times10^{-3}$ in the window), while the tip varies by less than $2\times10^{-4}\,\mathrm{mm}$ over the window and $r_2 \approx 1\times10^{-11}$ (maximum $6\times10^{-11}$): a purely relative measure cannot always be met at a steady state (Appendix~\ref{app:lessons}).
 
 \paragraph{Comparison with measurements (validation).}
 Separately, the solutions are compared with the measured tip deflection, deformed centreline and velocities on the planes $z = 10$ and $30\,\mathrm{mm}$~\citep{Hessenthaler2017a} (Table~\ref{tab:hessenthaler_validation}).
@@ -89,25 +89,28 @@ The centreline deviation is the root mean square difference in $y$ over the 59 p
 \begin{table}[htbp]
 	\centering
 	\small
-	\caption{Hessenthaler flap: comparison with the measurements~\citep{Hessenthaler2017a} for the acceleration (acc.) and zero-gradient (z.g.) interface pressure conditions: computed minus measured tip deflection ($16.41\,\mathrm{mm}$), root mean square centreline deviation, and mean velocity difference normalised by $630\,\mathrm{mm/s}$, averaged over $t = 40$--$45\,\mathrm{s}$.}
+	\caption{Hessenthaler flap: comparison with the measurements~\citep{Hessenthaler2017a} for the full, acceleration-only (acc.) and zero-gradient (z.g.) interface pressure conditions: computed minus measured tip deflection ($16.41\,\mathrm{mm}$), root mean square centreline deviation, and mean velocity difference normalised by $630\,\mathrm{mm/s}$, averaged over $t = 40$--$45\,\mathrm{s}$. Source: \texttt{paper-data/hessenthaler\_fullp/} and \texttt{paper-data/hessenthaler\_rF/}.}
 	\label{tab:hessenthaler_validation}
 	\begin{tabular}{llrrr}
 		\toprule
 		Mesh & Solution & $u_y - 16.41$ (mm) & Centreline (mm) & Velocity \\
 		\midrule
-		L1 & acc. & $-0.16$ & $0.188$ & $5.18\%$ \\
+		L1 & full & $-0.22$ & $0.201$ & $5.12\%$ \\
+		    & acc. & $-0.16$ & $0.188$ & $5.18\%$ \\
 		    & z.g. & $-0.10$ & $0.186$ & $5.06\%$ \\
-		L2 & acc. & $+0.14$ & $0.226$ & $4.93\%$ \\
+		L2 & full & $+0.29$ & $0.291$ & $4.92\%$ \\
+		    & acc. & $+0.14$ & $0.226$ & $4.93\%$ \\
 		    & z.g. & $+0.25$ & $0.275$ & $4.92\%$ \\
-		L3 & acc. & $+0.32$ & $0.308$ & $4.93\%$ \\
+		L3 & full & $+0.33$ & $0.311$ & $5.02\%$ \\
+		    & acc. & $+0.32$ & $0.308$ & $4.93\%$ \\
 		    & z.g. & $+0.31$ & $0.306$ & $4.96\%$ \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
-Refinement moves the computed tip from below the measurement on L1 to above it on L2 and L3, while the velocity difference, largest at the jet cores, changes by at most $0.3\%$ between meshes. The remaining tip discrepancy on L3, $2\%$ of the measured value, is about twice the last mesh change, and without an experimental uncertainty it can be neither attributed to the model nor judged.
+Refinement moves the computed tip from below the measurement on L1 to above it on L2 and L3, while the velocity difference, largest at the jet cores, changes by at most $0.3\%$ between meshes. The remaining tip discrepancy on L3, $2\%$ of the measured value, is much larger than the last fluid-mesh change, which is itself within the wander of the L2 window mean, and exceeds the $0.75\%$ solid-mesh estimate; without an experimental uncertainty it can be neither attributed to the model nor judged.
 
 \paragraph{Key findings.}
-For a complex three-dimensional geometry, three affordable non-nested meshes (the finest about two days of a 48-core node per run; Table~\ref{tab:cost}) give a mesh sensitivity, not an error estimate.
+For a complex three-dimensional geometry, three affordable non-nested meshes (the finest about 1.5 days of a 128-core node per run; Table~\ref{tab:cost}) give a mesh sensitivity, not an error estimate.
 A validation statement made on one mesh would credit the model with an accuracy that belongs to the discretisation error: here the model--experiment difference changes sign under refinement.
-At a steady state a purely relative residual measure cannot be met.
+At a steady state a purely relative residual measure cannot always be met.

@@ -18,7 +18,7 @@ Each row is one quantity of interest (QoI) of one case. Columns:
 | `extrapolated_value` | Richardson value, where the rules of Section 4.2 of the paper allow one |
 | `uncertainty`, `uncertainty_type` | GCI (labelled conditional or provisional where so in the paper), finest-level error against an exact reference, a last change, or a difference from the reference |
 | `reference_value`, `reference_source`, `reference_category` | the reference and its category (A exact, B independently converged, C partly quantified, D no qualified independent reference; Table 1 of the paper) |
-| `status` | `final`, or `pending` where the result is being recomputed |
+| `status` | `final`, `pending` where the result is being recomputed, or `sensitivity` for a variant kept as a sensitivity check |
 | `paper_table`, `source` | the appendix table and the table, section or paper-data file the value is taken from |
 
 Every value is copied from the paper's tables and text, except the collapsible-channel

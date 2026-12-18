@@ -68,7 +68,7 @@ For the results whose commit is marked as an upper bound the working tree of the
 		Flexible-bottom cavity & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & Aitken; A, $\epsilon_\mathrm{abs}=10^{-10}\,$m; $10^{-5}$; 20 (L4: 40) & $10^{-6}$ (L4: $10^{-8}$) & none & as released \\
 		Blob in treacle & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & IQN-ILS; A, $\epsilon_\mathrm{abs}=10^{-9}\,$m; $10^{-8}$; -- (max.\ 21) & $10^{-10}$ / $10^{-11}$; 20 outer correctors & none; $10^{-6}$ against $10^{-8}$: $u_y$ $0.35\%$ & \hl{[check]} \\
 		Beam in cross-flow & H & \texttt{aee0c8e35}; v2412; G13.3 & zero & IQN-ILS; A; $10^{-5}$; 30, allow \hl{[count]} & $10^{-10}$ / $10^{-6}$ & \#860 ($+0.9\%$, $-0.2\%$ on two tutorial meshes) \hl{[rerun]} & as released \\
-		Hessenthaler flap & H & \texttt{206437983}+\#676$^\ell$; v2512; G11.5 & acc. (zero) & IQN-ILS; A; $10^{-4}$; 60, allow (L3: 2\,044 acc., 441 zero) & 20 outer correctors$^c$ / $10^{-6}$ & \#760, \#777 \hl{[L1 A/B]} & acceleration option missing \hl{[PR]} \\
+		Hessenthaler flap & H & \texttt{ab0d18ba9} (PR \#860; bit-identical to \texttt{62860e03f}); v2512; G13.3 (acc., zero: \texttt{206437983}+\#676$^\ell$; G11.5) & full (acc., zero) & IQN-ILS; A; $10^{-4}$; 60, allow (L3: 45 full, 2\,044 acc., 441 zero) & up to 20 outer correctors, residual control ($10^{-5}$) / $10^{-6}$ & none (full); \#760, \#777 for acc., zero: L1 tip $+0.005\,$mm & paper set-up not in tutorial \hl{[PR]} \\
 		\bottomrule
 	\end{tabular}
 \end{sidewaystable}
@@ -99,7 +99,7 @@ Table~\ref{tab:cost} summarises the cost of the studies (Section~\ref{sec:cost})
 		Flexible-bottom cavity & L4: 5.5\,h serial & $\approx6$ core-hours \\
 		Beam in cross-flow & L4: $\approx45$ node-hours (128 cores) & $\approx2.0\times10^{4}$ core-hours \\
 		Blob in treacle & L4: 1.4\,h on 4 ranks (all levels) & $\approx12$ core-hours \\
-		Hessenthaler flap & L3: 37--54\,h on 48 ranks & $\approx5\times10^{3}$ core-hours \\
+		Hessenthaler flap & L3: 36\,h on 128 ranks (full; acc./zero 54/37\,h on 48 ranks) & $\approx4.6\times10^{3}$ core-hours per run \\
 		\bottomrule
 	\end{tabular}
 \end{table}
