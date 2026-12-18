@@ -111,7 +111,7 @@ FSI1 is steady; our values are those of the cubic-solid study of Section~\ref{se
 Table~\ref{tab:fsi1} gives an earlier four-level study with the standard solid and the all-measure coupling test, integrated in pseudo-time with IQN-ILS ($2.6$--$3.0$ coupling iterations per step), kept for its fourth level and its time-step check; it was computed with another code version and interface pressure condition, so the two sequences are not to be combined.
 In it all four QoIs converge monotonically; $u_x$ converges at first order from below and crosses the Featflow value between 4x and 8x, whereas the Featflow $u_x$ converges from above, so $u_x$ is the least converged QoI of both sequences.
 Doubling the pseudo-time step at 4x changes every QoI by at most $0.012\%$, every run is steady to a relative spread of at most $2.2\times10^{-4}$ over its last $6\,\mathrm{s}$, and in a two-level study with the either-measure test IQN-ILS and Robin--Neumann agree to $0.01\%$.
-For FSI3 (Table~\ref{tab:refvals_fsi3}; \hl{[rerun pending]}) the mean is (max+min)/2 and the amplitude (max$-$min)/2, averaged over the last five full periods before $t = 6\,\mathrm{s}$ with the inflow imposed impulsively at $t = 0$ and the flag held rigid to $t = 2\,\mathrm{s}$; the frequency is that of $u_y$.
+For FSI3 (Table~\ref{tab:refvals_fsi3}) the mean is (max+min)/2 and the amplitude (max$-$min)/2, averaged over the last five full periods before $t = 6\,\mathrm{s}$ with the inflow imposed impulsively at $t = 0$ and the flag held rigid to $t = 2\,\mathrm{s}$; the frequency is that of $u_y$.
 For FSI2 (Table~\ref{tab:refvals_fsi2}) the definitions are the same, over the last five full periods before $t = 16\,\mathrm{s}$, with the inflow ramped over $t < 2\,\mathrm{s}$ and the flag held rigid to $t = 2\,\mathrm{s}$. Over that window the response is periodic: the per-period values of L3 vary by at most $0.1\%$ (lift amplitude), and over every window of three to five periods within it the L3 values vary by at most $0.03\%$ (Section~\ref{sec:fsi2}). The $u_x$ mean and the drag amplitude converge at observed orders near the formal value, so their Richardson values and GCIs are given as conditional indicators; for the other monotone QoIs the GCI is a provisional indicator.
 
 \begin{table}[htbp]
@@ -156,19 +156,19 @@ For FSI2 (Table~\ref{tab:refvals_fsi2}) the definitions are the same, over the l
 \begin{table}[htbp]
 	\centering
 	\small
-	\caption{Turek--Hron FSI3: QoIs on L3 of the Gmsh family, provisional GCIs centred on L3 (none where the sequence is not monotone), and the reference of~\citet{Failer2020} (level 6, category B, uncertainty $\approx0.3\%$, for the drag amplitude $\approx0.6\%$; frequency: category C). No Richardson value is given. From Table~\ref{tab:hronturek_gmsh}.}
+	\caption{Turek--Hron FSI3: QoIs on L3 of the Gmsh family, provisional GCIs centred on L3 (none where the sequence has no observed order), and the reference of~\citet{Failer2020} (level 6, category B, uncertainty $\approx0.3\%$, for the drag amplitude $\approx0.6\%$; frequency: category C). No Richardson value is given. From Table~\ref{tab:hronturek_gmsh}.}
 	\label{tab:refvals_fsi3}
 	\begin{tabular}{lrrr}
 		\toprule
 		Quantity & L3 & GCI (provisional) & Reference \\
 		\midrule
-		$u_x$ mean (mm) & $-2.947$ & $0.03\%$ & $-2.890$ \\
-		$u_x$ amplitude (mm) & 2.786 & $0.02\%$ & 2.729 \\
-		$u_y$ amplitude (mm) & 35.33 & $0.16\%$ & 35.03 \\
-		frequency (Hz) & 5.4746 & $0.01\%$ & 5.460$^F$ \\
-		drag mean (N/m) & 461.3 & $0.04\%$ & 460.5 \\
-		drag amplitude (N/m) & 28.33 & -- & 27.91 \\
-		lift amplitude (N/m) & 159.1 & $2.6\%$ & 156.6 \\
+		$u_x$ mean (mm) & $-2.919$ & -- & $-2.890$ \\
+		$u_x$ amplitude (mm) & 2.759 & -- & 2.729 \\
+		$u_y$ amplitude (mm) & 35.22 & $0.06\%$ & 35.03 \\
+		frequency (Hz) & 5.4754 & -- & 5.460$^F$ \\
+		drag mean (N/m) & 461.0 & -- & 460.5 \\
+		drag amplitude (N/m) & 28.14 & -- & 27.91 \\
+		lift amplitude (N/m) & 158.1 & $3.0\%$ & 156.6 \\
 		\bottomrule
 		\multicolumn{4}{l}{\footnotesize $^F$~Featflow level 4; not given by~\citet{Failer2020}.}
 	\end{tabular}

@@ -1,0 +1,9 @@
+elements 96712 quads 96704 tris 8; in-plane aspect max 6.30 at (2.4987,0.4023), p99 3.34
+corner (0.6, 0.21): first cell normal to the flag side 0.3000 mm, normal to the end face 0.3000 mm
+corner (0.6, 0.19): first cell normal to the flag side 0.3000 mm, normal to the end face 0.3000 mm
+region tip corner box (0.6-0.604, 0.206-0.214): cells 84 median h 0.5991 mm
+region collar flag top (0.3-0.55, 0.21-0.214): cells 2184 median h 0.6806 mm
+region near wake (0.61-0.7, 0.15-0.25): cells 1244 median h 2.5867 mm
+region wake band (0.8-1.4, 0.12-0.28): cells 7975 median h 3.4803 mm
+region far field (1.7-2.4): cells 9345 median h 4.3911 mm
+region wall strip bottom (0-2.5, y<0.008): cells 8000 median h 1.5779 mm

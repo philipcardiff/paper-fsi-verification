@@ -205,7 +205,7 @@ The frequently quoted Turek--Hron FSI3 values differ from the detailed reference
 Of the ten problems without an exact reference, four have an independently converged reference, and only two of these are published values.
 
 \paragraph{Agreement on coarse meshes can mislead.}
-The FSI3 displacements agree with an independent reference to $0.3\%$ on the coarsest of three levels, but move away from it under refinement, to $2\%$ in $u_x$ on $3.9\times10^5$ fluid cells, while their changes shrink at observed orders of three and above; they are not resolved to the level of their difference from the reference.
+The FSI3 displacements agree with an independent reference to $0.2\%$ on the coarsest of three levels but only to $1\%$ in $u_x$ on $3.8\times10^5$ fluid cells, where a regenerated mesh of the same resolution changes $u_x$ by more than a refinement level; they are not resolved to the level of their difference from the reference.
 The peak displacement of the three-dimensional tube is not monotone on three levels, and only a fourth, with $8.2\times10^{6}$ fluid cells, shows its change falling to $0.07\%$.
 
 \paragraph{An exact solution at finite deformation exposes errors that comparisons cannot.}
@@ -220,7 +220,7 @@ A coupling test that accepts a step when either of two residual measures meets t
 Requiring every measure to meet the tolerance, with tolerance sweeps at fixed discretisation, controls it.
 
 \paragraph{An open, tiered suite makes rigorous verification routine.}
-The exact and inexpensive independently converged problems form a core suite whose routine subset runs in hours on a workstation; the three-dimensional and self-excited problems, whose finest levels cost up to $\approx2.4\times10^{4}$ core-hours, form an extended suite.
+The exact and inexpensive independently converged problems form a core suite whose routine subset runs in hours on a workstation; the three-dimensional and self-excited problems, whose finest levels cost up to $\approx2.4\times10^{4}$ core-hours \hl{[update after FSI2 L3]}, form an extended suite.
 With machine-readable references and solver-independent problem definitions, the suite can be applied to any FSI method.
 
 Its limits are stated with each case: the Turek--Hron FSI2 and FSI3 sequences are not shown to be asymptotic, and the three-dimensional tube and the Hessenthaler flap still lack a qualified independent reference.

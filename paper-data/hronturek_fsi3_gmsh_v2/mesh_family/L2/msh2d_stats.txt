@@ -1,0 +1,9 @@
+elements 191266 quads 191254 tris 12; in-plane aspect max 6.28 at (2.4991,0.4022), p99 3.73
+corner (0.6, 0.21): first cell normal to the flag side 0.2121 mm, normal to the end face 0.2121 mm
+corner (0.6, 0.19): first cell normal to the flag side 0.2121 mm, normal to the end face 0.2121 mm
+region tip corner box (0.6-0.604, 0.206-0.214): cells 170 median h 0.4236 mm
+region collar flag top (0.3-0.55, 0.21-0.214): cells 4420 median h 0.4743 mm
+region near wake (0.61-0.7, 0.15-0.25): cells 2521 median h 1.9314 mm
+region wake band (0.8-1.4, 0.12-0.28): cells 15889 median h 2.4588 mm
+region far field (1.7-2.4): cells 18828 median h 3.1456 mm
+region wall strip bottom (0-2.5, y<0.008): cells 15554 median h 1.1370 mm
