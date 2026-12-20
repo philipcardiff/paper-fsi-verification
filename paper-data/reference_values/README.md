@@ -39,10 +39,11 @@ build (a421f063d, zero-gradient interface pressure) and must not be combined wit
 The Turek-Hron FSI3 values are those of L3 of the v2 Gmsh family with the full interface pressure
 condition (solids4foam 482fa4623; `../hronturek_fsi3_gmsh_v2/`, Table `tab:hronturek_gmsh`). The FSI3
 reference is category B (uncertainty about 0.3%, 0.6% for the drag amplitude), except for the
-frequency, which only Featflow gives (category C). The Turek-Hron FSI2 values are those of L3 of the Gmsh family over the
-last five full periods before t = 16 s, with conditional Richardson values for the u_x mean and
-the drag amplitude
-(`../hronturek_fsi2_gmsh/`, Table `tab:hronturek_fsi2`). The cavity reference is the SU2-CalculiX limit
+frequency, which only Featflow gives (category C). The Turek-Hron FSI2 values are those of L3 of the v2 Gmsh family
+with the full interface pressure condition (solids4foam 482fa4623), over the last five full periods
+before t = 16 s; no QoI has an order near 2, so there are no Richardson values, and the GCIs of the
+frequency, drag mean and lift amplitude are provisional (`../hronturek_fsi2_gmsh_v2/`, Table
+`tab:hronturek_fsi2`). The cavity reference is the SU2-CalculiX limit
 (`../cavity_su2_calculix/`), with the FEniCSx limit as the second independent solution
 (category B).
 

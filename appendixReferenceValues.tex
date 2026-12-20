@@ -112,7 +112,7 @@ Table~\ref{tab:fsi1} gives an earlier four-level study with the standard solid a
 In it all four QoIs converge monotonically; $u_x$ converges at first order from below and crosses the Featflow value between 4x and 8x, whereas the Featflow $u_x$ converges from above, so $u_x$ is the least converged QoI of both sequences.
 Doubling the pseudo-time step at 4x changes every QoI by at most $0.012\%$, every run is steady to a relative spread of at most $2.2\times10^{-4}$ over its last $6\,\mathrm{s}$, and in a two-level study with the either-measure test IQN-ILS and Robin--Neumann agree to $0.01\%$.
 For FSI3 (Table~\ref{tab:refvals_fsi3}) the mean is (max+min)/2 and the amplitude (max$-$min)/2, averaged over the last five full periods before $t = 6\,\mathrm{s}$ with the inflow imposed impulsively at $t = 0$ and the flag held rigid to $t = 2\,\mathrm{s}$; the frequency is that of $u_y$.
-For FSI2 (Table~\ref{tab:refvals_fsi2}) the definitions are the same, over the last five full periods before $t = 16\,\mathrm{s}$, with the inflow ramped over $t < 2\,\mathrm{s}$ and the flag held rigid to $t = 2\,\mathrm{s}$. Over that window the response is periodic: the per-period values of L3 vary by at most $0.1\%$ (lift amplitude), and over every window of three to five periods within it the L3 values vary by at most $0.03\%$ (Section~\ref{sec:fsi2}). The $u_x$ mean and the drag amplitude converge at observed orders near the formal value, so their Richardson values and GCIs are given as conditional indicators; for the other monotone QoIs the GCI is a provisional indicator.
+For FSI2 (Table~\ref{tab:refvals_fsi2}) the definitions are the same, over the last five full periods before $t = 16\,\mathrm{s}$, with the inflow ramped over $t < 2\,\mathrm{s}$ and the flag held rigid to $t = 2\,\mathrm{s}$. Over that window the response is periodic: the per-period values of L3 vary by at most $0.04\%$ (lift amplitude), and over every window of three to five periods within it the L3 values vary by at most $0.014\%$ (Section~\ref{sec:fsi2}). No QoI converges at an observed order near the formal value, so no Richardson value is given; for the frequency, the drag mean and the lift amplitude the GCI is a provisional indicator.
 
 \begin{table}[htbp]
 	\centering
@@ -177,20 +177,20 @@ For FSI2 (Table~\ref{tab:refvals_fsi2}) the definitions are the same, over the l
 \begin{table}[htbp]
 	\centering
 	\footnotesize
-	\caption{Turek--Hron FSI2: QoIs on L3 of the Gmsh family over the last five full periods before $t = 16\,\mathrm{s}$, Richardson values with the observed order and GCIs centred on L3 (c: conditional, p: provisional; none where the sequence has no observed order), the reference (Featflow level-4 table, $\Delta t = 0.0005\,\mathrm{s}$, category C) and its change from level 3 to level 4. From Table~\ref{tab:hronturek_fsi2}.}
+	\caption{Turek--Hron FSI2: QoIs on L3 of the Gmsh family over the last five full periods before $t = 16\,\mathrm{s}$, GCIs centred on L3 (provisional; none where the sequence has no observed order), the reference (Featflow level-4 table, $\Delta t = 0.0005\,\mathrm{s}$, category C) and its change from level 3 to level 4. From Table~\ref{tab:hronturek_fsi2}.}
 	\label{tab:refvals_fsi2}
 	\setlength{\tabcolsep}{4pt}
-	\begin{tabular}{lrrrrr}
+	\begin{tabular}{lrrrr}
 		\toprule
-		Quantity & L3 & Richardson & GCI & Reference & Ref., level 3$\to$4 \\
+		Quantity & L3 & GCI & Reference & Ref., level 3$\to$4 \\
 		\midrule
-		$u_x$ mean (mm) & $-15.22$ & $-15.23$ (c) & $0.06\%$ (c) & $-14.85$ & $-2.6\%$ \\
-		$u_x$ amplitude (mm) & 12.99 & -- & $0.001\%$ (p) & 12.70 & $+2.0\%$ \\
-		$u_y$ amplitude (mm) & 82.71 & -- & -- & 81.6 & $+1.1\%$ \\
-		frequency (Hz) & 1.9306 & -- & $0.05\%$ (p) & 1.93 & $0\%$ \\
-		drag mean (N/m) & 217.7 & -- & $0.02\%$ (p) & 215.06 & $+0.9\%$ \\
-		drag amplitude (N/m) & 80.17 & 80.03 (c) & $0.23\%$ (c) & 77.65 & $+2.5\%$ \\
-		lift amplitude (N/m) & 243.2 & -- & $0.10\%$ (p) & 237.8 & $+1.3\%$ \\
+		$u_x$ mean (mm) & $-15.18$ & -- & $-14.85$ & $-2.6\%$ \\
+		$u_x$ amplitude (mm) & 12.97 & -- & 12.70 & $+2.0\%$ \\
+		$u_y$ amplitude (mm) & 82.58 & -- & 81.6 & $+1.1\%$ \\
+		frequency (Hz) & 1.9312 & $0.004\%$ & 1.93 & $0\%$ \\
+		drag mean (N/m) & 217.3 & $0.30\%$ & 215.06 & $+0.9\%$ \\
+		drag amplitude (N/m) & 79.80 & -- & 77.65 & $+2.5\%$ \\
+		lift amplitude (N/m) & 242.4 & $0.90\%$ & 237.8 & $+1.3\%$ \\
 		\bottomrule
 	\end{tabular}
 \end{table}

@@ -1,0 +1,10 @@
+benchmark fsi2
+level 3
+family gmsh_v2 (geometrically similar tip corners)
+fluid points md5 745607db84826055c9955e988b00a15c
+solid 124+736 x 48
+deltaT 0.0002
+endTime 16
+ranks 46
+template W4 L1_tpsgOn (fsi2_dev), solids4foam 0fcb7307c
+build solids4foam PR 860 head 482fa462317362561f986eb9a89952b789e13bf5 (/scratch/pcardiff/OpenFOAM/gmshv2-860-v2512); interface pressure full (movingWallPressure viscousTerm yes, wall-face viscous term)

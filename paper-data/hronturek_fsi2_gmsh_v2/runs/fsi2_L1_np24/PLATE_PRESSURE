@@ -1,0 +1,8 @@
+mode full
+    plate
+    {
+        type            movingWallPressure;
+        viscousTerm     yes;
+        gradient        uniform 0;
+        value           uniform 0;
+    }
