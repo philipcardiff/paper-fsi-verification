@@ -124,8 +124,8 @@ Against the refine-1 reference the same-$\Delta t$ differences of FE S3 and of L
 \item \textbf{Overlap and added value.} PR~\#30 (FEBio) found a row-parity mechanism, absent in $P_2/P_1$; PR~\#51 and \#74 supply the solids4foam series, the extrapolated reference and the explanation of the floor. The added value is modest: a third discretisation close to the extrapolated reference \uref, an equal-$\Delta t$ time-error pattern matching oomph-lib's (exploratory), and an open-loop model-form gap of the same sign as, and larger than, the residual offsets (beam still converging, closed loop not estimated).
 \end{itemize}
 
-\section*{AI-use disclosure (placeholder for author review)}
-\hl{TBD by the authors:} AI coding and writing assistants (Anthropic Claude) were used to implement and run the FEniCSx code, post-process results, audit them internally and draft this text; the authors are to confirm, edit and take responsibility for the content, and to agree the wording against the journal's policy. No authorship is assigned to an AI system.
+\section*{AI-use disclosure}
+The formulation, the discretisation and the verification strategy of this study (the mesh and time-step studies, the acceptance criteria and the comparisons with the reference solutions) were chosen by S.~Pamulaparthi Venkata, who directed the work iteratively, assessed the results and decided which discrepancies required further investigation. Generative AI coding agents (Claude, Anthropic: Claude Sonnet 5.5, and Claude Opus 5.5 for the December 2026 revisions) implemented the FEniCSx code, prepared and ran the simulations, post-processed the results, investigated numerical discrepancies, carried out the internal audits and drafted this report. These checks (automated tests, acceptance criteria fixed before the runs, internal AI audits and comparisons with the reference solutions) were made within the same group and tooling; they are not an independent external verification. No authorship is assigned to an AI system, and the authors take responsibility for the content.
 
 \bibliography{bibliography}
 
