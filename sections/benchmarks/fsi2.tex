@@ -4,7 +4,7 @@
 
 \paragraph{Problem and purpose.}
 FSI2, the Turek--Hron member with the heaviest and most flexible flag (Section~\ref{sec:fsi23}, Fig.~\ref{fig:hronturek_geom}), flaps at large amplitude, which strongly distorts the fluid mesh and tests the coupling and the mesh motion under large self-excited motion.
-The definition, the Gmsh meshes and the numerical settings are those of Section~\ref{sec:fsi23} (the sharp-edge filter, absent as there, was not tested on FSI2); the fixed fluid correctors have no residual control, so their iterative error is part of the coupling-tolerance check below.
+The definition, the Gmsh meshes and the numerical settings are those of Section~\ref{sec:fsi23} (the build, as there, predates the sharp-edge filter, whose effect was not tested on FSI2); the fixed fluid correctors have no residual control, so their iterative error is part of the coupling-tolerance check below.
 The QoIs are evaluated over the last five full periods before $t = 16\,\mathrm{s}$ ($t \approx 13.19$--$15.78\,\mathrm{s}$ on L3), which begin more than $5\,\mathrm{s}$ after the amplitude saturates.
 The time step is twice that of FSI3 (about 1\,300 to 2\,600 steps per period; Table~\ref{tab:hronturek_fsi2}), since the mean inflow is half and the flag-tip speed similar, and is reduced with the mesh, so the study is scaled.
 Two further runs of L1 to $t = 12\,\mathrm{s}$ measure the iterative and temporal errors, with the earlier build and the acceleration-only pressure condition on the same L1 fluid mesh (Appendix~\ref{app:provenance}): a coupling tolerance of $10^{-7}$ (at most 100 iterations) and a halved time step (\texttt{paper-data/hronturek\_fsi2\_gmsh/sensitivity\_L1/}).

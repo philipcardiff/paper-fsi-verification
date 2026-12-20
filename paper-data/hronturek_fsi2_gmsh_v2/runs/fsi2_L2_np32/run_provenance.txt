@@ -1,5 +1,5 @@
 job 1342363 on sonic91.compute Fri 11 Dec 04:29:55 GMT 2026 ranks 32
-solids4Foam /scratch/pcardiff/OpenFOAM/gmshv2-860-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+solids4Foam <isolated build>/platforms/linux64GccDPInt32Opt/bin/solids4Foam
 solids4foam commit 482fa462317362561f986eb9a89952b789e13bf5
 Model name:                              INTEL(R) XEON(R) GOLD 6542Y
 mode full
