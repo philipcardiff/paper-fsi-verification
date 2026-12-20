@@ -1,0 +1,6 @@
+job 1342364 on sonic63.compute Fri 11 Dec 07:51:00 GMT 2026 ranks 46
+solids4Foam <isolated build>/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+solids4foam commit 482fa462317362561f986eb9a89952b789e13bf5
+Model name:                              Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz
+mode full
+run exit=0 Sun 20 Dec 13:05:23 GMT 2026

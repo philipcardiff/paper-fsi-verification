@@ -1,0 +1,11 @@
+qoi,unit,L1,L2,L3,change_L1_L2_pct,change_L2_L3_pct,r_eff,observed_order,richardson_value,richardson_vs_L3_pct,gci_pct,label,Featflow_L4,L3_vs_Featflow_L4_pct,Featflow_L3_to_L4_pct,L1_vs_Featflow_L4_pct,TurekHron2006_summary
+ux_midrange,mm,-15.1852,-15.1953,-15.1825,-0.066,+0.084,1.4093,,,,,not monotone or change not decreasing: no order,-14.85,-2.24,-2.56,-2.26,-14.58
+ux_amplitude,mm,12.9689,12.9709,12.9669,+0.016,-0.031,1.4093,,,,,not monotone or change not decreasing: no order,12.7,+2.10,+2.01,+2.12,12.44
+uy_midrange,mm,1.27809,1.26785,1.27107,-0.801,+0.254,1.4093,,,,,not monotone or change not decreasing: no order,1.3,-2.23,+4.84,-1.69,1.23
+uy_amplitude,mm,82.6183,82.6026,82.5798,-0.019,-0.028,1.4093,,,,,not monotone or change not decreasing: no order,81.6,+1.20,+1.12,+1.25,80.6
+frequency,Hz,1.93584,1.93169,1.9312,-0.215,-0.025,1.4093,6.23,,,0.004,"monotone, decreasing change: provisional GCI",1.93,+0.06,+0.00,+0.30,2.0
+drag_midrange,N/m,218.153,217.655,217.345,-0.228,-0.143,1.4093,1.37,,,0.297,"monotone, decreasing change: provisional GCI",215.06,+1.06,+0.94,+1.44,208.83
+drag_amplitude,N/m,80.7673,80.298,79.7953,-0.581,-0.626,1.4093,,,,,not monotone or change not decreasing: no order,77.65,+2.76,+2.52,+4.01,73.75
+lift_amplitude,N/m,245.167,243.492,242.446,-0.683,-0.430,1.4093,1.37,,,0.900,"monotone, decreasing change: provisional GCI",237.8,+1.95,+1.28,+3.10,234.2
+drag_amplitude_smoothed,N/m,80.6967,80.2292,79.7347,-0.579,-0.616,1.4093,,,,,not monotone or change not decreasing: no order,77.65,+2.68,+2.52,+3.92,73.75
+lift_amplitude_smoothed,N/m,244.985,243.315,242.238,-0.682,-0.443,1.4093,1.28,,,1.011,"monotone, decreasing change: provisional GCI",237.8,+1.87,+1.28,+3.02,234.2

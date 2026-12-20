@@ -1,5 +1,9 @@
 # Turek–Hron FSI2 on the Gmsh unstructured fluid family (levels 1–3)
 
+**Superseded** by `../hronturek_fsi2_gmsh_v2/` (v2 family with refined flag-tip corners, full interface
+pressure condition, build `482fa4623`). Kept as history and for the L1 checks in `sensitivity_L1/`,
+which the paper still uses.
+
 These are the FSI2 results of the paper (Section 5.3.1, Table `tab:hronturek_fsi2`, Figure
 `fig:fsi2_histories`, Appendix E Table `tab:refvals_fsi2`). They replace the two-level FSI2 study on
 the uniform block-structured family (1x, 2x), of which the paper keeps only the coupling-tolerance

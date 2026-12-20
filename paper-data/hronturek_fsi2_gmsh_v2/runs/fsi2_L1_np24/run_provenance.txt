@@ -1,0 +1,6 @@
+job 1342362 on sonic85.compute Thu 10 Dec 18:09:28 GMT 2026 ranks 24
+solids4Foam <isolated build>/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+solids4foam commit 482fa462317362561f986eb9a89952b789e13bf5
+Model name:                              INTEL(R) XEON(R) GOLD 6542Y
+mode full
+run exit=0 Fri 11 Dec 09:09:52 GMT 2026
