@@ -123,7 +123,7 @@ WM_OPTIONS is `linux64GccDPInt32Opt`. The OpenFOAM-v2512 rule file has been edit
 
 FSI3 8x' build:
 
-- `/project/home/p201136/philip-ht/env-ht8.sh` says "src = 30d6e22f3 + PR #562 / 541f5b008,
+- `$PROJECT2-ht/env-ht8.sh` says "src = 30d6e22f3 + PR #562 / 541f5b008,
   source-built OpenFOAM v2512, foss-2024a (GCC 13.3)".
 - It sources the same openfoam-v2512, so its flags are the same.
 - Its `s4f-8x` lib (2026-10-14) shows GCC 13.3.0 and NEEDED libpetsc.so.3.22.
@@ -138,7 +138,7 @@ Confidence: high.
 ## 3. PETSc versions
 
 - **Mac:**
-  - `PETSC_DIR=/Users/philipc/code/petsc/`, `PETSC_ARCH=arch-darwin-c-opt` (git
+  - `PETSC_DIR=$HOME/code/petsc/`, `PETSC_ARCH=arch-darwin-c-opt` (git
     `v3.22.2-4-g745e2eeb5eb`; petscversion.h is 3.22.2).
   - Every solids4foam dylib links `.../arch-darwin-c-opt/lib/libpetsc.3.22.dylib (current version 3.22.2)`.
     This holds for v2512, v2412 and monoBuild/ring3.
@@ -298,13 +298,13 @@ Commands were read-only (file listings, `readelf -p .comment`, `git log`, build 
 - **UCD Sonic.** `~/OpenFOAM/env-v2512.sh` loads `openmpi/5.0.5-gcc-11.5.0` and OpenFOAM
   v2512 built from source (`WM_COMPILER=Gcc`, `WM_OPTIONS=linux64GccDPInt32Opt`); `g++` is
   `/usr/bin/g++`, GCC 11.5.0 20240719 (Red Hat 11.5.0-14). The `.comment` section of
-  `libsolids4FoamModels.so` in every Sonic user build (`/scratch/pcardiff/OpenFOAM/{gmshpart,
+  `libsolids4FoamModels.so` in every Sonic user build (`$SCRATCH/OpenFOAM/{gmshpart,
   mwp721,mwp721gp,pr760,mokrelax,mokfd,pcardiff}-v2512`, `~/OpenFOAM/pcardiff-v2512`) and of
   OpenFOAM's `libfiniteVolume.so` reads `GCC: (GNU) 11.5.0 20240719 (Red Hat 11.5.0-14)`.
   The wmake rules give `c++OPT = -O3` (`wmake/rules/linux64Gcc/c++Opt`) and no `-march`;
-  the compile lines of `/scratch/pcardiff/mwp721/log.Allwmake.s4f` confirm
+  the compile lines of `$SCRATCH/mwp721/log.Allwmake.s4f` confirm
   `g++ -std=c++17 -m64 -pthread ... -O3 -DNoRepository -ftemplate-depth-100 ... -fPIC`.
-  The FSI3 Gmsh L1-L2 source tree `/scratch/pcardiff/s4f-gmshpart` is at `9e6d1bfb2`, clean.
+  The FSI3 Gmsh L1-L2 source tree `$SCRATCH/s4f-gmshpart` is at `9e6d1bfb2`, clean.
   Applies to: ring (Table tab:ring, tolerance sweep), FSI3 Gmsh L1-L2 and L1 checks, FSI3
   block-structured 4x, 3dTube time-step/StVK/axisymmetric runs, Hessenthaler, FEBio-ring
   solids4foam side.
@@ -317,7 +317,7 @@ Commands were read-only (file listings, `readelf -p .comment`, `git log`, build 
   `build.log` has 359 compile lines, all `-O3`, none with `-march`; the library's
   `.comment` reads `GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0`. The sibling run `blob_fs`
   (coupling reuse 5) differs in the fourth digit and is not the one reported.
-- **MeluXina, FSI3 Gmsh L3.** `/project/home/p201287/philip/fsi3-l3`: `env.sh` loads
+- **MeluXina, FSI3 Gmsh L3.** `$PROJECT/fsi3-l3`: `env.sh` loads
   `env/staging/2024.1`, `foss/2024a` and PETSc 3.22.0 and a user-built OpenFOAM v2512;
   `log.build.5468633` (build of `9e6d1bfb2`, clean tree) has 366 compile lines, all with
   `-O2 -fno-tree-vectorize -march=znver2` (no `-fno-math-errno`); the library's `.comment`

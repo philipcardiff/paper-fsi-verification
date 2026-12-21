@@ -6,10 +6,10 @@ selection, an extra mesh128 member and, for the strict variants,
 requireAllResidualMeasures yes in fsiProperties.iqnils. The variants ending
 in 0 also set couplingReuse 0 (no reuse of earlier time steps' IQN-ILS
 modes, as before solids4foam #587).
-Usage: mok_var.py VARIANT STUDY MEMBER OUT_DIR [driver args]"""
-import importlib.util, re, sys
+Usage: SOLIDS4FOAM_ROOT=<source tree> mok_var.py VARIANT STUDY MEMBER OUT_DIR [driver args]"""
+import importlib.util, os, re, sys
 from pathlib import Path
-DRV = Path("/project/home/p201287/philip/qm-a421/solids4foam/tutorials/"
+DRV = Path(os.environ["SOLIDS4FOAM_ROOT"]) / ("tutorials/"
            "fluidSolidInteraction/mokLidDrivenCavity/verification/scripts/"
            "mok_lid_driven_cavity_verification.py")
 spec = importlib.util.spec_from_file_location("mokv", DRV)

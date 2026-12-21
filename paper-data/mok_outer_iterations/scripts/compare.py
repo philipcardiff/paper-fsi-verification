@@ -1,15 +1,16 @@
 """Compare the outer-iteration variants with the recorded 30-iteration runs.
-Usage: python3 compare.py OUT_DIR   (Mac paths; recorded runs absent, compared by QoI only)
+Usage: SOLIDS4FOAM_ROOT=<source tree> MEMBERS=<dir written by run_member.sh> python3 compare.py OUT_DIR
+(the recorded runs are not archived: set RECORDED to their directory, or they are skipped)
 Writes OUT_DIR/summary.csv, OUT_DIR/differences.csv and copies histories."""
-import csv, importlib.util, math, shutil, sys
+import csv, importlib.util, math, os, shutil, sys
 from pathlib import Path
-DRV = Path("/Users/philipc/claude-runs/s4f-mokouter-build/tutorials/fluidSolidInteraction/"
+DRV = Path(os.environ["SOLIDS4FOAM_ROOT"]) / ("tutorials/fluidSolidInteraction/"
            "mokLidDrivenCavity/verification/scripts/mok_lid_driven_cavity_verification.py")
 spec = importlib.util.spec_from_file_location("mokv", DRV); m = importlib.util.module_from_spec(spec)
 sys.modules["mokv"] = m; spec.loader.exec_module(m)
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-REC = Path("/nonexistent-recorded-runs")  # recorded runs are on Sonic only
-NEW = Path("/Users/philipc/claude-runs/mokouter/members")
+REC = Path(os.environ.get("RECORDED", "recorded"))
+NEW = Path(os.environ.get("MEMBERS", "members"))
 MEMBERS = [("mesh", "mesh64", 0.05), ("mesh", "mesh96", 0.025), ("timestep", "dt0.1", 0.1)]
 VARIANTS = ["recorded", "base30", "it100", "tight100"]
 W0, W1, P = 20.0, 70.0, 5.0

@@ -3,7 +3,7 @@
 #SBATCH --nodes=1
 #SBATCH --constraint=6542
 #SBATCH --no-requeue
-#SBATCH --output=/scratch/pcardiff/mmsverif/logs/mms-%j.out
+#SBATCH --output=mms-%j.out
 # Env: CASE (case directory written by series.py make)
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 cd "$CASE" || exit 1

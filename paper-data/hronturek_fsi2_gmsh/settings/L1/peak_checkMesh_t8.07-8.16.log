@@ -13,7 +13,7 @@ Time   : 03:12:42
 Host   : login5.compute
 PID    : 2297320
 I/O    : uncollated
-Case   : /scratch/pcardiff/fsi2gmsh/meshcheck/g1_peak
+Case   : $SCRATCH/fsi2gmsh/meshcheck/g1_peak
 nProcs : 1
 trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
 memory pool : not available

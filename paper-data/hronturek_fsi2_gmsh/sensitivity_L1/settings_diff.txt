@@ -1,5 +1,5 @@
-== g1_tol1e-7 (diff against /scratch/pcardiff/fsi2gmsh/cases/g1_np24; startFrom is set by the job script)
-diff -r -x 'processor*' -x postProcessing -x 'log.*' -x run_provenance.txt -x sensitivity.txt -x run1_backup /scratch/pcardiff/fsi2gmsh/cases/g1_np24/constant/fsiProperties g1_tol1e-7/constant/fsiProperties
+== g1_tol1e-7 (diff against $SCRATCH/fsi2gmsh/cases/g1_np24; startFrom is set by the job script)
+diff -r -x 'processor*' -x postProcessing -x 'log.*' -x run_provenance.txt -x sensitivity.txt -x run1_backup $SCRATCH/fsi2gmsh/cases/g1_np24/constant/fsiProperties g1_tol1e-7/constant/fsiProperties
 48c48
 <     outerCorrTolerance   1e-06;
 ---
@@ -8,11 +8,11 @@ diff -r -x 'processor*' -x postProcessing -x 'log.*' -x run_provenance.txt -x se
 <     nOuterCorr           50;
 ---
 >     nOuterCorr            100;
-diff -r -x 'processor*' -x postProcessing -x 'log.*' -x run_provenance.txt -x sensitivity.txt -x run1_backup /scratch/pcardiff/fsi2gmsh/cases/g1_np24/system/controlDict g1_tol1e-7/system/controlDict
+diff -r -x 'processor*' -x postProcessing -x 'log.*' -x run_provenance.txt -x sensitivity.txt -x run1_backup $SCRATCH/fsi2gmsh/cases/g1_np24/system/controlDict g1_tol1e-7/system/controlDict
 20c20
 ---
-== g1_dthalf (diff against /scratch/pcardiff/fsi2gmsh/cases/g1_np24; startFrom is set by the job script)
-diff -r -x 'processor*' -x postProcessing -x 'log.*' -x run_provenance.txt -x sensitivity.txt -x run1_backup /scratch/pcardiff/fsi2gmsh/cases/g1_np24/system/controlDict g1_dthalf/system/controlDict
+== g1_dthalf (diff against $SCRATCH/fsi2gmsh/cases/g1_np24; startFrom is set by the job script)
+diff -r -x 'processor*' -x postProcessing -x 'log.*' -x run_provenance.txt -x sensitivity.txt -x run1_backup $SCRATCH/fsi2gmsh/cases/g1_np24/system/controlDict g1_dthalf/system/controlDict
 28c28
 < deltaT          0.0004;
 ---
@@ -21,8 +21,8 @@ diff -r -x 'processor*' -x postProcessing -x 'log.*' -x run_provenance.txt -x se
 < writeInterval   625;
 ---
 > writeInterval   1250;
-== g1_long16 (diff against /scratch/pcardiff/fsi2gmsh/cases/g1_np24; startFrom is set by the job script)
-diff -r -x 'processor*' -x postProcessing -x 'log.*' -x run_provenance.txt -x sensitivity.txt -x run1_backup /scratch/pcardiff/fsi2gmsh/cases/g1_np24/system/controlDict g1_long16/system/controlDict
+== g1_long16 (diff against $SCRATCH/fsi2gmsh/cases/g1_np24; startFrom is set by the job script)
+diff -r -x 'processor*' -x postProcessing -x 'log.*' -x run_provenance.txt -x sensitivity.txt -x run1_backup $SCRATCH/fsi2gmsh/cases/g1_np24/system/controlDict g1_long16/system/controlDict
 26c26
 < endTime         12;
 ---

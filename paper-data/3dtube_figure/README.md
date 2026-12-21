@@ -8,7 +8,7 @@ t = 5 ms with fields written every 1 ms (Slurm job 1233451, 4 ranks, build
 s4f-671bso `64896b0a5`, OpenFOAM v2512; the prepared case of job 1192830 with only
 `endTime` and `writeInterval` changed; its point-A history is identical to that of
 job 1192830 to 5 ms) and reconstructed on the Mac (`reconstructPar -region
-fluid/solid`). Raw data: `sonic:/scratch/pcardiff/tube_stvk/L1stvk_fig/`.
+fluid/solid`). Raw data: `sonic:$SCRATCH/tube_stvk/L1stvk_fig/`.
 Until 30 Nov 2026 the figure showed the Hookean (`linearElastic`) L1; the radial
 peak at 5 ms is 0.147 mm with the StVK wall (Hookean: 0.149 mm), and the views,
 colour maps and ranges are unchanged.

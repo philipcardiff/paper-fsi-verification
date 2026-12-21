@@ -2,8 +2,8 @@
 # solids4foam development 206437983, built into its own platforms directory so the
 # b200718f4 build (#64) and the preCICE adapter in the default user platforms dir stay untouched.
 # Usage:  source ~/OpenFOAM/balis-v2512/env-tube-l3.sh
-source /opt/openfoam/OpenFOAM-v2512/etc/bashrc
-export PETSC_DIR=/opt/openfoam/ThirdParty-v2512/platforms/linux64GccDPInt32/petsc-3.21.2
+source "${OPENFOAM_BASHRC:-/opt/openfoam/OpenFOAM-v2512/etc/bashrc}"
+export PETSC_DIR=${PETSC_DIR:-/opt/openfoam/ThirdParty-v2512/platforms/linux64GccDPInt32/petsc-3.21.2}
 export PETSC_ARCH=
 OLDLIB=$FOAM_USER_LIBBIN; OLDAPP=$FOAM_USER_APPBIN
 S4F_PLAT=$HOME/OpenFOAM/balis-v2512/platforms-s4f-206437983/$WM_OPTIONS

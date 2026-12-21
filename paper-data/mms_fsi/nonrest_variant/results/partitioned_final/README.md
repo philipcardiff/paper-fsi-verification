@@ -18,7 +18,7 @@ before the fixes and are kept for the record.
   - plus a one-line merge fix in `nonLinGeomTotalLagVelocitySolid` (compact
     layout passed to the quadrature stress update; quasi-monolithic solid only).
 - **Platform:** OpenFOAM v2512, PETSc 3.22.2, macOS (arm64), Apple Clang, `Opt`.
-- **Environment:** `/Users/philipc/claude-runs/env-mmspart.sh` (isolated user
+- **Environment:** `$HOME/claude-runs/env-mmspart.sh` (isolated user
   build in `~/OpenFOAM/mmspart-v2512`).
 - **Case generator:** `case/makeCase.py` of this directory tree with the changes
   in `makeCase.patch` (new options `--nOuter`, `--pimpleExtra` and
@@ -30,7 +30,7 @@ before the fixes and are kept for the record.
   ```
 
   with Δt = 0.32/n, run to t = 0.4.
-- **Runs:** `/Users/philipc/claude-runs/mms-partitioned/runs/cp-*` (not copied).
+- **Runs:** `$HOME/claude-runs/mms-partitioned/runs/cp-*` (not copied).
 
 ## Case settings, in words
 
@@ -68,7 +68,7 @@ before the fixes and are kept for the record.
   `viscousTerm yes`). OpenFOAM v2512, macOS (arm64), Apple Clang, `Opt`.
 - **Case options:** as above (`robin`, `--pimpleExtra "fluxConsistentPatches (outlet);"
   --nOuter 2 --ddtCorr no --solidSurfGrad --exactOldTime`), Δt = 0.32/n, t = 0.4.
-- **Runs:** `/Users/philipc/claude-runs/mms-robin-viscous/runs/cp-robin-visc-src/n{16,32,64}`
+- **Runs:** `$HOME/claude-runs/mms-robin-viscous/runs/cp-robin-visc-src/n{16,32,64}`
   and `cp-robin-visc-src128/n128` (not copied). Files written by
   `mms_robin_visc.py` (in this directory) from `postProcessing/mmsFsiErrors/errors.dat`
   (same columns as `robin_full_errors.csv`) and of `fsiResiduals.dat`.
@@ -79,7 +79,7 @@ before the fixes and are kept for the record.
   condition on the same tree merged with PR #777 (env `env-mmsmwp.sh`,
   `libmmsFsiFlat` rebuilt), same case options, `--variant flat`, n = 16, 32, 64,
   serial on macOS; written `p` shows `viscousTerm true`. Script
-  `robin_flat_full_run.sh`; runs `/Users/philipc/claude-runs/quick_reruns/mms_flat_robin_full/runs/n{16,32,64}`
+  `robin_flat_full_run.sh`; runs `$HOME/claude-runs/quick_reruns/mms_flat_robin_full/runs/n{16,32,64}`
   (not copied). n64 v_F and p_F L2 errors 3.34e-3 and 5.70e-3 (were 7.41e-3 and
   1.35e-2), within 3% of Aitken in every quantity. Aitken uses `fixedFluxPressure`
   (flux-consistent), so it was not rerun.

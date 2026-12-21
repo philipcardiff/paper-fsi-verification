@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Generate the L4 case with the tutorial driver's own case generation
 (mesh study, level 4: refinement factor 8, dt = 2.5e-5/8), then make it
-restart-safe and write only what is needed."""
-import argparse, json, re, sys
+restart-safe and write only what is needed.
+Set SOLIDS4FOAM_ROOT to the source tree that holds the tutorial."""
+import argparse, json, os, re, sys
 from pathlib import Path
-sys.path.insert(0, "/scratch/pcardiff/tube_L4/3dTube/verification/scripts")
+sys.path.insert(0, os.path.join(os.environ["SOLIDS4FOAM_ROOT"], "tutorials/fluidSolidInteraction/3dTube/verification/scripts"))
 import tube_3d_verification as v
 
 CORES = 46

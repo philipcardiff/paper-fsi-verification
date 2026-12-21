@@ -72,7 +72,7 @@ levels differ only in the cell counts, Δt and decomposition
 - Build: Sonic `s4f-671bso`, solids4foam `64896b0a5` = `206437983` plus one
   local commit (an outlet condition this case does not use), OpenFOAM v2512,
   GCC 11.5, OpenMPI 5.0.5, PETSc 3.24.1 with hypre (`runs/<case>/log.environment`).
-- Raw runs: `sonic:/scratch/pcardiff/tube_axi/runs/<case>` (`log.solids4Foam`,
+- Raw runs: `sonic:$SCRATCH/tube_axi/runs/<case>` (`log.solids4Foam`,
   `postProcessing/`). Earlier submissions 1195350–1195385 and 1195506–1195518
   were invalid (a job-script error, then a wedge with the axis along z, in which
   solids4foam suppresses the axial wall displacement); they are not used.
@@ -184,7 +184,7 @@ Richardson limit −0.08547 mm.
 `results/qoi_stvk_full.csv` (S1–S4 to 20 ms), `qoi_stvk_t103.csv` (truncated, as
 first reported; identical point-A QoIs), and `results/3d_stvk/` (3-D StVK L1–L3
 and the Sonic Hookean L1 control: driver CSVs, jobs 1192830, 1195242, 1195243,
-1192829; raw runs in `sonic:/scratch/pcardiff/tube_stvk/`).
+1192829; raw runs in `sonic:$SCRATCH/tube_stvk/`).
 The 3-D StVK L4 (job 1208326) and the paper's StVK L1–L4 package are in
 `../3dtube_stvk/`.
 

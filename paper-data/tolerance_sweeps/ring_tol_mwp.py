@@ -1,6 +1,7 @@
-import sys, json, csv
+"""Usage: SOLIDS4FOAM_ROOT=<source tree> ring_tol_mwp.py RUN_DIR [RUN_DIR ...] > out.csv"""
+import sys, json, csv, os
 from pathlib import Path
-sys.path.insert(0, '/Users/philipc/claude-runs/ring_mwp_rerun/tut/ringAddedMass/verification/scripts')
+sys.path.insert(0, os.path.join(os.environ['SOLIDS4FOAM_ROOT'], 'tutorials/fluidSolidInteraction/ringAddedMass/verification/scripts'))
 import ring_added_mass_verification as V
 OMEGA_DRY = 2.7125759973  # dry ring, standard solid, mesh 2, 100 steps (Sonic run)
 RATIO_EX = 0.768654490979269 / 2.55504219581415

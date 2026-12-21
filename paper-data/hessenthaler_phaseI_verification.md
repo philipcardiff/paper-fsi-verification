@@ -75,7 +75,7 @@ They are generated from the tip histories of the runs listed in Section 2.
 - **Build.** OpenFOAM v2412 on MeluXina (EasyBuild foss-2024a, GCC 13.3),
   solids4foam `development` at `aee0c8e35`. Every compile line uses
   `-O2 -fno-tree-vectorize`.
-- **Runs.** The strict runs are in `/project/home/p201136/philip-hv/hv_S`
+- **Runs.** The strict runs are in `$PROJECT2-hv/hv_S`
   and the restart tests in `.../philip-hv/RT`. The default-test runs are
   archived (tars) in `.../philip-hv/archive-p201287`.
 

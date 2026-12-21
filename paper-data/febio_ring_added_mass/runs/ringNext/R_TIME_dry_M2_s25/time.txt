@@ -1,4 +1,4 @@
-	Command being timed: "/home/sairam/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i R_TIME_dry_M2_s25.feb -silent"
+	Command being timed: "$HOME/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i R_TIME_dry_M2_s25.feb -silent"
 	User time (seconds): 18.31
 	System time (seconds): 0.73
 	Percent of CPU this job got: 199%

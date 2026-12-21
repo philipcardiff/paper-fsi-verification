@@ -3,7 +3,7 @@
 Complements the mid-plane views of `../hessenthaler_geometry_figure/`.
 
 Source run: the partitioned L2 run (`rF1` in the run names), UCD Sonic
-`/scratch/pcardiff/hv/P_rF1_LUST_b02_mwp`, reconstructed time `45` (s), copied
+`$SCRATCH/hv/P_rF1_LUST_b02_mwp`, reconstructed time `45` (s), copied
 read-only to the Mac (`constant/`, `system/`, `45/`).
 
 Pipeline (ParaView 6.1.1 `pvbatch` for 1-2, matplotlib for 3):

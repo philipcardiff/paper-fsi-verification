@@ -44,7 +44,7 @@ Authorization required, but no authorization protocol specified
 ---[precice]  This is preCICE version 3.5.0
 ---[precice]  Revision info: no-info [git failed to run]
 ---[precice]  Build type: Release (without debug log)
----[precice]  Working directory "/scratch/users/dylan/FSI_benchmarks/runs/ring-su2-calculix/cases/str-F4-b1e6-reuse0/solid-calculix"
+---[precice]  Working directory "$SCRATCH/FSI_benchmarks/runs/ring-su2-calculix/cases/str-F4-b1e6-reuse0/solid-calculix"
 ---[precice]  Configuring preCICE with configuration "../precice-config.xml"
 ---[precice]  I am participant "Solid"
 Using quasi 2D-3D coupling

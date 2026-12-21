@@ -8,13 +8,14 @@
 # sets stopAt writeNow so that the last state is written for a restart.
 # Resubmit the same script to continue.
 
-source /scratch/pcardiff/env-s4f671bso.sh
+# S4F_ENV: script that loads OpenFOAM and the solids4foam build; SOLIDS4FOAM_ROOT: its source tree
+source "${S4F_ENV:?}"
 set -u
 cd "$CASE_DIR" || exit 1
 NP=${SLURM_NTASKS:?}
 { echo "=== segment start $(date) job ${SLURM_JOB_ID:-} on $(hostname) ntasks $NP";
   lscpu | grep -E "Model name|^CPU\(s\)";
-  echo "solids4foam $(git -C /scratch/pcardiff/OpenFOAM/pcardiff-v2512/s4f-671bso log -1 --oneline)";
+  echo "solids4foam $(git -C "$SOLIDS4FOAM_ROOT" log -1 --oneline)";
   which solids4Foam; echo "load: $(uptime)"; } >> log.environment 2>&1
 
 if [ ! -d processor0 ]; then

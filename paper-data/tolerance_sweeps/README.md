@@ -29,7 +29,7 @@ solids4foam `a421f063d`, OpenFOAM-v2512, MeluXina (jobs 5410800 ring, 5410835 co
   labels); job scripts `ringtol_rn.slurm`. `ab_viscousTerm_no_tol1e-6.txt`: A/B at
   tolerance 1e-6 with `viscousTerm no` (`ringtol_rn_novisc.slurm`), ratio error
   -0.008497% against -0.008491% with the full condition. Run directories on Sonic
-  `/scratch/pcardiff/mwp721/ring/cases/tol_rn_*` (not copied).
+  `$SCRATCH/mwp721/ring/cases/tol_rn_*` (not copied).
 - `collapsible_F3_dt160_strict.txt`: collapsibleChannel, fluid level 3, solid
   160x8 high order, dt = 1/160 s; Robin–Neumann and IQN-ILS at 1e-3 to 1e-6
   (driver summary lines). Driver: `coll_tol.py` (wraps the tutorial's

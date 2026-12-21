@@ -28,9 +28,9 @@
 ---[precice]  Mapping "Force" for t=28 from "Fluid-Mesh" to "Solid-Mesh"
 ---[precice] ERROR:  Receiving data from another participant (using sockets) failed with a system error: read: End of file [asio.misc:2]. This often means that the other participant exited with an error (look there).
 Traceback (most recent call last):
-  File "/scratch/users/dylan/software/SU2-7.5.1-install/bin/SU2_preCICE_FSI.py", line 257, in <module>
+  File "$SCRATCH/software/SU2-7.5.1-install/bin/SU2_preCICE_FSI.py", line 257, in <module>
     main()
-  File "/scratch/users/dylan/software/SU2-7.5.1-install/bin/SU2_preCICE_FSI.py", line 223, in main
+  File "$SCRATCH/software/SU2-7.5.1-install/bin/SU2_preCICE_FSI.py", line 223, in main
     participant.advance(deltaT)
   File "cyprecice/cyprecice.pyx", line 147, in cyprecice.Participant.advance
 RuntimeError: Receiving data from another participant (using sockets) failed with a system error: read: End of file [asio.misc:2]. This often means that the other participant exited with an error (look there).

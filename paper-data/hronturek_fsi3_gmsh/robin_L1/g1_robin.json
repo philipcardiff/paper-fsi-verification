@@ -1,7 +1,7 @@
 [
  {
   "name": "g1",
-  "case": "/Users/philipc/claude-runs/fsi3gmsh/l1sens_base_g1",
+  "case": "$HOME/claude-runs/fsi3gmsh/l1sens_base_g1",
   "t_end": 6.0,
   "window": [
    4.926015690453887,
@@ -73,7 +73,7 @@
  },
  {
   "name": "g1_robin",
-  "case": "/Users/philipc/claude-runs/fsi3gmsh/results/g1_robin",
+  "case": "$HOME/claude-runs/fsi3gmsh/results/g1_robin",
   "t_end": 6.0,
   "window": [
    4.926022979096564,

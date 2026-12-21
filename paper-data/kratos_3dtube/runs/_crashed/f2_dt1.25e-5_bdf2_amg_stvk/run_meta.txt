@@ -1,4 +1,4 @@
-input_set=/home/cloner0110/raid/kratos/cases/tube3d/inputs/gen/f2_dt1.25e-5_bdf2_amg_stvk
+input_set=$HOME/raid/kratos/cases/tube3d/inputs/gen/f2_dt1.25e-5_bdf2_amg_stvk
 threads=8
 start=2026-11-27T15:27:10Z
 load_before=2.75 2.90 1.54

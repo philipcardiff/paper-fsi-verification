@@ -56,6 +56,6 @@ unaveraged driver value.
 
 ## Raw data
 
-Not copied here: `sonic:/scratch/pcardiff/tube_stvk/{L1hooke,L1stvk}/`
+Not copied here: `sonic:$SCRATCH/tube_stvk/{L1hooke,L1stvk}/`
 (`log.Allverify`, `log.environment`, `postProcessing/` with `mesh_robin_backward.csv`
-and the histories); driver script `sonic:/scratch/pcardiff/tube_stvk/run_driver.sh`.
+and the histories); driver script `sonic:$SCRATCH/tube_stvk/run_driver.sh`.

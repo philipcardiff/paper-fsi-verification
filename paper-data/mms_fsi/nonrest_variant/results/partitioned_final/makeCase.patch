@@ -1,4 +1,4 @@
---- /Volumes/OpenFOAM/philipc-v2512/claude-runs/mms-fsi/package/mms_fsi/case/makeCase.py	2026-11-24 10:13:09
+--- mms_fsi/case/makeCase.py	2026-11-24 10:13:09
 +++ pkg/case/makeCase.py	2026-11-26 18:15:26
 @@ -73,6 +73,10 @@
  ap.add_argument("--ddtPhiCoeff", default=None, help="pimpleFluid: ddt scheme 'backward <ddtPhiCoeff>'")

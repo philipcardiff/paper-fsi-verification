@@ -1,8 +1,9 @@
 #!/bin/bash
 # Usage (on Sonic): meshcheck.sh CASE TIME  -> fluid checkMesh at a checkpoint, in a copy
 # (does not write into the running case). Prints non-orthogonality, skewness, min volume.
+: "${SCRATCH:?directory that holds the builds and the cases}"
 source ~/OpenFOAM/env-v2512.sh >/dev/null 2>&1
-c=/scratch/pcardiff/fsi2gmsh/cases/$1; t=$2; w=/scratch/pcardiff/fsi2gmsh/meshcheck/$1_t$t
+c=$SCRATCH/fsi2gmsh/cases/$1; t=$2; w=$SCRATCH/fsi2gmsh/meshcheck/$1_t$t
 rm -rf $w; mkdir -p $w; cp -r $c/system $c/constant $w/
 for p in $c/processor*; do q=$w/$(basename $p); mkdir -p $q/constant $q/$t
   cp -r $p/constant/fluid $q/constant/; cp -r $p/$t/fluid $q/$t/; done

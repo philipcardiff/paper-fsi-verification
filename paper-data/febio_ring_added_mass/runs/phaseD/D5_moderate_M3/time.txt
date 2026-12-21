@@ -1,4 +1,4 @@
-	Command being timed: "/home/sairam/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i D5_moderate_M3.feb -silent"
+	Command being timed: "$HOME/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i D5_moderate_M3.feb -silent"
 	User time (seconds): 10515.54
 	System time (seconds): 970.16
 	Percent of CPU this job got: 99%

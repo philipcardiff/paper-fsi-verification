@@ -1,4 +1,4 @@
-input_set=/home/cloner0110/raid/kratos/cases/mokLidDrivenCavity/inputs/gen/n128_dt0.0125_sy2
+input_set=$HOME/raid/kratos/cases/mokLidDrivenCavity/inputs/gen/n128_dt0.0125_sy2
 threads=4
 start=2026-11-09T12:46:03Z
 load_before=2.36 1.40 0.55

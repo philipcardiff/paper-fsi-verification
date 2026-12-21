@@ -1,4 +1,4 @@
-	Command being timed: "/home/sairam/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i R4_strong_M2_loosetol.feb -silent"
+	Command being timed: "$HOME/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i R4_strong_M2_loosetol.feb -silent"
 	User time (seconds): 2470.23
 	System time (seconds): 159.97
 	Percent of CPU this job got: 334%

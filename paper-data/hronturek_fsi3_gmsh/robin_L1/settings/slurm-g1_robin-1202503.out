@@ -1,7 +1,7 @@
 sonic84.compute
 Model name:                              INTEL(R) XEON(R) GOLD 6542Y
 Sat 28 Nov 00:57:06 GMT 2026
-/scratch/pcardiff/OpenFOAM/gmshpart-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+$SCRATCH/OpenFOAM/gmshpart-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
 endTime         6.2;
 startFrom       latestTime;
 stage B exit=0

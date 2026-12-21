@@ -1,4 +1,4 @@
-input_set=/home/cloner0110/raid/kratos/cases/tube3d/inputs/gen/f1_dt1e-4_euler_bfs
+input_set=$HOME/raid/kratos/cases/tube3d/inputs/gen/f1_dt1e-4_euler_bfs
 threads=8
 start=2026-11-10T14:41:04Z
 load_before=2.51 4.35 4.65

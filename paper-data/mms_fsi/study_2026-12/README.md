@@ -13,7 +13,7 @@ Source of Table `tab:mms_fsi`, Fig. `fig:mms_fsi_convergence` and Table `tab:ref
 
 `fluxConsistentPatches (outlet)`; `nOuterCorrectors 2`; `ddtCorr no`; `tractionPatchSurfaceGradient yes`; `requireAllResidualMeasures yes`, outer tolerance 1e-6, `nOuterCorr 1000`; solid `snes_atol 1e-13` (the round-off floor of the Newton residual). Robin–Neumann: `elasticWallPressure` with the viscous term, Robin pressure and flux tolerances 1e-6 and 1e-5 (scaled by 0.1 with the outer tolerance). The sin⁴ runs start from zero fields (no `--exactOldTime`).
 
-`scripts/series.py list` prints every case and its `makeCase.py` arguments (paths of Sonic; on xenosim `/home/philipc/mmsverif`). Each run directory also has an `ARGS` file.
+`scripts/series.py list` prints every case and its `makeCase.py` arguments (paths of Sonic; on xenosim `$HOME/mmsverif`). Each run directory also has an `ARGS` file.
 
 **Manual edits after case generation.** Half-step cases at Δt = 6.25e-4 that stopped at the solid Newton round-off floor were rerun with `snes_stol "1e-12"` (`scripts/resub_stol.sh`): `s-{A,R}` n16, n32; `s-A-sin4` n16, n32, n64; `s-R-sin4` n16, n32. `s-A-sin4` n64 at Δt = 6.25e-4 also used `outerCorrAbsoluteTolerance 1e-10`, as the relative residual of the first, nearly motionless step cannot fall below the tolerance.
 
@@ -45,7 +45,7 @@ Coupling: `A` Aitken, `R` Robin–Neumann. Suffixes: `leg6` either-measure test 
 
 ## scripts/
 
-`series.py` (run matrix: list, make, submit), `run_one.slurm`, `buildlibs.slurm`, `collect.py` (runs → CSV), `merge_results.py` (Sonic + xenosim → `results/`), `tdiff.py`, `tdiff_all.py`, `fdiff.py`, `sextrap.py`, `sextrap_all.sh`, `tables_sin4.py`, `figure_sin4.py` (Fig. `fig:mms_fsi_convergence`: `figure_sin4.py results ../../../figures/mms_convergence.pdf`), `figure_nonrest_diagnostics.py` (the multi-panel diagnostic figure of the non-rest reruns), `resub_stol.sh`, `env.sh`, `env_xenosim.sh`. The scripts carry the absolute paths of the machines they ran on (`/scratch/pcardiff/mmsverif`, `/home/philipc/mmsverif`); set them at the top of each script to rerun elsewhere.
+`series.py` (run matrix: list, make, submit), `run_one.slurm`, `buildlibs.slurm`, `collect.py` (runs → CSV), `merge_results.py` (Sonic + xenosim → `results/`), `tdiff.py`, `tdiff_all.py`, `fdiff.py`, `sextrap.py`, `sextrap_all.sh`, `tables_sin4.py`, `figure_sin4.py` (Fig. `fig:mms_fsi_convergence`: `figure_sin4.py results ../../../figures/mms_convergence.pdf`), `figure_nonrest_diagnostics.py` (the multi-panel diagnostic figure of the non-rest reruns), `resub_stol.sh`, `env.sh`, `env_xenosim.sh`. The scripts take the case generator from `../../case` (override: `MMS_CASE`), write to and read from `runs/` and `collected/` under `MMS_ROOT` (default: the current directory) and load the build with `env.sh` (override: `MMS_ENV`).
 
 ## Cost
 

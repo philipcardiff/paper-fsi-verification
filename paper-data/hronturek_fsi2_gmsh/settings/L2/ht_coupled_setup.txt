@@ -1,4 +1,4 @@
-tutorial /Users/philipc/claude-runs/fsi3gmsh/tutorial_30d6e22f3
+tutorial $HOME/claude-runs/fsi3gmsh/tutorial_30d6e22f3
 level 1
 solid_level 2
 delta_t 0.0002828427125
@@ -15,7 +15,7 @@ solid_rtol 1e-09
 solid_stol 1e-12
 solid_pc lu
 cores 1
-out /Users/philipc/claude-runs/fsi2gmsh/cases/g2_np32
+out $HOME/claude-runs/fsi2gmsh/cases/g2_np32
 rows_n 16
 rows_ratio 1.0
 tip_n 4

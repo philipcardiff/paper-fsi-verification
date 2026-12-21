@@ -4,22 +4,23 @@
 #SBATCH --constraint=infiniband&6542
 #SBATCH --no-requeue
 # Robin-Neumann variant of the L1 partitioned FSI3 on the Gmsh mesh family (verification paper).
-# Case CASE in /scratch/pcardiff/fsi3gmsh_l1robin/cases, copied from fsi3gmsh/cases/g1_np24 (IQN-ILS).
-# Build: solids4foam verification/fsi3-gmsh-partitioned 9e6d1bfb2 in /scratch/pcardiff/OpenFOAM/gmshpart-v2512.
+# Case CASE in $SCRATCH/fsi3gmsh_l1robin/cases, copied from fsi3gmsh/cases/g1_np24 (IQN-ILS).
+# Build: solids4foam verification/fsi3-gmsh-partitioned 9e6d1bfb2 in $SCRATCH/OpenFOAM/gmshpart-v2512.
 # Stage A (no time directory > 0): the baseline's rigid, uncoupled Dirichlet-Neumann phase to t = 2.
 # Then the plate conditions at t = 2 are switched to elasticWallPressure/elasticWallVelocity and the
 # coupling to constant/fsiProperties.robin. Stage B: coupled Robin-Neumann to ENDTIME. Restart-safe.
+: "${SCRATCH:?directory that holds the builds and the cases}"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 source ~/OpenFOAM/env-v2512.sh
-export WM_PROJECT_USER_DIR=/scratch/pcardiff/OpenFOAM/gmshpart-v2512
+export WM_PROJECT_USER_DIR=$SCRATCH/OpenFOAM/gmshpart-v2512
 export FOAM_USER_LIBBIN=$WM_PROJECT_USER_DIR/platforms/$WM_OPTIONS/lib
 export FOAM_USER_APPBIN=$WM_PROJECT_USER_DIR/platforms/$WM_OPTIONS/bin
 export PATH=$FOAM_USER_APPBIN:$PATH LD_LIBRARY_PATH=$FOAM_USER_LIBBIN:$LD_LIBRARY_PATH
 hostname; lscpu | grep "Model name"; date; which solids4Foam
-R=/scratch/pcardiff/fsi3gmsh_l1robin
+R=$SCRATCH/fsi3gmsh_l1robin
 cd $R/cases/$CASE || exit 1
 : ${ENDTIME:?set ENDTIME}
-prov() { { echo "$1: solids4Foam $(which solids4Foam)"; git -C /scratch/pcardiff/s4f-gmshpart rev-parse HEAD; date; } >> run_provenance.txt; }
+prov() { { echo "$1: solids4Foam $(which solids4Foam)"; git -C $SCRATCH/s4f-gmshpart rev-parse HEAD; date; } >> run_provenance.txt; }
 latest() { \ls -1 processor0 | grep -E '^[0-9.e+-]+$' | sort -g | tail -1; }
 
 if [ ! -f robin_switched.txt ]; then

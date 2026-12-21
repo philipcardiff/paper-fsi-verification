@@ -1,5 +1,5 @@
 Started: Sat Nov 21 12:16:53 AM GMT 2026
-Reusing robin mesh level 3 in /home/balis/OpenFOAM/balis-v2512/solids4foam-206437983/tutorials/fluidSolidInteraction/3dTube/verification/work/robin_backward_mesh3
+Reusing robin mesh level 3 in $HOME/OpenFOAM/balis-v2512/solids4foam-206437983/tutorials/fluidSolidInteraction/3dTube/verification/work/robin_backward_mesh3
 ## Mesh study (mesh and time step refined together; robin, backward)
 
 - Result: FAIL
@@ -22,7 +22,7 @@ Checks:
 
 - Data: `mesh_robin_backward.csv`
 
-Plot: /home/balis/OpenFOAM/balis-v2512/solids4foam-206437983/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/mesh_robin_backward.png
-Plot: /home/balis/OpenFOAM/balis-v2512/solids4foam-206437983/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/mesh_robin_backward.pdf
-Summary: /home/balis/OpenFOAM/balis-v2512/solids4foam-206437983/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/verification_summary.md
+Plot: $HOME/OpenFOAM/balis-v2512/solids4foam-206437983/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/mesh_robin_backward.png
+Plot: $HOME/OpenFOAM/balis-v2512/solids4foam-206437983/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/mesh_robin_backward.pdf
+Summary: $HOME/OpenFOAM/balis-v2512/solids4foam-206437983/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/verification_summary.md
 Finished: Sat Nov 21 12:16:54 AM GMT 2026 (exit 0)

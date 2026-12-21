@@ -1,7 +1,7 @@
 Started: Tue Nov  3 04:30:44 PM GMT 2026
-Running robin mesh level 1 in /home/balis/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/work/robin_backward_mesh1_pz7.8125e-05
-Running robin mesh level 2 in /home/balis/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/work/robin_backward_mesh2_pz7.8125e-05
-Running robin mesh level 3 in /home/balis/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/work/robin_backward_mesh3_pz7.8125e-05
+Running robin mesh level 1 in $HOME/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/work/robin_backward_mesh1_pz7.8125e-05
+Running robin mesh level 2 in $HOME/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/work/robin_backward_mesh2_pz7.8125e-05
+Running robin mesh level 3 in $HOME/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/work/robin_backward_mesh3_pz7.8125e-05
 ## Mesh study (mesh and time step refined together; robin, backward)
 
 - Result: FAIL
@@ -33,7 +33,7 @@ Checks:
 
 - Data: `mesh_robin_backward_pz7.8125e-05.csv`
 
-Plot: /home/balis/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/mesh_robin_backward_pz7.8125e-05.png
-Plot: /home/balis/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/mesh_robin_backward_pz7.8125e-05.pdf
-Summary: /home/balis/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/verification_summary.md
+Plot: $HOME/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/mesh_robin_backward_pz7.8125e-05.png
+Plot: $HOME/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/mesh_robin_backward_pz7.8125e-05.pdf
+Summary: $HOME/OpenFOAM/balis-v2512/solids4foam-b200718f4/tutorials/fluidSolidInteraction/3dTube/verification/postProcessing/verification_summary.md
 Finished: Tue Nov  3 11:51:07 PM GMT 2026 (exit 1)

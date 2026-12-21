@@ -1,7 +1,7 @@
 [
  {
   "name": "g1",
-  "case": "/Users/philipc/claude-runs/fsi3gmsh/l1sens_base_g1",
+  "case": "$HOME/claude-runs/fsi3gmsh/l1sens_base_g1",
   "t_end": 6.0,
   "window": [
    4.926015690453887,
@@ -73,7 +73,7 @@
  },
  {
   "name": "g1_tol1e-7",
-  "case": "/Users/philipc/claude-runs/fsi3gmsh/results/g1_tol1e-7",
+  "case": "$HOME/claude-runs/fsi3gmsh/results/g1_tol1e-7",
   "t_end": 6.0,
   "window": [
    4.926016203934399,
@@ -145,7 +145,7 @@
  },
  {
   "name": "g1_dt1e-4",
-  "case": "/Users/philipc/claude-runs/fsi3gmsh/results/g1_dt1e-4",
+  "case": "$HOME/claude-runs/fsi3gmsh/results/g1_dt1e-4",
   "t_end": 6.0,
   "window": [
    4.925787970228102,

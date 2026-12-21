@@ -13,8 +13,9 @@ import re
 import shutil
 import sys
 
-runs = sys.argv[1] if len(sys.argv) > 1 else "/scratch/pcardiff/mmsverif/runs"
-out = sys.argv[2] if len(sys.argv) > 2 else "/scratch/pcardiff/mmsverif/collected"
+ROOT = os.environ.get("MMS_ROOT", ".")  # directory that holds runs/
+runs = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "runs")
+out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "collected")
 os.makedirs(os.path.join(out, "history"), exist_ok=True)
 
 re_t = re.compile(r"^Time = ([0-9.eE+-]+)\s*$")

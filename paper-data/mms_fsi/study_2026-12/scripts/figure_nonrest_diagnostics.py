@@ -18,7 +18,7 @@ import math
 import os
 import sys
 
-sys.path.insert(0, "/Users/philipc/claude-runs/paper-fsi-verification/paper-data/figstyle")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "figstyle"))
 import figstyle  # noqa: E402
 
 figstyle.use()

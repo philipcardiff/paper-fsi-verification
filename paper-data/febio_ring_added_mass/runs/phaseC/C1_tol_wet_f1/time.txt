@@ -1,5 +1,5 @@
 Command exited with non-zero status 1
-	Command being timed: "/home/sairam/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i C1tol_wet.feb"
+	Command being timed: "$HOME/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i C1tol_wet.feb"
 	User time (seconds): 5.05
 	System time (seconds): 0.07
 	Percent of CPU this job got: 89%

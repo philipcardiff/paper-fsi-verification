@@ -25,10 +25,11 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/scratch/pcardiff/mmsverif/pkg/case")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.environ.get("MMS_CASE", os.path.join(HERE, "..", "..", "case")))
 import foamio  # noqa: E402
 
-ENV = "/scratch/pcardiff/mmsverif/env.sh"
+ENV = os.environ.get("MMS_ENV", os.path.join(HERE, "env.sh"))
 ap = argparse.ArgumentParser()
 ap.add_argument("out")
 ap.add_argument("label")

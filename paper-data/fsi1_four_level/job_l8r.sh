@@ -6,12 +6,14 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=64
 #SBATCH --time=05:00:00
-#SBATCH --output=/project/home/p201287/philip/qm-a421/runs/fsi1/slurm-L8r-%j.out
+#SBATCH --output=slurm-L8r-%j.out
 # FSI1 8x: continue from t = 28 (the 24 h job stopped at t = 29.16), merge the
 # restart's monitors into the first part, then let the driver evaluate (--reuse).
-source /project/home/p201287/philip/qm-a421/env.sh
+# PROJECT: directory that holds the builds and the runs
+: "${PROJECT:?}"
+source $PROJECT/qm-a421/env.sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-D=/project/home/p201287/philip/qm-a421/runs/fsi1
+D=$PROJECT/qm-a421/runs/fsi1
 export SOLIDS4FOAM_ROOT=$D/L8
 W=$D/L8/verification/work/fsi1_iqnils_mesh_8x
 cd $W

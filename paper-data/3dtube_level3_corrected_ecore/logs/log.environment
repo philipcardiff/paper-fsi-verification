@@ -11,7 +11,7 @@ solids4foam 206437983 + meshes from 9b52c2303
 ?? tutorials/fluidSolidInteraction/3dTube/verification/log.environment
 OpenFOAM v2512, mpirun (Open MPI) 4.1.6, gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 PETSC_DIR /opt/openfoam/ThirdParty-v2512/platforms/linux64GccDPInt32/petsc-3.21.2
-/home/balis/OpenFOAM/balis-v2512/platforms-s4f-206437983/linux64GccDPInt32Opt/bin/solids4Foam
+$HOME/OpenFOAM/balis-v2512/platforms-s4f-206437983/linux64GccDPInt32Opt/bin/solids4Foam
 OPENBLAS_NUM_THREADS=1
 OMP_NUM_THREADS=1
 load at start:  16:29:49 up 70 days,  6:48,  4 users,  load average: 0.26, 0.12, 0.09

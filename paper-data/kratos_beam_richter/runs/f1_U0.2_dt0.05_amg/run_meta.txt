@@ -1,4 +1,4 @@
-input_set=/home/cloner0110/raid/kratos/cases/beamInCrossFlow/inputs/gen/f1_U0.2_dt0.05_amg
+input_set=$HOME/raid/kratos/cases/beamInCrossFlow/inputs/gen/f1_U0.2_dt0.05_amg
 threads=1
 start=2026-11-19T10:34:13Z
 load_before=47.45 47.16 47.45
