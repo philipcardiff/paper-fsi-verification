@@ -1,7 +1,7 @@
 [
  {
   "name": "gmsh1",
-  "case": "/Users/philipc/claude-runs/fsi3gmsh/results/g1",
+  "case": "$HOME/claude-runs/fsi3gmsh/results/g1",
   "t_end": 6.0,
   "window": [
    4.926015690453887,
@@ -73,7 +73,7 @@
  },
  {
   "name": "gmsh2",
-  "case": "/Users/philipc/claude-runs/fsi3gmsh/results/g2",
+  "case": "$HOME/claude-runs/fsi3gmsh/results/g2",
   "t_end": 5.999927346,
   "window": [
    4.919427209402516,
@@ -145,7 +145,7 @@
  },
  {
   "name": "gmsh3",
-  "case": "/Volumes/OpenFOAM/philipc-v2512/claude-runs/fsi3-l3-shared",
+  "case": "$OPENFOAM/philipc-v2512/claude-runs/fsi3-l3-shared",
   "t_end": 6.0,
   "window": [
    4.919138145625685,

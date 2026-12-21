@@ -7,8 +7,10 @@ import os
 import subprocess
 import sys
 
-R = "/scratch/pcardiff/mmsverif/runs"
-out = sys.argv[1] if len(sys.argv) > 1 else "/scratch/pcardiff/mmsverif/collected/tdiff.csv"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("MMS_ROOT", ".")  # directory that holds runs/
+R = os.path.join(ROOT, "runs")
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "collected", "tdiff.csv")
 if os.path.exists(out):
     os.remove(out)
 DT = [0.04, 0.02, 0.01, 0.005, 0.0025, 0.00125]
@@ -28,7 +30,7 @@ def seq(label, n, src, exact="evalExact"):
             break
         runs.append(d)
     if len(runs) >= 3:
-        subprocess.run([sys.executable, "/scratch/pcardiff/mmsverif/tdiff.py", out, label] + runs +
+        subprocess.run([sys.executable, os.path.join(HERE, "tdiff.py"), out, label] + runs +
                        ["--exact", exact], check=True)
 
 

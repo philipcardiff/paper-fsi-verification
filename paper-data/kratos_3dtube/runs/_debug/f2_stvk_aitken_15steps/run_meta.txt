@@ -1,4 +1,4 @@
-input_set=/home/cloner0110/raid/kratos/cases/tube3d/inputs/gen/_dbg_f2_stvk_aitken_15steps
+input_set=$HOME/raid/kratos/cases/tube3d/inputs/gen/_dbg_f2_stvk_aitken_15steps
 threads=5
 start=2026-11-28T00:17:03Z
 load_before=0.15 0.43 2.27

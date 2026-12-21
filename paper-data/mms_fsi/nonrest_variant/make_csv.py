@@ -1,6 +1,7 @@
+"""Usage: make_csv.py OUT_DIR, with MMS_RUNS and MMS_AB_RUNS set to the directories of the main and the A/B runs."""
 import csv, os, sys
-R = "/Volumes/OpenFOAM/philipc-v2512/claude-runs/mms-fsi/case/runs"
-B = "/Users/philipc/claude-runs/mms-pfv"
+R = os.environ["MMS_RUNS"]
+B = os.environ["MMS_AB_RUNS"]
 PD = sys.argv[1]
 series = {
     "aitken_full": [f"{R}/aitken-full/n16", f"{R}/aitken-full/n32", f"{R}/aitken-full/n64", f"{B}/base/aitken-n128"],

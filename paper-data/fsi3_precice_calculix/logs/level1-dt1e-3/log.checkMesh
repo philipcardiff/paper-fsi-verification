@@ -13,7 +13,7 @@ Time   : 17:29:30
 Host   : ECORE
 PID    : 1351253
 I/O    : uncollated
-Case   : /home/balis/OpenFOAM/balis-v2512/precice/hron-turek-fsi3/level1-dt1e-3/fluid-openfoam
+Case   : $HOME/OpenFOAM/balis-v2512/precice/hron-turek-fsi3/level1-dt1e-3/fluid-openfoam
 nProcs : 1
 trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
 memory pool : not available

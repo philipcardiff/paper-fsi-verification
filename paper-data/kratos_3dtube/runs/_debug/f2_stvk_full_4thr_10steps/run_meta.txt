@@ -1,4 +1,4 @@
-input_set=/home/cloner0110/raid/kratos/cases/tube3d/inputs/gen/_dbg_f2_stvk_full_4thr_10steps
+input_set=$HOME/raid/kratos/cases/tube3d/inputs/gen/_dbg_f2_stvk_full_4thr_10steps
 threads=4
 start=2026-11-27T16:50:47Z
 load_before=2.78 5.74 6.32

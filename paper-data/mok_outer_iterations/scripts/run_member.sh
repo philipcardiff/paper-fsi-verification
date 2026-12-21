@@ -1,11 +1,13 @@
 #!/bin/bash
 # usage: run_member.sh VARIANT STUDY MEMBER CORES
+# SOLIDS4FOAM_ROOT: solids4foam source tree; the runs go to $MEMBERS (default: members/ in the current directory)
+SC=$(cd "$(dirname "$0")" && pwd)
+MEMBERS=${MEMBERS:-$PWD/members}
 VARIANT=$1 STUDY=$2 MEMBER=$3 CORES=$4
-source /Users/philipc/claude-runs/mokouter/env.sh
-S4F=/Users/philipc/claude-runs/s4f-mokouter-build
-SC=/Users/philipc/claude-runs/mokouter/scripts
+source "$SC/env.sh"
+S4F=$SOLIDS4FOAM_ROOT
 S4FLIB=$FOAM_USER_LIBBIN
-D=/Users/philipc/claude-runs/mokouter/members/${VARIANT}_${STUDY}_${MEMBER}
+D=$MEMBERS/${VARIANT}_${STUDY}_${MEMBER}
 rm -rf $D; mkdir -p $D
 ln -s $S4F/etc $D/etc; mkdir -p $D/src; ln -s $S4F/src/solids4FoamModels $D/src/solids4FoamModels
 cp -a $S4F/tutorials/fluidSolidInteraction/mokLidDrivenCavity $D/

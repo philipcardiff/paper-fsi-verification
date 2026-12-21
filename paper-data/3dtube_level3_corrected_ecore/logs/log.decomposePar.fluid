@@ -13,7 +13,7 @@ Time   : 16:29:51
 Host   : ECORE
 PID    : 2968462
 I/O    : uncollated
-Case   : /home/balis/OpenFOAM/balis-v2512/solids4foam-206437983/tutorials/fluidSolidInteraction/3dTube/verification/work/robin_backward_mesh3
+Case   : $HOME/OpenFOAM/balis-v2512/solids4foam-206437983/tutorials/fluidSolidInteraction/3dTube/verification/work/robin_backward_mesh3
 nProcs : 1
 trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
 memory pool : not available

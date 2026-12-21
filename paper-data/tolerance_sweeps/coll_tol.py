@@ -2,10 +2,10 @@
 study's time step, Robin-Neumann and IQN-ILS, strict test, for the
 verification paper's iterative-error check. Wraps the tutorial driver: adds
 one study per (coupling, tolerance) and the strict test to every case.
-Usage: coll_tol.py WORK_DIR [driver args]"""
-import importlib.util, json, re, sys
+Usage: SOLIDS4FOAM_ROOT=<source tree> coll_tol.py WORK_DIR [driver args]"""
+import importlib.util, json, os, re, sys
 from pathlib import Path
-DRV = Path("/project/home/p201287/philip/qm-a421/solids4foam/tutorials/"
+DRV = Path(os.environ["SOLIDS4FOAM_ROOT"]) / ("tutorials/"
            "fluidSolidInteraction/collapsibleChannel/verification/scripts/"
            "collapsible_channel_verification.py")
 spec = importlib.util.spec_from_file_location("ccv", DRV)

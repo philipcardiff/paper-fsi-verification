@@ -8,8 +8,8 @@ Both runs use the corrected FSI3 set-up at level 1x′. The case generator is `p
 
 | Run | Build | Case |
 |---|---|---|
-| base | `206437983` (post-#671) | `/Users/philipc/claude-runs/fsi3ho/cases/c1x_std_np8_t6.2` |
-| corrected | `f5e355c56` (PR #760) | `/Users/philipc/claude-runs/fsi3ho/cases/c1x_std_np8_t6.2_pr760` |
+| base | `206437983` (post-#671) | `$HOME/claude-runs/fsi3ho/cases/c1x_std_np8_t6.2` |
+| corrected | `f5e355c56` (PR #760) | `$HOME/claude-runs/fsi3ho/cases/c1x_std_np8_t6.2_pr760` |
 
 The set-ups are identical: `controlDict`, `fsiProperties` and `fvSchemes` were diffed.
 

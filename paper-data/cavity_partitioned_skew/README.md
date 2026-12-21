@@ -72,13 +72,13 @@ The skew correction moves the levels 2–4 limits by +0.036 % (u_y) and
 
 - **Build:** solids4foam `206437983` (after #671), OpenFOAM v2512
   (`87ed40d256-20251219`), `darwin64ClangDPInt32Opt`, an isolated user build
-  (`/Users/philipc/OpenFOAM/fsi3ho-v2512`, environment
-  `/Users/philipc/claude-runs/fsi3ho/env-mac.sh`), serial, on a Mac Studio
+  (`$HOME/OpenFOAM/fsi3ho-v2512`, environment
+  `$HOME/claude-runs/fsi3ho/env-mac.sh`), serial, on a Mac Studio
   (Mac13,2), macOS.
 - **Driver:** the tutorial's `verification/Allverify --variants aitken
   --levels 1,<L> --delta-t <Δt> --keep-going`, through
-  `/Users/philipc/claude-runs/cavgap/run_one.sh <dir> <L> <Δt>`.
-- **Runs:** `/Users/philipc/claude-runs/cavgap/`
+  `$HOME/claude-runs/cavgap/run_one.sh <dir> <L> <Δt>`.
+- **Runs:** `$HOME/claude-runs/cavgap/`
   - skew-corrected: `skew_L{1,2,3,4}/verification/work/aitken/mesh{1,2,3,4}`
     and `skew_L*/verification/postProcessing/mesh_convergence.csv`;
     logs `log.skew_L*`. Completed on 20 Nov 2026 (level 4 at 23:27 GMT).
@@ -107,7 +107,7 @@ The skew correction moves the levels 2–4 limits by +0.036 % (u_y) and
 ## Cost (serial wall clock, Mac Studio)
 
 `clock_time_s` of the sequence rows in the runs' `mesh_convergence.csv`
-(`/Users/philipc/claude-runs/cavgap/skew_L*/verification/postProcessing/`):
+(`$HOME/claude-runs/cavgap/skew_L*/verification/postProcessing/`):
 
 | Level | Run | Δt (s) | Wall clock (s) |
 |---:|---|---:|---:|
@@ -167,7 +167,7 @@ Findings:
   - The scaled-Δt sequence (p 1.98 / 1.86; −0.240583 / −5.257947) agrees to
     within 0.003 %.
 
-The diagnostic runs are in `/Users/philipc/claude-runs/cavgap/`:
+The diagnostic runs are in `$HOME/claude-runs/cavgap/`:
 
 - `tolA`, `tolB`: level 1 at Δt 0.5 with the 1e-8 settings, and at Δt 0.0625
   with the default settings;

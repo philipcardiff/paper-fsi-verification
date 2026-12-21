@@ -14,7 +14,7 @@ No changes made
 | solids4Foam::convertCaseFormat end                                  |
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Running blockMesh on /scratch/pcardiff/tube_L4/3dTube/verification/work/robin_backward_mesh4
-Running blockMesh on /scratch/pcardiff/tube_L4/3dTube/verification/work/robin_backward_mesh4
-Running decomposePar on /scratch/pcardiff/tube_L4/3dTube/verification/work/robin_backward_mesh4
-Running decomposePar on /scratch/pcardiff/tube_L4/3dTube/verification/work/robin_backward_mesh4
+Running blockMesh on $SCRATCH/tube_L4/3dTube/verification/work/robin_backward_mesh4
+Running blockMesh on $SCRATCH/tube_L4/3dTube/verification/work/robin_backward_mesh4
+Running decomposePar on $SCRATCH/tube_L4/3dTube/verification/work/robin_backward_mesh4
+Running decomposePar on $SCRATCH/tube_L4/3dTube/verification/work/robin_backward_mesh4

@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 here = Path(__file__).resolve()
-for p in [here.parents[i] / "figstyle" for i in range(1, 5)] + [Path("/Users/philipc/claude-runs/paper-fsi-verification/paper-data/figstyle")]:
+for p in [here.parents[i] / "figstyle" for i in range(1, 5)]:
     if p.exists():
         sys.path.insert(0, str(p))
         break

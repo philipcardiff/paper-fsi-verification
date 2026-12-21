@@ -2,7 +2,7 @@
 
 These runs supply the evidence for the "Time step and coupling" and "Periodicity and window"
 paragraphs of Section 5.3.1 (`sec:fsi2`). Each is a fresh copy of the L1 production case
-(`../README.md`; Sonic `/scratch/pcardiff/fsi2gmsh/cases/g1_np24`, job 1191707) with one setting
+(`../README.md`; Sonic `$SCRATCH/fsi2gmsh/cases/g1_np24`, job 1191707) with one setting
 changed. Mesh, decomposition, `0/`, `constant/` and `system/` are otherwise identical
 (`settings_diff.txt`).
 
@@ -16,7 +16,7 @@ changed. Mesh, decomposition, `0/`, `constant/` and `system/` are otherwise iden
 | `g1_long16` | `endTime 16` | 1240153, t = 0–16 s | 14.2 h |
 
 - **Build:** solids4foam `9e6d1bfb2` (`9e6d1bfb270345d08dfac2a2ecc65ae84e4b0a25` in every
-  `runs/*/run_provenance.txt`), binaries of 17 Nov 2026 in `/scratch/pcardiff/OpenFOAM/gmshpart-v2512`
+  `runs/*/run_provenance.txt`), binaries of 17 Nov 2026 in `$SCRATCH/OpenFOAM/gmshpart-v2512`
   (OpenFOAM v2512, `linux64GccDPInt32Opt`, GCC 11.5 `-O3`): the build and environment of the baseline.
   Job script `sonic_run.slurm`: a copy of the baseline script, kept as run. It restarts from the
   latest checkpoint. It does not propagate the solver exit status, since it ends with `echo`/`date`,
@@ -47,7 +47,7 @@ changed. Mesh, decomposition, `0/`, `constant/` and `system/` are otherwise iden
     postProcessing directories (`11.5/`) override the first run's for t > 11.5 s.
 - **`g1_dthalf` start-up:** unlike the FSI3 halved-step run, the first coupled step passed without
   intervention (ramped inflow). No solid SNES failure occurred.
-- Case data: Sonic `/scratch/pcardiff/fsi2gmsh_l1sens/cases/`. The first-run log and postProcessing
+- Case data: Sonic `$SCRATCH/fsi2gmsh_l1sens/cases/`. The first-run log and postProcessing
   of `g1_tol1e-7` are in its `run1_backup/`. PostProcessing and reduced logs are on the Mac in
   `~/claude-runs/fsi2gmsh/results/l1sens/`.
 

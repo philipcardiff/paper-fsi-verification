@@ -53,7 +53,7 @@ Space and time are verified separately (Fig.~\ref{fig:mms_fsi_convergence}, Tabl
 	\centering
 	\footnotesize
 	\setlength{\tabcolsep}{3.5pt}
-	\caption{Manufactured FSI solution: L2 errors at $t = 0.4$ and observed orders. Space: errors with the temporal error extrapolated out ($\Delta t = 1.25\times10^{-3}$ and $6.25\times10^{-4}$), orders between $n = 16$, $32$, $64$ and $128$. Time: differences of successive solutions on $n = 128$, orders between $\Delta t = 0.02$, $0.01$, $0.005$, $0.0025$ and $0.00125$. Combined: $\Delta t = 0.32/n$, finest pair. A: Aitken; RN: Robin--Neumann. Peak exact values at $t = 0.4$: $|\bb{v}_F| \approx 2.3$, $|p_F| \approx 2.6$, $|\bb{D}_S| \approx 0.11$, $|\dot{\bb{D}}_S| \approx 0.42$, $|\bb{t}^\Gamma| \approx 2.6$. Source: \texttt{paper-data/mms\_fsi/study\_2026-12/}.}
+	\caption{Manufactured FSI solution: L2 errors at $t = 0.4$ and observed orders. Space: errors with the temporal error extrapolated out ($\Delta t = 1.25\times10^{-3}$ and $6.25\times10^{-4}$), orders between $n = 16$, $32$, $64$ and $128$. Time: differences of successive solutions on $n = 128$, orders between $\Delta t = 0.02$, $0.01$, $0.005$, $0.0025$ and $0.00125$. Combined: $\Delta t = 0.32/n$, finest pair. A: Aitken; RN: Robin--Neumann. Peak exact values at $t = 0.4$: $|\bb{v}_F| \approx 2.3$, $|p_F| \approx 2.6$, $|\bb{D}_S| \approx 0.11$, $|\dot{\bb{D}}_S| \approx 0.42$, $|\bb{t}^\Gamma| \approx 2.6$. Source: \texttt{paper-data/mms\_fsi/study\_2026-12/} (Aitken) and \texttt{paper-data/full\_pressure\_reruns/mms\_robin\_neumann/} (Robin--Neumann).}
 	\label{tab:mms_fsi}
 	\begin{tabular}{lllllll}
 		\toprule
@@ -63,7 +63,7 @@ Space and time are verified separately (Fig.~\ref{fig:mms_fsi_convergence}, Tabl
 		\midrule
 		$\bb{v}_F$ & $5.24\times10^{-4}$ & 1.63, 1.72, 1.90 & 1.65, 1.74, 1.92 & 1.81, 1.83, 1.81 & 1.82, 1.84, 1.69 & 1.91 / 1.94 \\
 		$p_F$ & $1.12\times10^{-3}$ & 2.03, 1.83, 1.86 & 1.93, 1.81, 1.90 & 1.74, 1.85, 1.54 & 1.76, 1.81, 1.70 & 1.85 / 1.82 \\
-		$\bb{D}_S$ & $2.24\times10^{-5}$ & 2.33, 2.34, 2.25 & 2.33, 2.34, 2.25 & 1.90, 1.96, 1.98 & 1.90, 1.96, 1.99 & 2.10 / 2.11 \\
+		$\bb{D}_S$ & $2.24\times10^{-5}$ & 2.33, 2.34, 2.25 & 2.33, 2.34, 2.25 & 1.90, 1.96, 1.98 & 1.90, 1.96, 1.98 & 2.10 / 2.11 \\
 		$\dot{\bb{D}}_S$ & $1.47\times10^{-4}$ & 2.81, 2.32, 2.10 & 2.77, 2.29, 2.09 & 1.89, 1.99, 1.99 & 1.88, 1.99, 2.00 & 2.07 / 2.07 \\
 		$\bb{t}^\Gamma$ & $9.14\times10^{-4}$ & 2.13, 2.08, 1.93 & 2.16, 2.20, 1.99 & 2.07, 1.98, 1.99 & 2.07, 1.98, 1.95 & 1.90 / 1.98 \\
 		\bottomrule

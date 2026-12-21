@@ -22,9 +22,9 @@ its own statistics driver.
 
 ```bash
 python3 ~/claude-runs/fsi3ho/scripts/ht_coupled_analysis.py \
-  --case gmsh1=/Users/philipc/claude-runs/fsi3gmsh/results/g1 \
-  --case gmsh2=/Users/philipc/claude-runs/fsi3gmsh/results/g2 \
-  --case gmsh3=/Volumes/OpenFOAM/philipc-v2512/claude-runs/fsi3-l3-shared \
+  --case gmsh1=$HOME/claude-runs/fsi3gmsh/results/g1 \
+  --case gmsh2=$HOME/claude-runs/fsi3gmsh/results/g2 \
+  --case gmsh3=$OPENFOAM/philipc-v2512/claude-runs/fsi3-l3-shared \
   --t-end 6 --json g123.json --csv g123.csv
 # window_sensitivity.csv: the same command with --drift-from 3.5
 ```
@@ -138,10 +138,10 @@ restarted four times; `fsiResiduals.dat.upto_5.2424` was rebuilt from the logs f
 ## Paths
 
 - Level 1–2 results: `~/claude-runs/fsi3gmsh/results/g1`, `g2` (logs, postProcessing); cases in
-  `~/claude-runs/fsi3gmsh/cases/g1_np24`, `g2_np32` (Sonic `/scratch/pcardiff/fsi3gmsh/cases`).
-- Level 3: `/Volumes/OpenFOAM/philipc-v2512/claude-runs/fsi3-l3-shared/` (postProcessing, logs,
+  `~/claude-runs/fsi3gmsh/cases/g1_np24`, `g2_np32` (Sonic `$SCRATCH/fsi3gmsh/cases`).
+- Level 3: `$OPENFOAM/philipc-v2512/claude-runs/fsi3-l3-shared/` (postProcessing, logs,
   system, fsiProperties, `run_provenance.txt`); MeluXina
-  `/project/home/p201287/philip/fsi3-l3/g3_np128` (case files, postProcessing, logs).
+  `$PROJECT/fsi3-l3/g3_np128` (case files, postProcessing, logs).
 - Solver-paper report on level 3: paper-monolithic-fsi issue 13, comment 7176633587.
 
 ## Coupling-tolerance and time-step checks (`sensitivity_L1/`)
@@ -190,7 +190,7 @@ python3 fsi3_histories_figure.py --data-dir data --out ../../../figures/fsi3_gms
 ```
 
 The inputs were `~/claude-runs/fsi3gmsh/results/g1`, `g2` and
-`/Volumes/OpenFOAM/philipc-v2512/claude-runs/fsi3-l3-shared`. The check reproduces every QoI of
+`$OPENFOAM/philipc-v2512/claude-runs/fsi3-l3-shared`. The check reproduces every QoI of
 `g123.csv` (frequency, (max+min)/2 and amplitude of u_x, u_y, drag and lift) to a relative
 difference of 5e-7 or less (the lift (max+min)/2, a near-zero mean; all others ≤ 5e-8), so the
 CSVs carry the same data as the table.

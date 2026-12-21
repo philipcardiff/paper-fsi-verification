@@ -1,5 +1,5 @@
 import csv, os, sys, math
-R = "/Users/philipc/claude-runs/mms-robin-viscous/runs"
+R = os.environ["MMS_ROBIN_RUNS"]  # directory of the runs
 OUT = sys.argv[1]
 runs = {16: f"{R}/cp-robin-visc-src/n16", 32: f"{R}/cp-robin-visc-src/n32",
         64: f"{R}/cp-robin-visc-src/n64", 128: f"{R}/cp-robin-visc-src128/n128"}

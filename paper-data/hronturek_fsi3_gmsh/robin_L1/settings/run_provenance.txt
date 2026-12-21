@@ -1,9 +1,9 @@
-stage A (rigid DN to t=2): solids4Foam /scratch/pcardiff/OpenFOAM/gmshpart-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+stage A (rigid DN to t=2): solids4Foam $SCRATCH/OpenFOAM/gmshpart-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
 9e6d1bfb270345d08dfac2a2ecc65ae84e4b0a25
 Fri 27 Nov 21:06:56 GMT 2026
-stage B (Robin-Neumann from t=2 to 2.1): solids4Foam /scratch/pcardiff/OpenFOAM/gmshpart-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+stage B (Robin-Neumann from t=2 to 2.1): solids4Foam $SCRATCH/OpenFOAM/gmshpart-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
 9e6d1bfb270345d08dfac2a2ecc65ae84e4b0a25
 Fri 27 Nov 21:31:22 GMT 2026
-stage B (Robin-Neumann from t=2 to 6.2): solids4Foam /scratch/pcardiff/OpenFOAM/gmshpart-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+stage B (Robin-Neumann from t=2 to 6.2): solids4Foam $SCRATCH/OpenFOAM/gmshpart-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
 9e6d1bfb270345d08dfac2a2ecc65ae84e4b0a25
 Sat 28 Nov 00:57:06 GMT 2026

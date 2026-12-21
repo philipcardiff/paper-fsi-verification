@@ -2,7 +2,7 @@
   "question": "Are the HronTurek FSI3/CFD3/ALE/replay results on xenosim exposed to the two defects fixed by solids4foam PR #546 (28751407c): (1) GCC -O3 tmp aliasing in nf() & (-devReff().boundaryField()) in the fluid patchViscousForce; (2) scale-dependent barycentric weights (triangle::pointToBarycentric) in the AMI point transfer? Also the further aliasing sites of the audit commit c8efdd390 (newMovingWallVelocity::snGrad, fvcGradf, mechanicalEnergies, ...).",
   "verdict": "Not exposed. The aliasing miscompilation manifests with the study toolchain (GCC 11.4 -O3) in standalone tests, but in the FSI3/CFD3/replay runs it changes nothing: A/B restarts with the fixed tree (27c9bfdf7 + 28751407c + c8efdd390) are identical to all written digits (coupled FSI3 2x 600 steps incl. the FSI residual file; replay 2x 600 steps, which uses newMovingWallVelocity; CFD3 2x 500 steps with 28751407c). The barycentric defect cannot trigger (smallest interface fan triangle 1e4 above threshold).",
   "study_build": {
-    "binary": "/tmp/claude-1000/.../scratchpad/ht_build/bin/solids4Foam (FOAM_USER_LIBBIN .../ht_build/lib)",
+    "binary": "$TMPDIR/ht_build/bin/solids4Foam (FOAM_USER_LIBBIN .../ht_build/lib)",
     "libsolids4FoamModels_built": "2026-10-03 23:00-23:02 +0100 (before the first study job at 23:05; never rebuilt)",
     "source_commit": "aee0c8e35 (checked out 2026-10-03 22:59); git diff aee0c8e35 27c9bfdf7 -- src applications is empty, so every study ran the source of the ale-prescribed branch without PR #546",
     "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",

@@ -18,7 +18,7 @@ change each:
 | `g1_dt1e-4` | Δt = 1e-4 s (`writeInterval 2500`, 0.25-s checkpoints kept) | 1192165, restart at t = 2.0 s to 6.2 s, exit 0 | 20.0 h + 0.8 h (rigid phase) |
 
 - **Build:** solids4foam `9e6d1bfb2` (`9e6d1bfb270345d08dfac2a2ecc65ae84e4b0a25`), the build of
-  levels 1–2, in `/scratch/pcardiff/OpenFOAM/gmshpart-v2512` (OpenFOAM v2512,
+  levels 1–2, in `$SCRATCH/OpenFOAM/gmshpart-v2512` (OpenFOAM v2512,
   `linux64GccDPInt32Opt`), UCD Sonic (`runs/*/run_provenance.txt`).
 - **Start-up of `g1_dt1e-4`** (`runs/g1_dt1e-4/sensitivity.txt`): the first two attempts (jobs
   1191797 and 1192060) aborted at t = 2.0001 s, the first coupled step, in coupling iteration 2.
@@ -36,7 +36,7 @@ change each:
     failures in the 42 000 coupled steps, and no PETSc solve of any kind reported a failure (0
     "did not converge" lines against 518 704 converged nonlinear solves). `stopOnPetscError no`
     therefore never acted; every coupled step was accepted below 1e-6 and none reached the limit.
-- Case data: Sonic `/scratch/pcardiff/fsi3gmsh_l1sens/cases`; postProcessing and logs on the Mac
+- Case data: Sonic `$SCRATCH/fsi3gmsh_l1sens/cases`; postProcessing and logs on the Mac
   in `~/claude-runs/fsi3gmsh/results/g1_{tol1e-7,dt1e-4}`.
 
 ## Analysis

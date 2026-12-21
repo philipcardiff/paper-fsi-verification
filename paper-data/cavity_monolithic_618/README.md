@@ -2,7 +2,7 @@
 
 - **Runs:** solids4foam `1252bd2e5` (with #618, the transposed viscous term
   that supersedes #611). Run by the solver-paper campaign (`rf-cav-qm-L1`–`L4`
-  in `MeluXina:/project/home/p201136/philip-ma/runs-rfix/`). Steady state at
+  in `MeluXina:$PROJECT2/runs-rfix/`). Steady state at
   t = 300 s. Source: paper-monolithic-fsi `evidence/m-runs-a-rfix`,
   `paper-data/campaign/m-runs-a-rfix/RFIX_findings.md`.
 - **Sampling:** those runs monitor the plate underside. The top-surface values

@@ -14,10 +14,10 @@ No changes made
 | solids4Foam::convertCaseFormat end                                  |
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Running blockMesh on /scratch/pcardiff/tube_axi/runs/L1m
-Running blockMesh on /scratch/pcardiff/tube_axi/runs/L1m
-Running checkMesh on /scratch/pcardiff/tube_axi/runs/L1m
-Running checkMesh on /scratch/pcardiff/tube_axi/runs/L1m
-Running solids4Foam on /scratch/pcardiff/tube_axi/runs/L1m
-Error: solids4Foam failed with exit code 72; see /scratch/pcardiff/tube_axi/runs/L1m/log.solids4Foam
+Running blockMesh on $SCRATCH/tube_axi/runs/L1m
+Running blockMesh on $SCRATCH/tube_axi/runs/L1m
+Running checkMesh on $SCRATCH/tube_axi/runs/L1m
+Running checkMesh on $SCRATCH/tube_axi/runs/L1m
+Running solids4Foam on $SCRATCH/tube_axi/runs/L1m
+Error: solids4Foam failed with exit code 72; see $SCRATCH/tube_axi/runs/L1m/log.solids4Foam
 Finished: Fri 27 Nov 21:14:54 GMT 2026 (exit 0)

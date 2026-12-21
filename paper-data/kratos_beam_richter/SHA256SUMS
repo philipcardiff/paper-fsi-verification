@@ -22,9 +22,9 @@ efad47c8ad8b48f8d2a3a306e5164119bc67d7f09c52e27b80f6fd3b1a9e8f8d  ./runs/_first_
 47e7b53445617977d9ef407a092431c5f79ef972a4b826ca7c2cd43a72e69bf3  ./runs/_first_pass/f1_U0.2_dt0.05/force_faces.json
 ad7624799823cc70a31a5bc83014e6defba113b79b1d2084e277e998ec45e655  ./runs/_first_pass/f1_U0.2_dt0.05/history.csv
 a49f8f27133852cee462af3ebeeeaab91589c6ad3d19f5f85c30d146d40cee3a  ./runs/_first_pass/f1_U0.2_dt0.05/inputs.sha256
-1b75f862ad6b574a164b69ed42749f82d04ae3de4a43116779ccf5c5791e0c19  ./runs/_first_pass/f1_U0.2_dt0.05/log.txt
+492805a5053fefd79004c1243a93cb819889a5ca47747128503b319cf80d8de5  ./runs/_first_pass/f1_U0.2_dt0.05/log.txt
 4361ac6414afd573240498a71727d8ff50c4e59b8f26416f0107cc91d7a45487  ./runs/_first_pass/f1_U0.2_dt0.05/run_info.json
-dbce2c565bb13bbc2ca8298e6080f07099316c61270b853055c3a5e8922ac178  ./runs/_first_pass/f1_U0.2_dt0.05/run_meta.txt
+504a75e3dcbf1724dfa555d59716b3a740e77ee28f5863aaf7cddc42f8374508  ./runs/_first_pass/f1_U0.2_dt0.05/run_meta.txt
 aacaa2dd919c6872256cea47d284a1e1df41451fb95cb8b549da6c2d0bea9cf7  ./runs/_first_pass/f1_U0.2_dt0.05/time.txt
 d8fec470eb322538389a3600f6af9f7785581557bff1b038e9442d458da1e2a1  ./runs/_first_pass/f1_U0.2_dt0.1/FluidMaterials.json
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./runs/_first_pass/f1_U0.2_dt0.1/MainKratos_beam.py
@@ -34,9 +34,9 @@ db146ee71589d78cee1143ab04ff4cae8b074e3deba96a5e1ceba27bbe8c63d2  ./runs/_first_
 47e7b53445617977d9ef407a092431c5f79ef972a4b826ca7c2cd43a72e69bf3  ./runs/_first_pass/f1_U0.2_dt0.1/force_faces.json
 4838c10a173e80e7ab12b83cfc58e1ac7b8f5782bfbdaed4b3ae33c9548ce000  ./runs/_first_pass/f1_U0.2_dt0.1/history.csv
 b40db0ddff379eae5122902677c103b5cc986ce0f42519f146f6690dbedfada2  ./runs/_first_pass/f1_U0.2_dt0.1/inputs.sha256
-5ffc87240576bdfb41378815c69c7d6a6475981f8e62dab6c340ab3cf8779212  ./runs/_first_pass/f1_U0.2_dt0.1/log.txt
+4c5a876f817953ffedd27dd64588026def4a97f2e3ab7cfafe8f9535a7942745  ./runs/_first_pass/f1_U0.2_dt0.1/log.txt
 f4847dc669d834ac4c902dd11f22e97c8437d20b0336b418705ba8aa17220bd0  ./runs/_first_pass/f1_U0.2_dt0.1/run_info.json
-d1c5d6fe163a3213e74150705d352e020ffd0476b1403c1a845fcd0e97791441  ./runs/_first_pass/f1_U0.2_dt0.1/run_meta.txt
+f9423ffaee9491ce44b9e76d141d567f781c92a6935be010c2420eb253aaf6af  ./runs/_first_pass/f1_U0.2_dt0.1/run_meta.txt
 d7c2055555b70195fc4c53cf28623245d1e7e73e05edc1e93f5f501c09a91995  ./runs/_first_pass/f1_U0.2_dt0.1/time.txt
 d8fec470eb322538389a3600f6af9f7785581557bff1b038e9442d458da1e2a1  ./runs/_first_pass/f1_U0.3_dt0.05/FluidMaterials.json
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./runs/_first_pass/f1_U0.3_dt0.05/MainKratos_beam.py
@@ -46,9 +46,9 @@ a063d0df395173bed887fed470f006aba1dd29e26be13e3bf39e7362dd16fe95  ./runs/_first_
 47e7b53445617977d9ef407a092431c5f79ef972a4b826ca7c2cd43a72e69bf3  ./runs/_first_pass/f1_U0.3_dt0.05/force_faces.json
 5c2fec80e8e58900c52dc9cd80475c52ad5bebe551e5fe0841f029394fa723c6  ./runs/_first_pass/f1_U0.3_dt0.05/history.csv
 6490e01e340203877b2641ec0121e0b1a4b5e60f4a5746c586cbb1b2282ed1e2  ./runs/_first_pass/f1_U0.3_dt0.05/inputs.sha256
-9e356f91a6eee294929c1f2be569d3c88f991561311929b28ec9f91be9f417db  ./runs/_first_pass/f1_U0.3_dt0.05/log.txt
+2fb5e89f9f99a2a92fb2548402d272babc0c464de5fdbb47ee5a3642e67abf6b  ./runs/_first_pass/f1_U0.3_dt0.05/log.txt
 93642abcf66dd5ecc7f59362437817062938809cbe6c9955e3ca5330ece7278a  ./runs/_first_pass/f1_U0.3_dt0.05/run_info.json
-1072af08b5ed1697031d27479344177ea733b50d261a989b987c80d3f0afb384  ./runs/_first_pass/f1_U0.3_dt0.05/run_meta.txt
+48bcdf188a93c66835ca1cf535e118ac399d060995e6a768596609df7ede679b  ./runs/_first_pass/f1_U0.3_dt0.05/run_meta.txt
 d091859ee64ed25ec4139fa4965c9eb8e307a0e2caf54637209a88a7fc483b01  ./runs/_first_pass/f1_U0.3_dt0.05/time.txt
 d8fec470eb322538389a3600f6af9f7785581557bff1b038e9442d458da1e2a1  ./runs/f1_U0.2_dt0.05/FluidMaterials.json
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./runs/f1_U0.2_dt0.05/MainKratos_beam.py
@@ -60,7 +60,7 @@ d681d46f8316ef328c76f29ad1fc2818f0cf32ba99362a29d5c29534b8b08521  ./runs/f1_U0.2
 a49f8f27133852cee462af3ebeeeaab91589c6ad3d19f5f85c30d146d40cee3a  ./runs/f1_U0.2_dt0.05/inputs.sha256
 40eaf205f7a4f4c1a7417998c8ad9d488362420d3f6aeed2a160e231b57887d0  ./runs/f1_U0.2_dt0.05/log.txt
 f18b3fc83b5524877b7fcab985f8cfc98013891841f35ce252157ada4a621b9f  ./runs/f1_U0.2_dt0.05/run_info.json
-4634a6b67654a2c20e52e24a01a872aa749a4e994685a609d824f06341fd8d77  ./runs/f1_U0.2_dt0.05/run_meta.txt
+99421fb843da14f36fe8d449487efa337897ae853c1f80d44e6d86f5c23722f2  ./runs/f1_U0.2_dt0.05/run_meta.txt
 8ed09bbffdd49872787d16caa1c35cd876aa2ecf2690fe9378b3fb4f2eab55d3  ./runs/f1_U0.2_dt0.05/time.txt
 d8fec470eb322538389a3600f6af9f7785581557bff1b038e9442d458da1e2a1  ./runs/f1_U0.2_dt0.05_amg/FluidMaterials.json
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./runs/f1_U0.2_dt0.05_amg/MainKratos_beam.py
@@ -72,7 +72,7 @@ c2684a727f464675272b7c5a48f3d66b16f90abc6433c6be7ee273a713914275  ./runs/f1_U0.2
 7f7909ceec0c8ecb55ceeba69c44425f03aaa8e4999dcae815c3fb6954e62d77  ./runs/f1_U0.2_dt0.05_amg/inputs.sha256
 510049ebc2efdae4d820350f3f9563a28558fe13476aa69b0c4d3e3dab130113  ./runs/f1_U0.2_dt0.05_amg/log.txt
 759bb71f64ccf0a607a89c1e5bbc1e9844dd8dead57d120997f5b16a09b6da04  ./runs/f1_U0.2_dt0.05_amg/run_info.json
-0b8c79047487ad05b811ce8863d4f5f59bf31fc600a3b32649957cae56466374  ./runs/f1_U0.2_dt0.05_amg/run_meta.txt
+d656fef33d3ba565678a023001a9eab607d29f8917c51d7703a549542b8356ab  ./runs/f1_U0.2_dt0.05_amg/run_meta.txt
 63a9a1767475148651b5c1681ff777073bff75f54ae3213bcc85f99d834874f8  ./runs/f1_U0.2_dt0.05_amg/time.txt
 d8fec470eb322538389a3600f6af9f7785581557bff1b038e9442d458da1e2a1  ./runs/f1_U0.2_dt0.1/FluidMaterials.json
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./runs/f1_U0.2_dt0.1/MainKratos_beam.py
@@ -84,7 +84,7 @@ db146ee71589d78cee1143ab04ff4cae8b074e3deba96a5e1ceba27bbe8c63d2  ./runs/f1_U0.2
 b40db0ddff379eae5122902677c103b5cc986ce0f42519f146f6690dbedfada2  ./runs/f1_U0.2_dt0.1/inputs.sha256
 f1575d42a80f4764ab24d6e9795cd8f7525fe03316baec96092513dacd183faa  ./runs/f1_U0.2_dt0.1/log.txt
 07d33df880bd4494c2cf404da27bf3e381b5be390b2a078b33c56bffda2b6c76  ./runs/f1_U0.2_dt0.1/run_info.json
-93ebf78ac37e293e6a8ff054ee0c4a14c57ef222c4d5a112b39751d79d018d91  ./runs/f1_U0.2_dt0.1/run_meta.txt
+cef3d7b77ea7f6bd790cb637748b38c5295d6b7fdec41fd612e007d61f278de1  ./runs/f1_U0.2_dt0.1/run_meta.txt
 308fa429d1bb0fbfbf4af7f2e90f981af1b0e0df989793e99117174e4756d6c2  ./runs/f1_U0.2_dt0.1/time.txt
 d8fec470eb322538389a3600f6af9f7785581557bff1b038e9442d458da1e2a1  ./runs/f1_U0.3_dt0.05/FluidMaterials.json
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./runs/f1_U0.3_dt0.05/MainKratos_beam.py
@@ -96,7 +96,7 @@ e7029b762a126b3e23c60e842cc58dc3f33696b3c31c9d66968c6cd88dda147d  ./runs/f1_U0.3
 6490e01e340203877b2641ec0121e0b1a4b5e60f4a5746c586cbb1b2282ed1e2  ./runs/f1_U0.3_dt0.05/inputs.sha256
 6fa09cf41122ea1daf9d7c103a7943c27019a78d9183875aeebff405281d04c6  ./runs/f1_U0.3_dt0.05/log.txt
 a593114cb483a7f44f9c17984a5ed3de382e4d45b732d4ea3215ccc871fcbc92  ./runs/f1_U0.3_dt0.05/run_info.json
-04066f65a7b9209afdd2744bca88abffa33a1162749a0efbfab76370c0b36a5b  ./runs/f1_U0.3_dt0.05/run_meta.txt
+c03f208731afd6270955589942e414f8f33fc0067e22733100f20ff6cb2e625d  ./runs/f1_U0.3_dt0.05/run_meta.txt
 83329131fb446b32724d0c3b4650b08b5f8375538567650f43daface6a24d43d  ./runs/f1_U0.3_dt0.05/time.txt
 d8fec470eb322538389a3600f6af9f7785581557bff1b038e9442d458da1e2a1  ./runs/f2_U0.2_dt0.05/FluidMaterials.json
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./runs/f2_U0.2_dt0.05/MainKratos_beam.py
@@ -108,7 +108,7 @@ baa6044782e165bb7fc9ea62734aa3363cc4ce1a6d84867b6595ffe4ebee8663  ./runs/f2_U0.2
 68605b0a3291398e214eec9f1aa96cf6c2bdda9556ee94ea28e9c676f1edd194  ./runs/f2_U0.2_dt0.05/inputs.sha256
 ad2d91ba5827b1813493b5fd6bbfc529cc5641986aea03feb825b7e974c20456  ./runs/f2_U0.2_dt0.05/log.txt
 9bd7d7aedaa7093b05b175e35e83042941903ccf845d52748f89e2e05afa512c  ./runs/f2_U0.2_dt0.05/run_info.json
-138558c41daa6f2964a54ae1f1252afd98ce538b74d6cb8cf5ef387ae0a87c64  ./runs/f2_U0.2_dt0.05/run_meta.txt
+19ebaa3309b4a3b1a85cb6ee0f867eff6a3be96a90f981ffb45ee59f9de9846c  ./runs/f2_U0.2_dt0.05/run_meta.txt
 25da704336f09a9f0200d8703288f7e823c82a920be85af4890aaae2952ff1a2  ./runs/f2_U0.2_dt0.05/time.txt
 d8fec470eb322538389a3600f6af9f7785581557bff1b038e9442d458da1e2a1  ./runs/f2_U0.3_dt0.05/FluidMaterials.json
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./runs/f2_U0.3_dt0.05/MainKratos_beam.py
@@ -120,7 +120,7 @@ e5b26257fd5c38043f7d8254dfd4d2b574940fc7de4bb363853051b6c9fd31a9  ./runs/f2_U0.3
 7a9619b0ce1a58899abe09a3f887b6b9e32d9aa0d3feb17a863913976c330318  ./runs/f2_U0.3_dt0.05/inputs.sha256
 2db111fa893909e359e7399a36e2fd200f4c235c3e2883c099a46a2e940f48bc  ./runs/f2_U0.3_dt0.05/log.txt
 9c8b3c117909983cb8006e58cacd3f92bfb6f4da82d92b246ffeb921f435935d  ./runs/f2_U0.3_dt0.05/run_info.json
-216c32dcc29f093e43c47a0cde3d30cea49a695739b9813d18a7f2fcd66b6fb5  ./runs/f2_U0.3_dt0.05/run_meta.txt
+e297dc837ff033d2a81e05a3f3d95359ff45a05c0327b88456f30bf179aac512  ./runs/f2_U0.3_dt0.05/run_meta.txt
 3293c716b3d8c9bc294f9c5ae3c144c11187220bd9cad7994af9666298b4cd10  ./runs/f2_U0.3_dt0.05/time.txt
 d8fec470eb322538389a3600f6af9f7785581557bff1b038e9442d458da1e2a1  ./runs/f4_U0.2_dt0.05_amg/FluidMaterials.json
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./runs/f4_U0.2_dt0.05_amg/MainKratos_beam.py
@@ -132,7 +132,7 @@ d71f811b307235291a227677a11b9da1468b5b4b62ee3b0e8b064277cd65d5d3  ./runs/f4_U0.2
 1f7e2ea041d4e6644e02461875078b280091f9051ee7a70f2922b4f256292085  ./runs/f4_U0.2_dt0.05_amg/inputs.sha256
 c0412f0c11bcb118be806daa047f1920c4312737c2594b3c28f0523ffd16d73b  ./runs/f4_U0.2_dt0.05_amg/log.txt
 b8653922c5b408d78e8beffb6a20195fc02a97f825cc781cbfff1c04ce74cdf1  ./runs/f4_U0.2_dt0.05_amg/run_info.json
-e4b45f0557a658db3ee312609c69d754bbef969ce3684a785637b9bc98fb303b  ./runs/f4_U0.2_dt0.05_amg/run_meta.txt
+944f6e7565be0b7babf21b502c1a9522096fbe14b5e923571b6eb862d2d22634  ./runs/f4_U0.2_dt0.05_amg/run_meta.txt
 fb090a99954f9a827a8b5e7154041927b93818e498b9ffc59d86905c17c382ce  ./runs/f4_U0.2_dt0.05_amg/time.txt
 d8fec470eb322538389a3600f6af9f7785581557bff1b038e9442d458da1e2a1  ./runs/f4_U0.3_dt0.05_amg/FluidMaterials.json
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./runs/f4_U0.3_dt0.05_amg/MainKratos_beam.py
@@ -144,11 +144,11 @@ d71f811b307235291a227677a11b9da1468b5b4b62ee3b0e8b064277cd65d5d3  ./runs/f4_U0.3
 9d75c2dc7a12fbbbb49b98aa8b6e34255cd26330a7515a2978906f50af1a2127  ./runs/f4_U0.3_dt0.05_amg/inputs.sha256
 bb3160efd046633c8f2ffdd6964d17df5ee78d58fbc30acd126246c1edb5aef5  ./runs/f4_U0.3_dt0.05_amg/log.txt
 59877e5ac0d6da989f6f501d5fbe4927b9714e788d3ea458701b3593e4e74bb8  ./runs/f4_U0.3_dt0.05_amg/run_info.json
-ebc248132e08ea6082c8f3c00e7743303b2a2caed63797c06ab607ed4cc1aa71  ./runs/f4_U0.3_dt0.05_amg/run_meta.txt
+283636d6efff3104c4ea8034e99df1ea2d73bfdabed1bc9051cb3bb2a0faef56  ./runs/f4_U0.3_dt0.05_amg/run_meta.txt
 79c0b011faa919fb68f8275b11ddf92ae3f4917c5dc85bd220ae0f344bd7a0f7  ./runs/f4_U0.3_dt0.05_amg/time.txt
 390432e46de1b614d0b73e099013cb72724c0d5d2f1f1380a0f2e6780554972a  ./scripts/MainKratos_beam.py
 4a8656dcb97b0d98e18bd555f659918fccc070ac0e843ad4bc45dec801f0090f  ./scripts/beam_case.py
 817684fdf396a13405d1adc4015f4a7855f7b4129354e7eea0fe3ea4736a708e  ./scripts/beam_qoi.py
 684b20a4ab5b260527e074d69963e41d8bb82de5830e1b708f597e29dcf5163d  ./scripts/plot_beam.py
-f0c576d3709f2562ae7a04dd294b9f07f9bdcf6a6d245f279a5aa657ff0b6c27  ./scripts/run_case.sh
+6fbaa7f78d4a5631188e52b20ff042ec6f4b11383ad54e46bf396657bd24f30f  ./scripts/run_case.sh
 3d99c7e205ca8a283cc69ea2d5186a5e8ef631337983f46c84ad4c33598f1720  ./scripts/solid_static_check.py

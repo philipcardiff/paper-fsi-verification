@@ -1,0 +1,5 @@
+label,coupled_steps,mean_its,max_its,t_at_max,steps_ge20,floor_acceptance_messages
+cav-L1,400,4.78,10,128,0,18
+cav-L2,800,4.41,12,81.5,0,113
+cav-L3,1600,4.04,12,10.25,0,370
+cav-L4,3200,3.52,11,10.0625,0,760

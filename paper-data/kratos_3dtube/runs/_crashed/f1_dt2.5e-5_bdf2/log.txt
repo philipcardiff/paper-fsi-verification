@@ -54,7 +54,7 @@ PartitionedFSIBaseSolver: Partitioned FSI base solver construction finished.
 NavierStokesMonolithicSolver: Fluid solver variables added correctly. 
 ::[MeshSolverBase]:: Variables ADDED.: 
 ::[PythonSolver]::: Reading model part. 
-SingleImportModelPart: Reading model part from file: "/mnt/raid/cloner0110/kratos/cases/tube3d/runs/f1_dt2.5e-5_bdf2/tube_fluid".mdpa
+SingleImportModelPart: Reading model part from file: "$RAID/kratos/cases/tube3d/runs/f1_dt2.5e-5_bdf2/tube_fluid".mdpa
 ModelPartIO:   [Reading Nodes    : 18306 nodes read]
 ModelPartIO:   [Reading Elements : 96000 elements read] [Type: Element3D4N]
 ModelPartIO:   [Reading Conditions : 400 conditions read] [Type: SurfaceCondition3D3N]
@@ -157,7 +157,7 @@ ModelPart: -FluidModelPart- model part
  
 ::[PythonSolver]:: : Finished reading model part. 
 ::[PythonSolver]::: Reading model part. 
-SingleImportModelPart: Reading model part from file: "/mnt/raid/cloner0110/kratos/cases/tube3d/runs/f1_dt2.5e-5_bdf2/tube_structure".mdpa
+SingleImportModelPart: Reading model part from file: "$RAID/kratos/cases/tube3d/runs/f1_dt2.5e-5_bdf2/tube_structure".mdpa
 ModelPartIO:   [Reading Nodes    : 8505 nodes read]
 ModelPartIO:   [Reading Elements : 6400 elements read] [Type: SmallDisplacementElement3D8N]
 ModelPartIO:   [Reading Conditions : 3200 conditions read] [Type: SurfaceCondition3D3N]

@@ -32,11 +32,10 @@ Neither independent solution is shown to be asymptotic, and the outlet effect is
 At $t = 1\,\mathrm{s}$ on L2, $\Delta t = 0.25$ to $0.0078\,\mathrm{s}$ gives an observed order of $2.15$ for $u_x$ from the first three steps; below $\Delta t \approx 0.06\,\mathrm{s}$ the changes ($\approx10^{-5}\,\mathrm{m}$) reach the iterative floor, which, not the discretisation, limits the time study.
 On L1--L4 the top-point $u_x$ converges monotonically at observed orders of $1.26$ and $1.71$ (steady) and $1.39$ and $1.80$ ($t = 1\,\mathrm{s}$), rising towards but not shown to reach the formal value; L4 lies $0.48\%$ and $0.27\%$ below the provisional Richardson values (Table~\ref{tab:refvals_other}).
 The steady $u_y$ converges at $1.26$ and $1.31$ and is not extrapolated; its last change is $1.2\%$.
-The full interface pressure condition changes the coarse levels by $1$--$1.6\%$ but the provisional limits by at most $0.06\%$, and a coupling tolerance of $10^{-6}$ instead of $10^{-8}$ changes the L4 steady $u_y$ by $0.35\%$, half its L3-to-L4 change, and $u_x$ by less than $0.05\%$.
+The full interface pressure condition changes the coarse levels by $1$--$1.6\%$ but the provisional limits by at most $0.06\%$, and a coupling tolerance of $10^{-6}$ instead of $10^{-8}$ changes the L4 steady $u_y$ by $0.35\%$, half its L3-to-L4 change, and $u_x$ by at most $0.06\%$.
 
 The independent solutions lie slightly above ours in $u_x$: Kratos is $0.11\%$ (steady) and $0.06\%$ ($t = 1\,\mathrm{s}$) above our provisional limits on L5 and $0.41\%$ and $0.13\%$ in its provisional Richardson values, and the FEniCSx steady limit is $0.28\%$ above ours, all within our provisional GCIs.
-The steady $u_y$ of Kratos on L4 is $2.0\%$ smaller in magnitude than ours; the outlet change above accounts for about two thirds of this (\texttt{paper-data/kratos\_blob\_in\_treacle/}).
-The steady $u_y$ of Kratos on L4 is $2.0\%$ smaller in magnitude than ours; the outlet change accounts for about two thirds of this, and moves the Kratos limit of the steady vertical force from about $-25.37$ to $-25.70\,\mathrm{N/m}$.
+The steady $u_y$ of Kratos on L4 is $2.0\%$ smaller in magnitude than ours; the outlet change accounts for about two thirds of this, and moves the Kratos limit of the steady vertical force from about $-25.37$ to $-25.70\,\mathrm{N/m}$ (\texttt{paper-data/kratos\_blob\_in\_treacle/}).
 
 \paragraph{Key findings.}
 A small-strain solid at large deformation does not balance the interface forces, so a benchmark definition must be checked for consistency before its values are used.

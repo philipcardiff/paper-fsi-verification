@@ -1,5 +1,5 @@
 Command terminated by signal 11
-	Command being timed: "/home/sairam/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i B2_wet.feb -silent"
+	Command being timed: "$HOME/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i B2_wet.feb -silent"
 	User time (seconds): 0.03
 	System time (seconds): 0.00
 	Percent of CPU this job got: 28%

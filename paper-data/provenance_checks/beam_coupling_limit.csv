@@ -1,0 +1,13 @@
+inflow_peak_m_s,level,run,log,coupling_tolerance,iteration_limit,steps_in_log,steps_at_limit,first_time_at_limit_s,last_time_s,r1_median_at_limit,r1_max_at_limit,r2_median_at_limit,r2_max_at_limit
+0.2,L1,R02_L0_rest,log.solids4Foam,1e-5,30,3840,953,16.9125,24,7.05e-04,7.23e-02,2.96e-12,6.39e-10
+0.2,L2,R02_L1_rest,log.solids4Foam,1e-5,30,3200,0,,20,,,,
+0.2,L3,R02_L2_rest,log.solids4Foam,1e-5,30,3200,216,18.575,20,5.81e-04,3.77e-02,1.98e-12,7.74e-11
+0.2,L4,R02_L3_init,log.solids4Foam,1e-5,30,800,12,4.3,5,5.01e-05,2.79e-04,1.74e-12,5.90e-12
+0.3,L1,P5_L0_rest,log.solids4Foam,1e-5,30,3840,0,,24,,,,
+0.3,L1,P5_L0_init,log.solids4Foam,1e-5,30,2560,1,4.46875,16,3.52e-05,3.52e-05,4.79e-11,4.79e-11
+0.3,L2,c1_L1_tol1e-5,log.solids4Foam,1e-5,50,2560,0,,16,,,,
+0.3,L2,P_L1_init,log.solids4Foam,1e-6,50,1920,66,3.35625,12,1.16e-06,4.03e-02,1.24e-14,6.86e-09
+0.3,L3,P_L2_init,log.solids4Foam,1e-6,50,847,18,1.3375,5.29375,1.74e-06,3.28e-06,1.28e-14,2.10e-10
+0.3,L3,P_L2_init,log.solids4Foam.restart2,1e-5,30,1280,309,6.1875,12,1.80e-05,3.15e-04,1.07e-14,5.38e-13
+0.3,L4,P5_L3_init,log.solids4Foam,1e-5,30,592,0,,3.7,,,,
+0.3,L4,P5_L3_init,log.solids4Foam.restart1,1e-5,30,240,5,3.53125,4.5,7.22e-05,4.73e-04,1.22e-12,3.93e-10

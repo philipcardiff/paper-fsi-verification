@@ -14,7 +14,7 @@ Data behind Tables `tab:hessenthaler_results` and `tab:hessenthaler_validation`.
 Both are copied unchanged from the analysis directory `claude-runs/hv-analysis/` (20 Nov 2026;
 refreshed 22 Nov 2026 with the finished `P_rF2_LUST_b02_mwp`), whose README gives the commands.
 
-## Runs (UCD Sonic, `/scratch/pcardiff/hv/`, read only)
+## Runs (UCD Sonic, `$SCRATCH/hv/`, read only)
 
 | Run | Interface pressure | Fluid cells | Ranks | Wall time (t = 0-45 s) |
 |---|---|---|---|---|

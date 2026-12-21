@@ -3,7 +3,7 @@ CPU(s):                                  48
 Model name:                              INTEL(R) XEON(R) GOLD 6542Y
 CPU(s) scaling MHz:                      71%
 solids4foam 64896b0a5 Local Sonic build: add backflowStabilisedOutletVelocity from PR 676 (db12f9505) on 206437983
-/scratch/pcardiff/OpenFOAM/pcardiff-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
+$SCRATCH/OpenFOAM/pcardiff-v2512/platforms/linux64GccDPInt32Opt/bin/solids4Foam
 load:  04:24:11 up 144 days, 19:55,  0 users,  load average: 43.44, 48.15, 48.74
 starting from time 0
 === segment end Mon 30 Nov 15:00:14 GMT 2026 rc 0

@@ -1,11 +1,11 @@
 """Coupling-tolerance sweep, ringAddedMass strong level, mesh 2, 100 steps per
 period, IQN-ILS and Robin-Neumann, strict test (all residual measures), for
 the verification paper's iterative-error check. Uses the campaign driver
-ma_run.py; the tolerance is set in the case's fsiProperties before Allrun."""
-import importlib.util, re, sys
+ma_run.py (not archived; set MA_RUN to its path); the tolerance is set in the case's fsiProperties before Allrun."""
+import importlib.util, os, re, sys
 from pathlib import Path
 spec = importlib.util.spec_from_file_location(
-    "ma", "/project/home/p201287/philip/qm-head/campaign/ma/ma_run.py")
+    "ma", os.environ["MA_RUN"])
 ma = importlib.util.module_from_spec(spec); sys.modules["ma"] = ma
 spec.loader.exec_module(ma)
 TOLS = ["1e-4", "1e-5", "1e-6", "1e-7", "1e-8"]

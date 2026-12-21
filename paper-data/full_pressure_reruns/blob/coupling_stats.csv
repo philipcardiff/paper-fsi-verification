@@ -1,0 +1,5 @@
+label,coupled_steps,mean_its,max_its,t_at_max,steps_ge20,floor_acceptance_messages
+blob-x0.5,300,11.02,13,1.49,0,300
+blob-x1,300,12.27,14,0.43,0,300
+blob-x2,300,13.59,16,1.49,0,300
+blob-x4,600,16.22,20,1.095,8,600

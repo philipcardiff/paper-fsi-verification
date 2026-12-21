@@ -1,4 +1,4 @@
-	Command being timed: "/home/sairam/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i D2_wet.feb"
+	Command being timed: "$HOME/work/febio-fsi-verification/build/febio-4.13/bin/febio4 -i D2_wet.feb"
 	User time (seconds): 1172.55
 	System time (seconds): 82.57
 	Percent of CPU this job got: 94%

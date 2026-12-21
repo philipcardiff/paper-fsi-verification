@@ -33,17 +33,17 @@ FSI3 Gmsh family (`../hronturek_fsi3_gmsh/`) with only the FSI2 material, inflow
 | `scripts/` | `ht_coupled_analysis.py` (copy, unchanged, of `~/claude-runs/fsi3ho/scripts/`, md5 `2b5f404f…`), the analysis scripts above, `audit_logs.sh` (log audit run on Sonic), and the case generator and job scripts (`mk_fsi2_case.py`, `apply_shared*.py`, `sonic_run.slurm`, `sonic_peakcheck.slurm`, `meshcheck.sh`; they read the FSI3 inputs in `~/claude-runs/fsi3gmsh`). |
 
 No field data are kept. The logs and the checkpoints are on UCD Sonic: original runs in
-`/scratch/pcardiff/fsi2gmsh/cases/g{2_np32,3_np48}/` (checkpoints t = 11.25–12 s), continuations in
+`$SCRATCH/fsi2gmsh/cases/g{2_np32,3_np48}/` (checkpoints t = 11.25–12 s), continuations in
 `cases/g{2_np32,3_np48}_t16/` (every 0.25 s checkpoint to 16 s), L1 in
-`/scratch/pcardiff/fsi2gmsh_l1sens/cases/g1_long16/`.
+`$SCRATCH/fsi2gmsh_l1sens/cases/g1_long16/`.
 
 ## Commands
 
 ```bash
-# on Sonic, /scratch/pcardiff/fsi2gmsh: merged cases (original to the restart time + continuation)
+# on Sonic, $SCRATCH/fsi2gmsh: merged cases (original to the restart time + continuation)
 python3 merge_t16.py cases/g2_np32 cases/g2_np32_t16 11.751560964 analysis16/L2
 python3 merge_t16.py cases/g3_np48 cases/g3_np48_t16 12 analysis16/L3
-ln -s /scratch/pcardiff/fsi2gmsh_l1sens/cases/g1_long16 analysis16/L1
+ln -s $SCRATCH/fsi2gmsh_l1sens/cases/g1_long16 analysis16/L1
 cd analysis16      # numpy 1.23 there: sitecustomize shim np.trapezoid = np.trapz on PYTHONPATH
 python3 scripts/ht_coupled_analysis.py --case L1=L1 --case L2=L2 --case L3=L3 \
     --t-end 16 --periods 5 --drift-from 12 --json g123.json --csv g123.csv
@@ -68,7 +68,7 @@ runs (`window_sensitivity.py` with its defaults).
 
 - **Build:** solids4foam `9e6d1bfb2` (`9e6d1bfb270345d08dfac2a2ecc65ae84e4b0a25` in every
   `run_provenance.txt`), branch `verification/fsi3-gmsh-partitioned`, the build of the FSI3 Gmsh
-  L1–L2 runs (`/scratch/pcardiff/OpenFOAM/gmshpart-v2512`); OpenFOAM v2512
+  L1–L2 runs (`$SCRATCH/OpenFOAM/gmshpart-v2512`); OpenFOAM v2512
   (`_87ed40d256-20251219`), `linux64GccDPInt32Opt`, GCC 11.5 `-O3`, UCD Sonic.
 - **Fluid meshes:** Gmsh levels 1–3 of the FSI3 family (96 712, 194 183, 387 219 cells; points md5
   checked by the generator). **Solid:** two-block plate 430 × 24, 608 × 34, 860 × 48 cells; St

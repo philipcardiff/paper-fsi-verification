@@ -1,0 +1,46 @@
+{
+ "level2": {
+  "ur_max_A_m": {
+   "default": 0.00015975936842105263,
+   "tight": 0.00015975936842105263,
+   "relative_difference": 0.0
+  },
+  "t_ur_max_A_s": {
+   "default": 0.007207236842105262,
+   "tight": 0.007207236842105262,
+   "relative_difference": 0.0
+  },
+  "uz_min_A_m": {
+   "default": -8.879713290636042e-05,
+   "tight": -8.879713290636042e-05,
+   "relative_difference": 0.0
+  },
+  "t_uz_min_A_s": {
+   "default": 0.004752186395759716,
+   "tight": 0.004752186395759716,
+   "relative_difference": 0.0
+  },
+  "ur_min_late_A_m": {
+   "default": -9.35223348756906e-05,
+   "tight": -9.35223348756906e-05,
+   "relative_difference": 0.0
+  },
+  "t_arrival_A_s": {
+   "default": 0.005856890009685443,
+   "tight": 0.005856890009685443,
+   "relative_difference": 0.0
+  },
+  "wave_speed_pressure_m_s": {
+   "default": 4.646306171040403,
+   "tight": 4.6463193673955585,
+   "relative_difference": -2.8401739337785195e-06
+  },
+  "wave_speed_wall_m_s": {
+   "default": 5.14308970964691,
+   "tight": 5.143089449314615,
+   "relative_difference": 5.06178820808275e-08
+  },
+  "mean_fsi_iterations_tight": 7.26125,
+  "clock_time_s_tight": 10889.0
+ }
+}

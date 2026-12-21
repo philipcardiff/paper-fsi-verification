@@ -9,9 +9,9 @@ everything else is the shared set-up.
 
 - **Case:** a copy of the level-1 production case `fsi3gmsh/cases/g1_np24` (IQN-ILS): same mesh,
   Δt = 2e-4 s, end time 6.2 s, fluid and solid solvers and tolerances, mesh motion, and
-  `requireAllResidualMeasures yes`. Sonic `/scratch/pcardiff/fsi3gmsh_l1robin/cases/g1_robin`.
+  `requireAllResidualMeasures yes`. Sonic `$SCRATCH/fsi3gmsh_l1robin/cases/g1_robin`.
 - **Build:** solids4foam `9e6d1bfb2` (`9e6d1bfb270345d08dfac2a2ecc65ae84e4b0a25`) in
-  `/scratch/pcardiff/OpenFOAM/gmshpart-v2512`, OpenFOAM v2512, `linux64GccDPInt32Opt`; the build
+  `$SCRATCH/OpenFOAM/gmshpart-v2512`, OpenFOAM v2512, `linux64GccDPInt32Opt`; the build
   of the baseline (`settings/run_provenance.txt`).
 - **Differences from the baseline** (only the coupling and the fluid plate conditions):
   - plate pressure `elasticWallPressure` (Robin), default `hsModel secant`, seed

@@ -11,9 +11,10 @@ import os
 import subprocess
 import sys
 
-ROOT = "/scratch/pcardiff/mmsverif"
-MAKE = ROOT + "/pkg/case/makeCase.py"
-ENV = ROOT + "/env.sh"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.environ.get("MMS_ROOT", "."))  # runs/ is written here
+MAKE = os.path.join(os.path.abspath(os.environ.get("MMS_CASE", os.path.join(HERE, "..", "..", "case"))), "makeCase.py")
+ENV = os.path.abspath(os.environ.get("MMS_ENV", os.path.join(HERE, "env.sh")))
 
 # Final configuration (26 Nov partitioned_final + all-measure test)
 BASE = ['--pimpleExtra', 'fluxConsistentPatches (outlet);', '--nOuter', '2', '--ddtCorr', 'no',
@@ -159,7 +160,7 @@ def select(key):
 
 
 def queued():
-    out = subprocess.run(["squeue", "-u", os.environ.get("USER", "pcardiff"), "-h", "-o", "%j"],
+    out = subprocess.run(["squeue", "-u", os.environ["USER"], "-h", "-o", "%j"],
                          capture_output=True, text=True).stdout
     return set(out.split())
 
@@ -191,4 +192,4 @@ if __name__ == "__main__":
             # wall-time estimate: generous, cells x steps
             hrs = min(72, max(2, int(steps * c["n"] ** 2 / 2.0e5 / c["np"] ** 0.6) + 2))
             subprocess.run(["sbatch", "-J", jn, "-n", str(c["np"]), "-t", "%d:00:00" % hrs,
-                            "--export=ALL,CASE=" + d, ROOT + "/run_one.slurm"], check=True)
+                            "--export=ALL,CASE=" + d, os.path.join(HERE, "run_one.slurm")], check=True)

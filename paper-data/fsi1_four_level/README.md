@@ -1,6 +1,6 @@
 # Hron–Turek FSI1: four-level study (November 2026)
 
-- **Build:** solids4foam `a421f063d` (contains #546 and #492), OpenFOAM v2512, GCC 13.3 `-O2 -fno-tree-vectorize -march=znver2`, PETSc 3.22.0, MeluXina (`/project/home/p201287/philip/qm-a421`).
+- **Build:** solids4foam `a421f063d` (contains #546 and #492), OpenFOAM v2512, GCC 13.3 `-O2 -fno-tree-vectorize -march=znver2`, PETSc 3.22.0, MeluXina (`$PROJECT/qm-a421`).
 - **Case:** the TurekHron2006 tutorial driver, `./Allverify --benchmark fsi1 --levels N`.
   - `setup.py` sets refinement factors 1, 2, 4, 8 at a fixed Δt = 0.00625 s, plus a 4x run at 0.0125 s (`L4dt2`).
   - It adds the strict coupling test: `requireAllResidualMeasures yes`, `outerCorrTolerance 1e-5`, `outerCorrAbsoluteTolerance 1e-10`.

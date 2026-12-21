@@ -21,7 +21,7 @@ I/O    : uncollated
     From Foam::fileName Foam::cwd_L()
     in file POSIX.C at line 554
     PWD is not the cwd() - reverting to physical description
-Case   : /Users/philipc/claude-runs/fsi2gmsh/cases/g3_np48
+Case   : $HOME/claude-runs/fsi2gmsh/cases/g3_np48
 nProcs : 1
 trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
 memory pool : not available

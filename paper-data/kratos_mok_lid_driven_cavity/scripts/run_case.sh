@@ -2,8 +2,8 @@
 # Run one Kratos cavity case from an input set.
 # Usage: run_case.sh <input dir> <run dir> <threads> [extra MainKratos args]
 # KRATOS_ENV may name a script that activates the Kratos 10.3.0 Python environment; without it the
-# smartsimet environment is used if present, else the python on PATH must already import Kratos.
-# Run from ~/raid/kratos/cases/mokLidDrivenCavity. The run dir must not exist.
+# python on PATH must already import Kratos.
+# The run dir must not exist.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 IN=$(cd "$1" && pwd)
@@ -18,7 +18,7 @@ cp "$HERE/MainKratos.py" "$RUN"/
 cd "$RUN"
 sha256sum ./* > inputs.sha256
 
-KRATOS_ENV=${KRATOS_ENV:-/mnt/raid/cloner0110/kratos/kratos-env.sh}
+KRATOS_ENV=${KRATOS_ENV:-}
 if [ -f "$KRATOS_ENV" ]; then source "$KRATOS_ENV"; fi
 {
   echo "input_set=$IN"
