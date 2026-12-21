@@ -20,7 +20,7 @@ The tolerances are the absolute fluid solver tolerance, or the fixed numbers of 
 The interface-transfer and aliasing corrections (\#546) are in every build where they are relevant, and the deformed-traction-area correction (\#756) is opt-in and used for the manufactured solution (MMS), the flexible-bottom cavity, the blob in treacle and the FSI2 and FSI3 Gmsh sequences.
 The build \texttt{482fa4623} is an earlier head of solids4foam PR~\#860 and contains every correction listed here, but not the later restriction of the wall-face viscous term to faces on one side of a sharp edge, which \texttt{2134edf0d} adds and which changes $u_x$ of FSI1 by $+0.21\%$ on 4x; the results computed with either build are not yet archived in \texttt{paper-data} \hl{[pending: rerun data in paper-data]}.
 The builds are G11.5 (GCC 11.5 \texttt{-O3}, Linux, UCD Sonic), G11.4 (GCC 11.4 \texttt{-O3}, Linux), G13.3 (GCC 13.3 \texttt{-O2 -fno-tree-vectorize -march=znver2}, MeluXina) and C (Apple Clang \texttt{-O3}, macOS); \#777b is the branch of solids4foam PR~\#777, $^a$ marks a commit that first recorded the values, an upper bound on that of the run, $^\ell$ the local commit \texttt{64896b0a5}, $^m$ the removal of the gradient mean, and $^c$ a fixed number of outer correctors without residual control.
-``Released set-up'' states how the released tutorial differs from the configuration used; \hl{[PR]} marks a pending tutorial change, \hl{[rerun]} a pending regression or check and \hl{[file]} a data file not yet located.
+\hl{[rerun]} marks a pending regression or check and \hl{[file]} a data file not yet located.
 No result is yet in class F \hl{[rerun pending: regression of the cheap cases on the release tag]}.
 The per-run provenance (commits, compilers, platforms, jobs), the recorded costs and the reproducibility properties of the verification drivers are archived in machine-readable form (\texttt{provenance.csv}, \texttt{cost.csv} and \texttt{driver\_properties.csv} in the archive record).
 For the results whose commit is marked as an upper bound the working tree of the run was not recorded, and no run logs survive for the ring with the zero-gradient interface condition and for the collapsible channel.
@@ -31,25 +31,25 @@ For the results whose commit is marked as an upper bound the working tree of the
 	\renewcommand{\arraystretch}{1.0}
 	\caption{Configuration and provenance of the reported results; abbreviations are defined in the text of Appendix~\ref{app:provenance}.}
 	\label{tab:provenance}
-	\begin{tabular}{@{}J{2.3cm}J{0.42cm}J{3.05cm}J{1.3cm}J{3.0cm}J{2.25cm}J{4.2cm}J{2.3cm}@{}}
+	\begin{tabular}{@{}J{2.3cm}J{0.42cm}J{3.05cm}J{1.3cm}J{3.0cm}J{2.25cm}J{6.5cm}@{}}
 		\toprule
-		Case / sequence & Cl. & solids4foam commit; OpenFOAM; build & Interface $p$ & Coupling; test; $\epsilon$; limit & Fluid / solid tolerance & Fixes absent; covering check & Released set-up \\
+		Case / sequence & Cl. & solids4foam commit; OpenFOAM; build & Interface $p$ & Coupling; test; $\epsilon$; limit & Fluid / solid tolerance & Fixes absent; covering check \\
 		\midrule
-		Ring, Table~\ref{tab:ring} & H & \texttt{7a2f0a63e}+\#777b; v2512; G11.5 & full$^m$ & IQN-ILS, RN; E; $10^{-6}$; 100--200 & $10^{-10}$ / $10^{-8}$ & \#860: rerun with \texttt{482fa4623}; v2512; G11.5 changes $\omega$ by $\le2.4\times10^{-7}$; flux treatment $2.6\times10^{-6}$ \hl{[file]}; sweep, Table~\ref{tab:tol_sweeps} & interface option \hl{[PR]} \\
-		Ring, zero gradient & D & \texttt{0a3719424}$^a$; v2412; G11.4 & zero & IQN-ILS; E; $10^{-6}$ & -- & shows the $O(h)$ wall-pressure error & as released \\
-		Womersley tube & H & RN: \texttt{482fa4623}; v2512; G11.5; IQN-ILS comparison: \texttt{b200718f4}; v2512; G11.4 & RN full, IQN zero & RN, IQN-ILS; E; $10^{-6}$; 200 & $10^{-12}$ / $10^{-8}$ & RN none; IQN-ILS \#671, \#777 (comparison only) & as released \\
-		MMS, Aitken & H & \texttt{7a2f0a63e}+\#756, \#776; v2512; C & flux-cons. & Aitken; E; $10^{-6}$; 200 & $10^{-12}$ / $10^{-12}$ & none \hl{[all-measure rerun]} & outlet flux off \hl{[PR]} \\
-		MMS, RN & H & \texttt{482fa4623}; v2512; G11.5 & full & RN; E (identical to A); $10^{-6}$; 200 & $10^{-12}$ / $10^{-12}$ & none; $10^{-7}$ changes the $n = 128$ errors by $\le0.36\%$ & as above \\
-		MMS, QM & H & \texttt{4071b431e}, \texttt{677865f55}; v2512; C & -- & monolithic Newton; rtol $10^{-10}$ & -- & same-lineage check & separate code \\
-		Collapsible channel & H & \texttt{c59dbf84a}$^a$, \texttt{a421f063d}; v2412, v2512; G11.4, C, G13.3 & RN acc., IQN zero & RN, IQN-ILS; E; $10^{-4}$; 200 & $10^{-8}$ / $10^{-9}$ & \#760, \#777, \#860; RN rerun with \texttt{482fa4623}; v2512; G11.5: $\le0.007\%$ of the peak; IQN $0.1\%$ \hl{[file]}; RN all-measure sweep \hl{[rerun]} & full form default \\
-		FSI1, standard solid, four levels & H & \texttt{a421f063d}; v2512; G13.3 & zero & IQN-ILS; A or $\epsilon_\mathrm{abs}=10^{-10}\,$m; $10^{-5}$; 30 & $10^{-9}$ / $10^{-9}$ & \#777, \#860; not rerun, kept apart from the cubic sequence & strict test absent \\
-		FSI1, cubic solid & H & \texttt{2134edf0d}; v2512; G11.5; 8 ranks & full & IQN-ILS; A, $\epsilon_\mathrm{abs}=10^{-10}\,$m; $10^{-5}$; 30 & $10^{-9}$ / rtol $10^{-6}$ & none & cubic solid, full condition, strict test absent \\
-		FSI2, Gmsh L1--L3 & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & IQN-ILS; A; $10^{-6}$; 50, allow (L2 7, L3 132) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#860 sharp-edge filter (not tested on FSI2; FSI3 L1 $\le0.06\%$, L2 $\le0.035\%$) & Gmsh study released for FSI3 only (corner cell capped, acc., no \#756) \\
-		FSI2, L1 checks & H & \texttt{9e6d1bfb2}; v2512; G11.5 & acc. & IQN-ILS; A; $10^{-6}$, $10^{-7}$; 50, 100, allow ($\Delta t/2$: 1) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#760, \#777 (code and settings of the row above change L1 by $\le0.04\%$) & Gmsh study released for FSI3 only (corner cell capped, acc., no \#756) \\
-		FSI2, uniform & D & \texttt{18a052637}$^a$; v2412; C & zero & IQN-ILS; E; $10^{-5}$--$10^{-7}$; 30 & $10^{-6}$ & shows tolerance dependence & -- \\
-		FSI3, Gmsh L1--L3 & H & \texttt{482fa4623}; v2512; G11.5 (L3: G13.3); \#756 & full & IQN-ILS; A; $10^{-6}$; 50, allow (0) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#860 sharp-edge filter (L1 $\le0.06\%$, L2 $\le0.035\%$) & Gmsh study released for FSI3 only (corner cell capped, acc., no \#756) \\
-		FSI3, L1 checks & H & \texttt{9e6d1bfb2}; v2512; G11.5 & acc. & IQN-ILS (RN check); A; $10^{-6}$; 50, allow (0) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#760 (block mesh $\le0.37\%$), \#777 (L1 $\le0.22\%$ \hl{[file]}) & as released \\
-		FSI3, uniform, block & D & \texttt{d49552f4c}, \texttt{206437983}, \texttt{30d6e22f3} & zero, acc. & IQN-ILS; E; $10^{-5}$; 30 & -- & mesh-motion and mesh-family diagnostics, A/B tests & -- \\
+		Ring, Table~\ref{tab:ring} & H & \texttt{7a2f0a63e}+\#777b; v2512; G11.5 & full$^m$ & IQN-ILS, RN; E; $10^{-6}$; 100--200 & $10^{-10}$ / $10^{-8}$ & \#860: rerun with \texttt{482fa4623}; v2512; G11.5 changes $\omega$ by $\le2.4\times10^{-7}$; flux treatment $2.6\times10^{-6}$ \hl{[file]}; sweep, Table~\ref{tab:tol_sweeps} \\
+		Ring, zero gradient & D & \texttt{0a3719424}$^a$; v2412; G11.4 & zero & IQN-ILS; E; $10^{-6}$ & -- & shows the $O(h)$ wall-pressure error \\
+		Womersley tube & H & RN: \texttt{482fa4623}; v2512; G11.5; IQN-ILS comparison: \texttt{b200718f4}; v2512; G11.4 & RN full, IQN zero & RN, IQN-ILS; E; $10^{-6}$; 200 & $10^{-12}$ / $10^{-8}$ & RN none; IQN-ILS \#671, \#777 (comparison only) \\
+		MMS, Aitken & H & \texttt{7a2f0a63e}+\#756, \#776; v2512; C & flux-cons. & Aitken; E; $10^{-6}$; 200 & $10^{-12}$ / $10^{-12}$ & none \hl{[all-measure rerun]} \\
+		MMS, RN & H & \texttt{482fa4623}; v2512; G11.5 & full & RN; E (identical to A); $10^{-6}$; 200 & $10^{-12}$ / $10^{-12}$ & none; $10^{-7}$ changes the $n = 128$ errors by $\le0.36\%$ \\
+		MMS, QM & H & \texttt{4071b431e}, \texttt{677865f55}; v2512; C & -- & monolithic Newton; rtol $10^{-10}$ & -- & same-lineage check \\
+		Collapsible channel & H & \texttt{c59dbf84a}$^a$, \texttt{a421f063d}; v2412, v2512; G11.4, C, G13.3 & RN acc., IQN zero & RN, IQN-ILS; E; $10^{-4}$; 200 & $10^{-8}$ / $10^{-9}$ & \#760, \#777, \#860; RN rerun with \texttt{482fa4623}; v2512; G11.5: $\le0.007\%$ of the peak; IQN $0.1\%$ \hl{[file]}; RN all-measure sweep \hl{[rerun]} \\
+		FSI1, standard solid, four levels & H & \texttt{a421f063d}; v2512; G13.3 & zero & IQN-ILS; A or $\epsilon_\mathrm{abs}=10^{-10}\,$m; $10^{-5}$; 30 & $10^{-9}$ / $10^{-9}$ & \#777, \#860; not rerun, kept apart from the cubic sequence \\
+		FSI1, cubic solid & H & \texttt{2134edf0d}; v2512; G11.5; 8 ranks & full & IQN-ILS; A, $\epsilon_\mathrm{abs}=10^{-10}\,$m; $10^{-5}$; 30 & $10^{-9}$ / rtol $10^{-6}$ & none \\
+		FSI2, Gmsh L1--L3 & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & IQN-ILS; A; $10^{-6}$; 50, allow (L2 7, L3 132) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#860 sharp-edge filter (not tested on FSI2; FSI3 L1 $\le0.06\%$, L2 $\le0.035\%$) \\
+		FSI2, L1 checks & H & \texttt{9e6d1bfb2}; v2512; G11.5 & acc. & IQN-ILS; A; $10^{-6}$, $10^{-7}$; 50, 100, allow ($\Delta t/2$: 1) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#760, \#777 (code and settings of the row above change L1 by $\le0.04\%$) \\
+		FSI2, uniform & D & \texttt{18a052637}$^a$; v2412; C & zero & IQN-ILS; E; $10^{-5}$--$10^{-7}$; 30 & $10^{-6}$ & shows tolerance dependence \\
+		FSI3, Gmsh L1--L3 & H & \texttt{482fa4623}; v2512; G11.5 (L3: G13.3); \#756 & full & IQN-ILS; A; $10^{-6}$; 50, allow (0) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#860 sharp-edge filter (L1 $\le0.06\%$, L2 $\le0.035\%$) \\
+		FSI3, L1 checks & H & \texttt{9e6d1bfb2}; v2512; G11.5 & acc. & IQN-ILS (RN check); A; $10^{-6}$; 50, allow (0) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#760 (block mesh $\le0.37\%$), \#777 (L1 $\le0.22\%$ \hl{[file]}) \\
+		FSI3, uniform, block & D & \texttt{d49552f4c}, \texttt{206437983}, \texttt{30d6e22f3} & zero, acc. & IQN-ILS; E; $10^{-5}$; 30 & -- & mesh-motion and mesh-family diagnostics, A/B tests \\
 		\bottomrule
 	\end{tabular}
 \end{sidewaystable}
@@ -60,16 +60,16 @@ For the results whose commit is marked as an upper bound the working tree of the
 	\renewcommand{\arraystretch}{1.0}
 	\caption{Configuration and provenance of the reported results, continued from Table~\ref{tab:provenance}.}
 	\label{tab:provenance2}
-	\begin{tabular}{@{}J{2.3cm}J{0.42cm}J{3.05cm}J{1.3cm}J{3.0cm}J{2.25cm}J{4.2cm}J{2.3cm}@{}}
+	\begin{tabular}{@{}J{2.3cm}J{0.42cm}J{3.05cm}J{1.3cm}J{3.0cm}J{2.25cm}J{6.5cm}@{}}
 		\toprule
-		Case / sequence & Cl. & solids4foam commit; OpenFOAM; build & Interface $p$ & Coupling; test; $\epsilon$; limit & Fluid / solid tolerance & Fixes absent; covering check & Released set-up \\
+		Case / sequence & Cl. & solids4foam commit; OpenFOAM; build & Interface $p$ & Coupling; test; $\epsilon$; limit & Fluid / solid tolerance & Fixes absent; covering check \\
 		\midrule
-		3-D tube & H & \texttt{206437983}; v2512; G11.5 (Hookean: C, GCC 13.3 \texttt{-O3}) & acc. & RN, IQN-ILS; E; $10^{-6}$; 100 (not reached) & rel.\ $10^{-3}$ / $10^{-6}$ & \#760, \#860 ($0.021\%$); all tolerances tightened (Hookean): $\le3\times10^{-6}$ \hl{[rerun]} & full form default \\
-		Mok cavity & H & \texttt{62860e03f}; v2512; G11.5; displacement mesh motion & full & IQN-ILS; A; $10^{-5}$; 50 ($128^2$: 100) & up to 100 relaxed outer correctors, residual control / $10^{-10}$ & none; sensitivities with the earlier mesh motion & tutorial: corrected mesh Laplacian \hl{[PR]} \\
-		Flexible-bottom cavity & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & Aitken; A, $\epsilon_\mathrm{abs}=10^{-10}\,$m; $10^{-5}$; 20 (L4: 40) & $10^{-6}$ (L4: $10^{-8}$) & none & as released \\
-		Blob in treacle & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & IQN-ILS; A, $\epsilon_\mathrm{abs}=10^{-9}\,$m; $10^{-8}$; -- (max.\ 21) & $10^{-10}$ / $10^{-11}$; 20 outer correctors & none; $10^{-6}$ against $10^{-8}$: $u_y$ $0.35\%$ & \hl{[check]} \\
-		Beam in cross-flow & H & \texttt{aee0c8e35}; v2412; G13.3 & zero & IQN-ILS; A; $10^{-5}$; 30, allow \hl{[count]} & $10^{-10}$ / $10^{-6}$ & \#860 ($+0.9\%$, $-0.2\%$ on two tutorial meshes) \hl{[rerun]} & as released \\
-		Hessenthaler flap & H & \texttt{ab0d18ba9} (PR \#860; bit-identical to \texttt{62860e03f}); v2512; G13.3 (acc., zero: \texttt{206437983}+\#676$^\ell$; G11.5) & full (acc., zero) & IQN-ILS; A; $10^{-4}$; 60, allow (L3: 45 full, 2\,044 acc., 441 zero) & up to 20 outer correctors, residual control ($10^{-5}$) / $10^{-6}$ & none (full); \#760, \#777 for acc., zero: L1 tip $+0.005\,$mm & paper set-up not in tutorial \hl{[PR]} \\
+		3-D tube & H & \texttt{206437983}; v2512; G11.5 (Hookean: C, GCC 13.3 \texttt{-O3}) & acc. & RN, IQN-ILS; E; $10^{-6}$; 100 (not reached) & rel.\ $10^{-3}$ / $10^{-6}$ & \#760, \#860 ($0.021\%$); all tolerances tightened (Hookean): $\le3\times10^{-6}$ \hl{[rerun]} \\
+		Mok cavity & H & \texttt{62860e03f}; v2512; G11.5; displacement mesh motion & full & IQN-ILS; A; $10^{-5}$; 50 ($128^2$: 100) & up to 100 relaxed outer correctors, residual control / $10^{-10}$ & none; sensitivities with the earlier mesh motion \\
+		Flexible-bottom cavity & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & Aitken; A, $\epsilon_\mathrm{abs}=10^{-10}\,$m; $10^{-5}$; 20 (L4: 40) & $10^{-6}$ (L4: $10^{-8}$) & none \\
+		Blob in treacle & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & IQN-ILS; A, $\epsilon_\mathrm{abs}=10^{-9}\,$m; $10^{-8}$; -- (max.\ 21) & $10^{-10}$ / $10^{-11}$; 20 outer correctors & none; $10^{-6}$ against $10^{-8}$: $u_y$ $0.35\%$ \\
+		Beam in cross-flow & H & \texttt{aee0c8e35}; v2412; G13.3 & zero & IQN-ILS; A; $10^{-5}$; 30, allow \hl{[count]} & $10^{-10}$ / $10^{-6}$ & \#860 ($+0.9\%$, $-0.2\%$ on two meshes) \hl{[rerun]} \\
+		Hessenthaler flap & H & \texttt{ab0d18ba9} (PR \#860; bit-identical to \texttt{62860e03f}); v2512; G13.3 (acc., zero: \texttt{206437983}+\#676$^\ell$; G11.5) & full (acc., zero) & IQN-ILS; A; $10^{-4}$; 60, allow (L3: 45 full, 2\,044 acc., 441 zero) & up to 20 outer correctors, residual control ($10^{-5}$) / $10^{-6}$ & none (full); \#760, \#777 for acc., zero: L1 tip $+0.005\,$mm \\
 		\bottomrule
 	\end{tabular}
 \end{sidewaystable}
