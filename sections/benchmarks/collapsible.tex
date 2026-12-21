@@ -41,7 +41,7 @@ On L1--L4 the maximum history difference from the reference falls from $4.81\%$ 
 Against oomph-lib at its tutorial resolution the same differences stall at $0.53\%$ and $0.50\%$, the reference's own spatial error.
 On L1, successive time-step halvings change the history by $4.56\%$, $1.33\%$ and $0.34\%$ of the peak, at orders 1.8 and 2.0 (oomph-lib: 1.8 and 1.9); the temporal error on the finer meshes is not measured.
 The solid discretisation matters most: on the baseline mesh it contributes $0.44\%$ of the peak with the cubic high-order solid and $17.4\%$ with the linear reconstruction, and in a static wall test the cubic solid converges to the $0.05\%$ model-form difference.
-Tightening the coupling, Robin, solid and fluid tolerances by factors of 10--100 changes the histories by at most $0.016\%$ of the peak.
+Tightening the coupling, Robin, solid and fluid tolerances by factors of 10--100 changes the histories by at most $0.016\%$ of the peak; one run with every tolerance tightened departed from the others by up to $0.99\%$, but its repeat with identical inputs did not, and the cause is not known (\texttt{paper-data/provenance\_checks/}).
 IQN-ILS and Robin--Neumann agree to $0.08$--$0.23\%$ of the peak, a gap that does not decrease with refinement; IQN-ILS does not converge on L3 with the all-measure test at any tolerance (Table~\ref{tab:tol_sweeps}), and in a wall-density sweep ($\rho_S/\rho_F = 0$--$3$) it fails for part of the range, whereas Robin--Neumann completes for all $\rho_S/\rho_F \geq 1$.
 
 \paragraph{Key findings.}

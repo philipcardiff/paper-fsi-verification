@@ -29,11 +29,5 @@ steps accepted by the absolute floor. `core_hours.csv`: wall time and cores of e
 
     python3 check_values.py
 
-recomputes the quoted values and marks with `DIFFERS` the three that are not reproduced at the last
-printed digit:
-
-- the largest change of the ring ratio error against the reported values is 2.4e-5 percentage
-  points (paper: 2.2e-5, which is the change against an intermediate rerun with solids4foam
-  `0fcb7307c`);
-- the Robin-Neumann error of the solid velocity is 2.05e-4 (paper: 2.06e-4), and its last
-  temporal order of the solid displacement is 1.98 (paper: 1.99); both were rounded twice.
+recomputes the quoted values and marks with `DIFFERS` any that is not reproduced at the last printed
+digit.

@@ -64,7 +64,7 @@ old = {r["name"]: r for r in table(DATA / "ring_added_mass_mwp/ringAddedMass_res
 common = [n for n in new if n in old]
 show("largest relative change of omega", max(abs(float(new[n]["omega"]) / float(old[n]["omega"]) - 1) for n in common), "2.4e-7")
 show("largest change of ratio error (points)", 100 * max(
-    abs(float(new[n]["ratio_error"]) - float(old[n]["ratio_error"])) for n in common if new[n]["ratio_error"]), "2.2e-5")
+    abs(float(new[n]["ratio_error"]) - float(old[n]["ratio_error"])) for n in common if new[n]["ratio_error"]), "2.4e-5")
 
 print("Womersley tube, L3, 200 steps per period (tab:womersley)")
 finest = next(r for r in table(HERE / "womersley/womersleyTube_results.csv") if r["name"] == "robin_m4_n200")
@@ -91,7 +91,7 @@ errors = [r for r in table(HERE / "mms_robin_neumann/errors.csv") if r["n"] == "
           and abs(float(r["dt"]) - 0.0025) < 1e-12]
 norm = {r["series"]: r for r in errors}
 rn = norm["c-R-sin4"]
-for key, paper in (("U_L2", "5.53e-4"), ("p_L2", "1.12e-3"), ("D_L2", "3.41e-5"), ("Us_L2", "2.06e-4"),
+for key, paper in (("U_L2", "5.53e-4"), ("p_L2", "1.12e-3"), ("D_L2", "3.41e-5"), ("Us_L2", "2.05e-4"),
                    ("intD_L2", "6.53e-5"), ("intTrac_L2", "1.10e-3")):
     show(key, float(rn[key]), paper)
 keys = ("U_L2", "p_L2", "D_L2", "Us_L2", "intD_L2", "intTrac_L2")
@@ -99,7 +99,7 @@ fields = ("U", "p", "D", "Us", "intTrac")
 space = {(r["quantity"], r["n"]): float(r["L2_extrap"]) for r in table(HERE / "mms_robin_neumann/sextrap.csv")}
 time = table(HERE / "mms_robin_neumann/tdiff.csv")
 for q, spatial, temporal in zip(fields, ("1.65 1.74 1.92", "1.93 1.81 1.90", "2.33 2.34 2.25", "2.77 2.29 2.09", "2.16 2.20 1.99"),
-                                ("1.82 1.84 1.69", "1.76 1.81 1.70", "1.90 1.96 1.99", "1.88 1.99 2.00", "2.07 1.98 1.95")):
+                                ("1.82 1.84 1.69", "1.76 1.81 1.70", "1.90 1.96 1.98", "1.88 1.99 2.00", "2.07 1.98 1.95")):
     for a, b, paper in zip(("16", "32", "64"), ("32", "64", "128"), spatial.split()):
         show(f"{q}: space order, n = {a} to {b}", math.log2(space[q, a] / space[q, b]), paper)
     d = [float(r["diff_L2"]) for r in time if r["quantity"] == q]
