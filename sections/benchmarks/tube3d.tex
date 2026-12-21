@@ -25,7 +25,7 @@ The QoIs are taken at point A, on the inner wall at mid-length: the first maximu
 Two wave speeds are least-squares fits of arrival times against axial position over $z = 1$--$4\,\mathrm{cm}$: the primary pressure-front speed $c_p$, from the arrival of half the inlet pressure on the axis, with the probe signal averaged over a centred window of $0.4\,\mathrm{ms}$ (two periods of a spurious oscillation, see below), and, as a secondary check, the wall-front speed $c_\mathrm{wall}$, from the arrival of half the first peak of $u_r$ on the inner wall.
 
 The problem is axisymmetric; the three-dimensional model is used deliberately, to exercise a curved non-conformal AMI interface in a transient problem.
-A quarter of the tube is computed with symmetry planes (Fig.~\ref{fig:3dtube_3d}) and Robin--Neumann coupling (acceleration-only Robin condition; the viscous term changes the displacement history by $0.021\%$ of its peak on the tutorial mesh).
+A quarter of the tube is computed with symmetry planes (Fig.~\ref{fig:3dtube_3d}) and Robin--Neumann coupling (acceleration-only Robin condition; the viscous term changes the displacement history by $0.021\%$ of its peak on a single mesh).
 Four levels, L1--L4 (16\,000 to 8\,192\,000 fluid cells, an O-grid with a square core, and 6\,400 to 3\,276\,800 solid cells, 4 to 32 through the wall), are computed with $\Delta t$ halved with the mesh ($2.5\times10^{-5}$ to $3.125\times10^{-6}\,\mathrm{s}$).
 The time-step, coupling and time-scheme checks below use a Hookean wall, all else unchanged; the wall law affects the discretisation error much less than the QoIs themselves (\emph{Model form} below).
 
