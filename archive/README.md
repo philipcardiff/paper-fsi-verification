@@ -18,5 +18,4 @@ refer to that version.
 | `driver_properties.csv` | reproducibility properties of each verification driver | – |
 
 Entries marked "pending", "to be confirmed" or "not located" in the CSV files
-mirror the `\hl{...}` markers in the manuscript and must be updated after the
-regression reruns (revision plan §§3–4).
+mirror the `\hl{...}` markers in the manuscript and must be updated with them.
