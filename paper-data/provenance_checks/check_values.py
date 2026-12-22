@@ -4,8 +4,9 @@
 Usage: python3 check_values.py      (standard library only; run from anywhere)
 """
 import csv
-import json
 import lzma
+import math
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -67,9 +68,23 @@ r = table("tube3d_viscous_term.csv")
 for k in ("rn", "iqn"):
     print(f"  {k}: {100 * largest(column(r, f'{k}_acc_mag_m'), column(r, f'{k}_full_mag_m')):.4f}")
 
-print("3-D tube L2: all tolerances tightened, build before two corrections (relative change)")
-d = json.loads((HERE / "tube3d_tolerances_L2_prefix_build.json").read_text())["level2"]
-print(f"  largest: {max(abs(v['relative_difference']) for v in d.values() if isinstance(v, dict)):.1e}")
+print("3-D tube: all tolerances tightened (relative change; c_p averaged over 0.4 ms)")
+sys.path.insert(0, str(HERE.parent / "3dtube_axisymmetric/scripts"))
+import cp_averaged  # noqa: E402
+T = HERE / "tube3d_tolerances"
+cp = {}
+for level in ("L1", "L2"):
+    a, b = (next(csv.DictReader(open(T / f"{level}_{k}_qoi.csv"))) for k in ("base", "tight"))
+    for q in ("ur_max_A_m", "uz_min_A_m", "t_arrival_A_s", "wave_speed_wall_m_s"):
+        print(f"  {level} {q}: {float(b[q]) / float(a[q]) - 1:+.1e}")
+    p = [cp_averaged.read_openfoam(str(T / f"{level}_{k}_axis_pressure.p.xz")) for k in ("base", "tight")]
+    cp[level] = [cp_averaged.c_p(h, 4e-4)[0] for h in p]
+    print(f"  {level} c_p: {cp[level][0]:.4f} to {cp[level][1]:.4f} m/s, {cp[level][1] / cp[level][0] - 1:+.3%}")
+    print(f"  {level} axis pressure: {max(abs(y[1] - x[1]) for u, v in zip(*p) for x, y in zip(u, v)) / cp_averaged.P_IN:.2%} of the inlet pressure")
+
+L3 = 4.668903  # ../3dtube_stvk/results/cp_averaged.csv
+for k, name in enumerate(("base", "tight L1 and L2")):
+    print(f"  order of c_p, L1-L3, {name}: {math.log2((cp['L1'][k] - cp['L2'][k]) / (cp['L2'][k] - L3)):.2f}")
 
 print("Beam: full condition against zero gradient, u_x of the tip")
 r = table("beam_viscous_term.csv")
