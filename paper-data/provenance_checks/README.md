@@ -16,7 +16,7 @@ acceleration-only condition.
 | `fsi3_l1_viscous_term/` | point-A displacement and force histories (`history_*.csv.xz`; force on the mesh depth of 0.015 m) and the QoIs over the last two periods (`qoi.csv`, from `../hronturek_fsi2_gmsh/scripts/ht_coupled_analysis.py`); `orig` is the uninterrupted L1 run | FSI3 Gmsh L1 of the earlier family, restarted at t = 5.5 s and run to 6.05 s on 8 ranks; `9e6d1bfb2` with the PR #777 change, wall-cell term off and on |
 | `fsi3_l1_sharp_edge.csv` | QoIs with and without the one-sided viscous term at sharp edges (L2: `../hronturek_fsi3_gmsh_v2/l2_ab/`) | FSI3 L1 of the final family; `482fa4623`, and the same with the one-sided term added |
 | `tube3d_viscous_term.csv` | displacement of point A, acc. and full condition, both couplings | 3-D tube, 16 000 fluid cells, dt = 2.5e-5 s, t = 0-20 ms; `62860e03f` |
-| `tube3d_tolerances_L2_prefix_build.json` | QoIs of L2 with the default tolerances and with every tolerance tightened | Hookean wall; build of October 2026 on xenosim, before two corrections (aliasing in the wall viscous force and degenerate interpolation weights) that change u_z,min by 1.5-3% |
+| `tube3d_tolerances/` | QoIs, point-A histories and axis-pressure probes of L1 and L2 with the reported tolerances (`base`) and with every tolerance tightened (`tight`): coupling 1e-6 to 1e-8; fluid linear solvers relTol 1e-3 to 1e-6 and pressure tolerance 1e-6 to 1e-9; outer-loop residual control 1e-5 to 1e-7; solid Newton 1e-6 to 1e-9 with linear tolerance 1e-8. `tighten_driver.py` applies the change to the verification driver | St Venant-Kirchhoff wall, Robin-Neumann, acc. condition; same build (`64896b0a5`), meshes, time steps and ranks (4 and 16) as `../3dtube_stvk/`; the `base` runs are the reported ones |
 | `beam_viscous_term.csv` | streamwise tip displacement with zero gradient and with the full condition | 14 592 cells (`x1`) and the same mesh refined by 2 (`x2`, 116 736 cells); dt = 0.05 s, t = 1 s; `62860e03f` |
 | `beam_coupling_limit.csv` | steps at the coupling iteration limit in the logs of the runs of `../beam_richter/`, with the relative (r1) and total (r2) residual measures at those steps | the solver message "FSI coupling did not converge after N outer corrections" was counted; MeluXina, GCC 13.3, OpenFOAM v2412 |
 | `blob_coupling_tolerance.csv` | QoIs of L1-L4 with coupling tolerances 1e-8 and 1e-6 | full condition, wall-cell form; `0fcb7307c` |
@@ -37,7 +37,11 @@ Limits of these checks:
 - **FSI3, viscous term.** The largest change of an amplitude is 0.22% (drag). The mean lift, which is
   1.6% of the lift amplitude, changes by 1.6% of itself, or 0.03% of the amplitude. The wall-cell form
   was used; the wall-face form was not compared with the acc. condition on this mesh.
-- **3-D tube, tolerances.** Only the L2 QoIs of the original check are recorded in this form. The
-  check has not been repeated with the build of the reported results.
+- **3-D tube, tolerances.** Displacements are written to six digits, which limits the comparison to
+  about 6e-7 of the peak. On L1 nothing changes beyond about 1e-5. On L2 the wall QoIs change by at
+  most 6e-6 (3e-5 for the time of the peak), but the axis pressure changes by up to 0.5% of the inlet
+  pressure and the averaged `c_p` by -0.037%; the 0.4 ms average does not remove this. Which tolerance
+  causes it was not investigated. The base and tight runs used different processor models. L3 and L4
+  were not tested.
 - **Beam.** The limit is reached only late in the runs, near the steady state, where r1 compares
   round-off with round-off: r2 is below 1e-9 at every such step with the corrected inflow.
