@@ -70,8 +70,29 @@ Table~\ref{tab:ring} gives the frequency and ratio errors.
 \begin{itemize}
 	\item \emph{Time.} The temporal orders of the frequency are 1.89--1.90 at every level, and Richardson extrapolation in time brings every frequency within $+0.018\%$ of the exact value, so the residual error of $\approx-0.13\%$ at 100 steps per period is the phase error of BDF2.
 	\item \emph{Space.} With the high-order solid the frequency changes by at most $0.03\%$ between meshes, too little to define an order. The wet/dry ratio, in which the common time error cancels, converges at orders 1.84--1.90 to within $-0.004\%$.
-	\item \emph{Solid discretisation.} The standard second-order solid is $20.7\%$ too stiff in bending on the coarsest mesh and $1.6\%$ on the finest, yet the wet/dry ratios of the two solids agree to $0.002\%$ on the finest mesh.
-	\item \emph{Viscous layers.} The Stokes layer, $\delta=\sqrt{2\nu_F/\omega}=2.9\times10^{-4}$ to $5.1\times10^{-4}\,\mathrm{m}$, is unresolved at every refinement ($\delta/h=0.009$ to $0.036$), and the computed ratios approach the exact inviscid ratio, not the finite-viscosity ratio up to $0.08\%$ below it, whereas FEBio with nodal no-slip on an unresolved mesh gives a ratio error of $-6.2\%$ (Appendix~\ref{app:ring_independent}).
+	%\item \emph{Solid discretisation.}
+        The standard second-order solid is $20.7\%$ too stiff in bending on the coarsest mesh and $1.6\%$ on the finest, yet the wet/dry ratios of the two solids agree to $0.002\%$ on the finest mesh.
+%	\item \emph{Viscous layers.} The Stokes layer,
+%$\delta=\sqrt{2\nu_F/\omega}=2.9\times10^{-4}$ to
+%$5.1\times10^{-4}\,\mathrm{m}$, is unresolved at every refinement
+%($\delta/h=0.009$ to $0.036$), and the computed ratios approach the exact
+%inviscid ratio, not the finite-viscosity ratio up to $0.08\%$ below it, whereas
+%FEBio with nodal no-slip on an unresolved mesh gives a ratio error of $-6.2\%$
+%(Appendix~\ref{app:ring_independent}).
+    \item \emph{Viscous layers.} The Stokes layer,
+$\delta = \sqrt{2\nu_F/\omega} = 2.9 \times 10^{-4}$
+to $5.1 \times 10^{-4}$~m, is unresolved on all mesh levels
+($\delta/h = 0.009$ to $0.036$). Nevertheless, the computed
+frequency ratios approach the exact inviscid ratio, which differs
+from the finite-viscosity ratio by at most 0.083\%. In contrast,
+the finite element simulations using FEBio exhibit a ratio error
+of $-6.2$\% on an unresolved mesh, which reduces to below
+0.01\% in magnitude relative to the viscous reference when the
+boundary layer is resolved (Appendix~B). This highlights the
+potential sensitivity to boundary-layer resolution depending on
+the numerical formulation employed. Alternatively, the benchmark
+can be reproduced using an inviscid fluid formulation with slip
+boundary conditions.
 	\item \emph{Coupling.} IQN-ILS and Robin--Neumann agree to $4\times10^{-4}\%$ in frequency and $0.001\%$ per period in amplitude loss, and both lose amplitude at the BDF2 dissipation rate to within $0.05\%$ per period; Robin--Neumann needs 3.7 times as many iterations at the strong level. With a zero normal pressure gradient on the interface instead, IQN-ILS lost up to $2.1\%$ per period on L1 at the strong level, halving with each refinement and independent of the coupling tolerance, time step, amplitude and viscosity: the $O(h)$ error of the omitted wall-acceleration term, which shifted the frequency on L1 by only $+0.13\%$ (Appendix~\ref{app:lessons}).
 \end{itemize}
 

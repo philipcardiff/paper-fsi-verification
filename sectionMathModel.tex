@@ -55,7 +55,15 @@ With Equation~\eqref{eqn:gcl}, mass conservation over a moving control volume re
 \end{equation}
 with the kinematic stress $\bb{\sigma}_F^* = \nu\left[\bb{\nabla}\bb{v}_F + (\bb{\nabla}\bb{v}_F)^T\right] - p_F \bb{I}$, where $p_F$ is the kinematic pressure (pressure over density), $\nu$ the kinematic viscosity, and $\bb{\sigma}_F = \rho_F \bb{\sigma}_F^*$ the Cauchy stress.
 The fluid boundaries are inlets, outlets, no-slip walls and symmetry planes; the conditions of each benchmark are stated with it in Section~\ref{sec:benchmark_suite}.
-Unless stated otherwise, an outlet has $p_F = 0$ and a zero normal velocity gradient, $\hat{\bb{n}}\cdot\bb{\nabla}\bb{v}_F = \bb{0}$; this differs from a traction-free outlet by the viscous traction $\nu\,\hat{\bb{n}}\cdot(\bb{\nabla}\bb{v}_F)^T$, whose normal component vanishes there.
+%Unless stated otherwise, an outlet has $p_F = 0$ and a zero normal velocity gradient, $\hat{\bb{n}}\cdot\bb{\nabla}\bb{v}_F = \bb{0}$; this differs from a traction-free outlet by the viscous traction $\nu\,\hat{\bb{n}}\cdot(\bb{\nabla}\bb{v}_F)^T$, whose normal component vanishes there.
+Unless stated otherwise, outlet boundary conditions prescribe zero
+kinematic pressure, $p_F = 0$, and a zero normal velocity gradient,
+$\hat{\boldsymbol{n}} \cdot \nabla \boldsymbol{v}_F = \boldsymbol{0}$.
+These conditions are not equivalent to a traction-free boundary:
+although the normal traction vanishes, the tangential viscous traction
+associated with
+$\nu \hat{\boldsymbol{n}} \cdot (\nabla \boldsymbol{v}_F)^T$
+may be non-zero.
 
 %%--------------------------------------------------------------------------------------------------------------------%%
 \subsection{Interface conditions}

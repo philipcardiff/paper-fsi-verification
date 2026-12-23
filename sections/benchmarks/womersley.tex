@@ -10,7 +10,12 @@ The outer wall surface is traction free and the wall is not tethered axially.
 The ends carry the exact travelling-wave pressure and normal velocity gradient, so that the wave is not reflected, and the initial fields are exact; the amplitudes ($\approx5\times10^{-4}R$) are small enough for linear theory to hold to well below $10^{-3}$.
 Each QoI is the first Fourier coefficient at $\omega$ over periods 5 and 6, $a = (2/N)\sum_j f(t_j)\exp(-\mathrm{i}\omega t_j)$, with amplitude $|a|$ and phase $\arg a$: the axial velocity profile and the flow rate at $x = L/2$, the radial displacement of the inner wall there, and the wave speed and attenuation $\mathrm{Im}(k)$ from a least-squares fit of $\log\hat{p}(x)$ at $r = R/2$.
 
-The one-cell wedge meshes are refined by factors 1, 2 and 4 (L1--L3) at 200 steps per period, with 50--400 steps per period on L2.
+Following the standard OpenFOAM approach, axisymmetry is represented
+using a narrow three-dimensional wedge with a single cell in the
+circumferential direction. The meshes are refined in the axial and
+radial directions by factors of 1, 2 and 4 (L1--L3) at 200 steps
+per period, with 50--400 steps per period on L2.
+%The one-cell wedge meshes are refined by factors 1, 2 and 4 (L1--L3) at 200 steps per period, with 50--400 steps per period on L2.
 The solid is the standard small-strain variant; the coupling is Robin--Neumann with the full interface pressure condition~\eqref{eq:interface_pressure} and the either-measure test at $10^{-6}$, with IQN-ILS for comparison; the pressure-equation flux on the ends is built from the boundary velocity (flux-consistent ends).
 
 \paragraph{Reference solution.}

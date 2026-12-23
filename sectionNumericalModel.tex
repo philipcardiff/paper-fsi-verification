@@ -13,15 +13,27 @@
 All results in this paper were obtained with the partitioned fluid--solid interaction framework of the open-source toolbox solids4foam~\citep{Cardiff2025}, which builds on the OpenFOAM finite volume library~\citep{Weller1998} and follows the partitioned approach of \citet{Tukovic2018}.
 The fluid and the solid are discretised on separate cell-centred finite volume meshes and solved by separate field solvers, which exchange interface displacements and tractions within each time step.
 The methods are established; this section states what is needed to interpret the errors studied in Sections~\ref{sec:verification_methodology}--\ref{sec:synthesis}.
-The configuration of every reported result (OpenFOAM v2412 or v2512 with PETSc, solids4foam commit, compiler and optimisation level, interface pressure condition, coupling test, tolerances and iteration limits) is given in Table~\ref{tab:provenance} (Appendix~\ref{app:provenance}); the compiler belongs to the configuration, since the same source compiled at \texttt{-O2} and \texttt{-O3} can give executables that behave differently (Appendix~\ref{app:lessons}).
+The configuration of every reported result (OpenFOAM v2412 or v2512 with PETSc,
+solids4foam commit, compiler and optimisation level, interface pressure
+condition, coupling test, tolerances and iteration limits) is given in
+Table~\ref{tab:provenance} (Appendix~\ref{app:provenance});
+%the compiler belongs to the configuration, since the same source compiled at \texttt{-O2} and \texttt{-O3} can give executables that behave differently (Appendix~\ref{app:lessons}).
+compiler optimisation settings should also be documented, as different
+optimisation levels can expose latent implementation errors
+(Appendix~\ref{app:lessons}).
 
 %%--------------------------------------------------------------------------------------------------------------------%%
 \subsection{Fluid}\label{sec:fluid_solver}
 %%--------------------------------------------------------------------------------------------------------------------%%
 
 The incompressible Navier--Stokes equations in ALE form (Section~\ref{sec:fluid_governing_eqn}) are solved by a segregated, pressure-based procedure (\texttt{pimpleFluid}, adapted from OpenFOAM's \texttt{pimpleFoam}) with collocated variables, Rhie--Chow-type momentum interpolation of the face fluxes~\citep{Rhie1983} and PIMPLE pressure--velocity coupling (PISO pressure correctors within outer correctors).
-The spatial operators are second order: midpoint quadrature, linear interpolation, least-squares or Gauss gradients, and Laplacian fluxes with deferred non-orthogonal correction~\citep{Jasak1996}.
-Convection is interpolated centrally for the ring, the Womersley tube, the manufactured solution and the collapsible channel, with a central/linear-upwind blend for the Hessenthaler flap, and with linear-upwind interpolation otherwise (gradient-limited only for the Mok cavity, the beam in cross-flow and the diagnostic uniform Turek--Hron families).
+The spatial operators are second order: midpoint quadrature, linear
+interpolation, least-squares or Gauss gradients, and Laplacian fluxes with
+deferred non-orthogonal correction~\citep{Jasak1996}.
+%Convection is interpolated centrally for the ring, the Womersley tube, the manufactured solution and the collapsible channel, with a central/linear-upwind blend for the Hessenthaler flap, and with linear-upwind interpolation otherwise (gradient-limited only for the Mok cavity, the beam in cross-flow and the diagnostic uniform Turek--Hron families).
+Convective fluxes are discretised using central, linear-upwind, or
+blended central/linear-upwind interpolation, with gradient limiting
+where required; the choice of scheme is benchmark-dependent.
 Time is discretised with the second-order backward difference formula (BDF2), except in the BDF1 comparison of Section~\ref{sec:3dtube}; steady problems are advanced in pseudo-time.
 The convective flux is the flux relative to the mesh, and the mesh flux is formed from the volumes swept by each face with the BDF2 weights, so that the discrete space-conservation law~\eqref{eqn:gcl} holds.
 On the interface the fluid velocity equals the wall velocity, and the traction passed to the solid is the sum of the pressure and viscous face tractions.
@@ -74,17 +86,27 @@ Each omitted term leaves an $O(h)$ pressure error in the row of cells next to th
 With the full form the predicted interface face flux uses the same gradient as the pressure equation, so the converged interface flux equals the mesh flux.
 The form used for each result is given in Table~\ref{tab:provenance}; the acceleration-only results omit the viscous term; recomputing with the full form changes the transient cases tested by at most $0.22\%$ (FSI3 L1, the 3-D pressure-pulse tube and the collapsible channel), and the tip displacement of the beam in cross-flow by $+0.9\%$ on a mesh coarser than L1 and $-0.2\%$ on that mesh refined; the Hessenthaler flap was recomputed with the full form, which is now its primary solution (L3 tip $+0.05\%$; L1 $-0.4\%$, within the slow wander of that mesh and only marginally resolved).
 
-In an enclosed fluid domain no boundary prescribes the pressure, and the pressure equation with a prescribed gradient on every wall is solvable only if its source and boundary fluxes are compatible.
-In the continuum, condition~\eqref{eq:interface_pressure} is compatible by construction: for $\bb{\nabla}\cdot\bb{v}_F = 0$, $\bb{\nabla}\cdot\bb{a} = \mathrm{tr}[(\bb{\nabla}\bb{v}_F)^2]$, so that
-\begin{equation}
-	\oint_{\Gamma} \hat{\bb{n}}_F\cdot\bb{a}^\Gamma\,\mathrm{d}S = \int_{\Omega_F}\mathrm{tr}\big[(\bb{\nabla}\bb{v}_F)^2\big]\,\mathrm{d}V ,
-	\label{eq:enclosed_compatibility}
-\end{equation}
-the integral of the pressure source of the momentum equation.
-Incompressibility makes the net normal velocity and $\partial\bb{v}_F/\partial t$ vanish on the closed boundary, but not the net normal acceleration: \eqref{eq:enclosed_compatibility} is non-zero in general, though of second order in the amplitude and zero for a rigidly translating enclosure.
-Discretely, the flux implied by the prescribed gradient is added to the predicted wall flux only after the global net-flux correction of the predicted flux, and is removed again by the pressure equation, so it cancels from the discrete compatibility condition whatever its net value; the condition then reduces to zero net flux of the wall motion, i.e.\ conservation of the enclosed volume, and the prescribed gradient is not altered.
-Removing instead the mean of the prescribed gradient, which changes the condition, left a wall-pressure error that did not decrease with refinement in a uniformly accelerating closed box; the ring results of Table~\ref{tab:ring} were computed with that variant; the flux treatment changes their frequencies by at most $2.4\times10^{-7}$ (Section~\ref{sec:ring}) and, on a coarse mesh, the interface displacement history by at most $2.7\times10^{-6}$ of its peak (Appendix~\ref{app:lessons}).
-The Robin condition makes the pressure equation non-singular, so Robin--Neumann coupling has no such compatibility condition.
+%In an enclosed fluid domain no boundary prescribes the pressure, and the pressure equation with a prescribed gradient on every wall is solvable only if its source and boundary fluxes are compatible.
+%In the continuum, condition~\eqref{eq:interface_pressure} is compatible by construction: for $\bb{\nabla}\cdot\bb{v}_F = 0$, $\bb{\nabla}\cdot\bb{a} = \mathrm{tr}[(\bb{\nabla}\bb{v}_F)^2]$, so that
+%\begin{equation}
+%% 	\oint_{\Gamma} \hat{\bb{n}}_F\cdot\bb{a}^\Gamma\,\mathrm{d}S = \int_{\Omega_F}\mathrm{tr}\big[(\bb{\nabla}\bb{v}_F)^2\big]\,\mathrm{d}V ,
+%% 	\label{eq:enclosed_compatibility}
+%% \end{equation}
+%% the integral of the pressure source of the momentum equation.
+%% Incompressibility makes the net normal velocity and $\partial\bb{v}_F/\partial t$ vanish on the closed boundary, but not the net normal acceleration: \eqref{eq:enclosed_compatibility} is non-zero in general, though of second order in the amplitude and zero for a rigidly translating enclosure.
+%% Discretely, the flux implied by the prescribed gradient is added to the predicted wall flux only after the global net-flux correction of the predicted flux, and is removed again by the pressure equation, so it cancels from the discrete compatibility condition whatever its net value; the condition then reduces to zero net flux of the wall motion, i.e.\ conservation of the enclosed volume, and the prescribed gradient is not altered.
+%% Removing instead the mean of the prescribed gradient, which changes the condition, left a wall-pressure error that did not decrease with refinement in a uniformly accelerating closed box; the ring results of Table~\ref{tab:ring} were computed with that variant; the flux treatment changes their frequencies by at most $2.4\times10^{-7}$ (Section~\ref{sec:ring}) and, on a coarse mesh, the interface displacement history by at most $2.7\times10^{-6}$ of its peak (Appendix~\ref{app:lessons}).
+%% The Robin condition makes the pressure equation non-singular, so Robin--Neumann coupling has no such compatibility condition.
+For enclosed fluid domains, the pressure boundary condition must
+satisfy the global compatibility condition of the pressure Poisson
+equation. Equation~\ref{eq:interface_pressure} satisfies this condition at the continuum
+level. At the discrete level, global flux conservation is enforced
+without modifying the prescribed interface pressure gradient.
+Further details and the sensitivity of the results to this treatment
+are presented in Appendix~\ref{app:lessons}.
+In Robin--Neumann coupling, the Robin
+pressure condition removes the pressure null space, so the
+pure-Neumann compatibility condition does not arise.
 
 \paragraph{Robin--Neumann.}
 The fluid pressure satisfies a Robin condition on the interface that accounts for the solid inertia through an estimate $\rho_S h_S$ of the solid interface impedance~\citep{BadiaNobile2008, Tukovic2018b}, and the coupling iterations are unrelaxed fixed-point iterations.
