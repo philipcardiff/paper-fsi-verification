@@ -18,8 +18,8 @@ solids4foam commit, compiler and optimisation level, interface pressure
 condition, coupling test, tolerances and iteration limits) is given in
 Table~\ref{tab:provenance} (Appendix~\ref{app:provenance});
 %the compiler belongs to the configuration, since the same source compiled at \texttt{-O2} and \texttt{-O3} can give executables that behave differently (Appendix~\ref{app:lessons}).
-compiler optimisation settings should also be documented, as different
-optimisation levels can expose latent implementation errors
+the compiler optimisation level is included because different
+levels can expose latent implementation errors
 (Appendix~\ref{app:lessons}).
 
 %%--------------------------------------------------------------------------------------------------------------------%%
@@ -37,7 +37,6 @@ where required; the choice of scheme is benchmark-dependent.
 Time is discretised with the second-order backward difference formula (BDF2), except in the BDF1 comparison of Section~\ref{sec:3dtube}; steady problems are advanced in pseudo-time.
 The convective flux is the flux relative to the mesh, and the mesh flux is formed from the volumes swept by each face with the BDF2 weights, so that the discrete space-conservation law~\eqref{eqn:gcl} holds.
 On the interface the fluid velocity equals the wall velocity, and the traction passed to the solid is the sum of the pressure and viscous face tractions.
-On the OpenFOAM releases used, the non-orthogonal correction of the wall-normal velocity gradient in the moving-wall conditions evaluates to zero; the resulting viscous-traction error vanishes at a steady state and changes the transient FSI3 QoIs by at most $0.37\%$ on a coarse mesh (Appendix~\ref{app:lessons}).
 
 \paragraph{Mesh motion.}\label{sec:fluid_mesh_motion}
 The interior fluid mesh is moved once per coupling iteration by a Laplacian equation, with a diffusivity varying with the inverse square of the distance to the interface (for FSI1, to the flag and the cylinder)~\citep{Tukovic2018}, in all cases except the Mok cavity and the Turek--Hron FSI2 and FSI3 Gmsh sequences.

@@ -109,7 +109,7 @@ The Turek--Hron FSI2 and FSI3 sequences (with the FSI3 checks on L1) and the FSI
 An audit of the solver logs of these studies found steps accepted with $r_1$ above the tolerance in every audited benchmark (Appendix~\ref{app:lessons}); for them the iterative error is estimated from the all-measure tolerance sweeps at fixed discretisation (Section~\ref{sec:iterative_errors}), not from the coupling tolerance.
 
 \paragraph{Code, build and platform.}
-The code under test is the compiled executable, so the compiler, optimisation level, OpenFOAM release and platform are recorded with each result (Appendix~\ref{app:provenance}, Table~\ref{tab:provenance}); replication on a second platform and checks of symmetry or decomposition invariance are inexpensive and can expose defects that no refinement study reveals (Appendix~\ref{app:lessons}).
+The code under test is the compiled executable, so the solids4foam commit, OpenFOAM release, compiler, optimisation level and platform are recorded with each result (Appendix~\ref{app:provenance}, Table~\ref{tab:provenance}); replication on a second platform and checks of symmetry or decomposition invariance are inexpensive and can expose defects that no refinement study reveals (Appendix~\ref{app:lessons}).
 
 \paragraph{Proportionate control of error sources.}
 Verification is not a fixed matrix of studies: for each QoI on which a claim is made, the error sources that materially affect it must be shown to be controlled below the uncertainty relevant to the claim.
