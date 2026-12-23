@@ -60,7 +60,7 @@ Where the effect is not quantified, the reference cannot exceed category C for t
 \paragraph{What each category supports.}
 A category-B reference measures the error of the solution under test up to the reference uncertainty plus any model-form contribution.
 Agreement with a category-C or D reference is reported but is not evidence of convergence; the primary evidence is then self-convergence, and the comparison says as much about the published values as about the present results.
-Self-convergence can establish the asymptotic rate of one code but not that its limit solves the intended continuum problem, and agreement between two coupling algorithms on the same discretisation is a consistency check on the iterative error, not a reference; where the Robin--Neumann scheme modifies the discrete interface condition~\citep{Tukovic2018b}, it is not expected to agree with IQN-ILS to the coupling tolerance.
+Self-convergence can establish the asymptotic rate of one code but not that its limit solves the intended continuum problem, and agreement between two coupling algorithms on the same discretisation is a consistency check on the iterative error, not a reference. Robin--Neumann and Dirichlet--Neumann solutions computed with the same form of the interface pressure condition should agree to the coupling tolerance plus a discretisation difference that vanishes under refinement (Section~\ref{sec:coupling_algorithms}); a larger gap indicates an unconverged iteration or different pressure conditions.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Spatial, temporal and iterative convergence}\label{sec:convergence_method}
