@@ -24,7 +24,7 @@ Appendix~\ref{app:reference_values} collects the recommended reference values of
 	\centering
 	\footnotesize
 	\setlength{\tabcolsep}{3pt}
-	\caption{Overview of the benchmark suite and of the verification evidence currently available. Ref.: reference category (Table~\ref{tab:ref_hierarchy}). Mesh and $\Delta t$: number of levels in the refinement study; ``(fluid)'': only the fluid mesh is refined; ``scaled'': $\Delta t$ reduced with $h$, no separate time study; ``(L1)'': on the coarsest level only. Coupling: comparison of two coupling algorithms, IQN-ILS, Robin--Neumann (RN) or Aitken, or a coupling-tolerance sweep. Tier: core or extended suite (Section~\ref{sec:recommended_suite}).}
+	\caption{Overview of the benchmark suite and of the verification evidence. Solid: small-strain (small) or finite-strain total Lagrangian (large) formulation, not the size of the deformation. Ref.: reference category (Table~\ref{tab:ref_hierarchy}). Mesh and $\Delta t$: number of levels in the refinement study; ``(fluid)'': only the fluid mesh is refined; ``scaled'': $\Delta t$ reduced with $h$, no separate time study; ``(L1)'': on the coarsest level only. Coupling: comparison of two coupling algorithms, IQN-ILS, Robin--Neumann (RN) or Aitken, or a coupling-tolerance sweep. Tier: core or extended suite (Section~\ref{sec:recommended_suite}).}
 	\label{tab:suite_overview}
 	\begin{tabular}{llllllllp{2.3cm}}
 		\toprule
@@ -39,9 +39,9 @@ Appendix~\ref{app:reference_values} collects the recommended reference values of
 		cavityFlexibleBottom & 2-D & steady & large & B & core & 4 & scaled & QM$^\ddagger$ \\
 		Turek--Hron FSI2 & 2-D & self-excited & large & C & ext. & 3 & scaled; 2 (L1) & tolerance sweep (1x, 2x); tolerance pair (L1) \\
 		mokLidDrivenCavity & 2-D & periodic (forced) & large & C & core & 5 & scaled; 3 ($64^2$) & IQN-ILS/Aitken; tolerance pair ($128^2$) \\
-		beamInCrossFlow & 3-D & steady & small & C & ext. & 4 & -- & tolerance sweep \\
+		beamInCrossFlow & 3-D & steady & large & C & ext. & 4 & -- & tolerance sweep \\
 		blobInTreacle & 2-D & trans.\,$\to$\,steady & large & C & ext. & 4 & 6 & tolerance pair \\
-		3dTube & 3-D & transient pulse & small & D & ext. & 4; 4 (axisym.) & scaled & IQN-ILS/RN \\
+		3dTube & 3-D & transient pulse & large & D & ext. & 4; 4 (axisym.) & scaled & IQN-ILS/RN \\
 		Hessenthaler & 3-D & steady (Phase I) & large & D & ext. & 3 (fluid) & -- & IQN-ILS/QM$^\ddagger$ \\
 		\bottomrule
 		\multicolumn{9}{p{14.2cm}}{$^\S$ Section~\ref{sec:mms_fsi}; case files in \texttt{paper-data/mms\_fsi/}.} \\

@@ -10,7 +10,7 @@ It starts as that Poiseuille flow with the wall flat, and the external pressure 
 The QoI is the vertical displacement history of the wall midpoint, $x = 10\,\mathrm{m}$, with its extrema as scalar summaries.
 
 The problem modifies that of \citet{Jensen2003}, as implemented in the oomph-lib tutorial~\citep{Heil2006}, where the wall is a massless, pre-stressed Kirchhoff--Love beam of thickness $h/a = 1/100$ loaded impulsively.
-The pre-stress, which a continuum cannot carry, is removed; the wall is thickened to the $h/a = 1/20$ of \citet{Heil2008}, with the pressure scaled accordingly; it is clamped at both ends and the pressure is ramped, which removes the impulsive start; and the wall is given the fluid density, without which partitioned coupling fails at small time steps and on fine meshes (this shifts the response by $0.28\%$ of the peak).
+The wall is initially stress free, a simplification that avoids specifying an initial stress field in the continuum; it is thickened to the $h/a = 1/20$ of \citet{Heil2008}, with the pressure scaled accordingly; it is clamped at both ends and the pressure is ramped, which removes the impulsive start; and the wall is given the fluid density. The last change is numerical: with a massless wall the added mass of the fluid is the only inertia, and the partitioned couplings fail at small time steps and on fine meshes. It changes the wall-midpoint history of the oomph-lib solution by at most $0.28\%$ of the peak displacement for $t \le 1.5\,\mathrm{s}$, and the first trough by $0.02\%$.
 The published values therefore do not apply to this problem.
 
 The fluid levels L1--L4 have 3\,200, 12\,800, 28\,800 and 51\,200 cells (refinement ratios 2, 1.5 and 1.33) and the wall $160\times8$ high-order solid cells.
