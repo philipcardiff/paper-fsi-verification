@@ -212,12 +212,12 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		convergence study against each stated definition; rerun of the original code &
 		the released code of the cavity's publication reproduces the St Venant--Kirchhoff solution, not the published value &
 		state inflow, depth convention, monitoring points and source table; release the case definition \\
-		Non-reproducible single run (collapsible) &
-		one run of a tolerance study drifted by up to $0.99\%$ of the peak &
-		unknown; an exact replicate on the same build differed from the other runs by $10^{-5}\%$ &
-		exact replicate of the surprising run &
-		a single run would have been reported as a tolerance effect &
-		replicate surprising single runs before interpreting them \\
+		Silent set-up failure (collapsible) &
+		one of two nominally identical runs differs by up to $0.99\%$ of the peak &
+		the utility that writes the initial flow failed when several copies of the case started together, and the run started from rest &
+		exact replicate; compare the first time step and the initial fields &
+		would have been read as a tolerance effect &
+		check that every set-up step succeeded; share no executables between concurrent runs; replicate surprising runs \\
 		\bottomrule
 	\end{tabular}
 \end{table}
