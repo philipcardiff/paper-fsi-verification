@@ -144,11 +144,11 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		non-conformal transfer sees a gap; load error not reduced by refinement &
 		check geometry fidelity before the study \\
 		Pressure next to the interface (MMS) &
-		first order in the row of cells at the interface; second order elsewhere; overall order $1.7$ &
-		not fully identified; not the pressure condition (also with the exact gradient); moving, non-orthogonal cells contribute &
-		norms over the interface row and over the interior &
-		field-wide norms hide it &
-		report near-boundary norms; state unexplained orders as observations \\
+		first order in the row of cells at the interface; second order elsewhere &
+		boundary pressure without the tangential increment on non-orthogonal cells; normal velocity derivative taken half a cell from the wall; a smaller part inherent to one-sided wall derivatives &
+		exact fields in the discrete operators; fixed orthogonal and fixed tilted walls; an unmodified solver &
+		field-wide norms hide it; correcting it reduces the row error by a factor of $4.6$ on $n = 128$ &
+		report near-boundary norms; evaluate boundary values at the face centre and derivatives at the wall \\
 		Re-entrant corner (FSI1) &
 		$u_x$ about first order, $0.66\%$ below the reference on 4x &
 		$270^\circ$ flag corners: singular stress, error $O(h^{0.54})$; $u_x$ mostly wall shear &
