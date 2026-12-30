@@ -218,8 +218,9 @@ In the row of cells next to the interface it converges at about first order, an 
 The ring frequency error at a practical resolution is the phase error of the second-order time integration, the finest Womersley amplitudes lie within $0.12\%$ of the exact solution, and the extrapolated flexible-bottom cavity solution agrees with two independent limits to within $0.013\%$ in the displacement and $0.006\%$ in the force, well inside its own discretisation uncertainty.
 
 \paragraph{The iterative error must be measured, not assumed.}
-A coupling test that accepts a step when either of two residual measures meets the tolerance can accept unconverged steps: in the Hessenthaler flap it accepted every step after the start-up with a residual reduction far short of the tolerance, which changed the transient tip deflection by up to $1\%$, while its effect on the late state could not be separated from the sensitivity of that state to round-off.
-Requiring every measure to meet the tolerance, with tolerance sweeps at fixed discretisation, controls it.
+A coupling test that accepts a step when either of two residual measures meets the tolerance can accept unconverged steps.
+On the manufactured solution it leaves the error of the interface traction $1.7$--$4.1$ times too large at a tolerance of $10^{-4}$, and about three times too large even at $10^{-6}$ with a small time step, while the displacement error hardly changes; in the physical benchmarks examined, its effect on displacements was at most about $1\%$.
+Requiring every measure to meet the tolerance, with tolerance sweeps at fixed discretisation that include a force or traction, controls it.
 
 \paragraph{An open, tiered suite makes rigorous verification routine.}
 The exact and inexpensive independently converged problems form a core suite whose routine subset runs in hours on a workstation; the three-dimensional and self-excited problems, whose finest levels cost up to $\approx1.0\times10^{4}$ core-hours, form an extended suite.

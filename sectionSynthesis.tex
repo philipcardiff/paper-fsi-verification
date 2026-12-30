@@ -80,14 +80,16 @@ The tolerance needed also depends on the algorithm: in the collapsible channel I
 
 \emph{A step can be accepted without being converged.}
 This is the evidence for the recommendation of Section~\ref{sec:convergence_method}.
-The Hessenthaler flap was computed on L2 from $t = 0$ to $80\,\mathrm{s}$ with both tests at a tolerance of $10^{-4}$.
-With the either-measure test, $\min(r_1, r_2)$ of Eq.~\eqref{eq:coupling_residuals}, every step after $t = 1\,\mathrm{s}$ was accepted with $r_1 > 10^{-4}$ (median $3.3\times10^{-2}$), since $r_2$, normalised by the total tip deflection of $\approx17\,\mathrm{mm}$, is small whatever the reduction within the step.
-Between $t = 5$ and $20\,\mathrm{s}$ the tip differs from that of the all-measure calculation, $\max(r_1, r_2)$, by up to $0.157\,\mathrm{mm}$ ($1\%$), whereas repeats of the latter differ by less than $0.001\,\mathrm{mm}$.
-Later the two tests cannot be told apart: the means over $t = 30$--$80\,\mathrm{s}$ differ by $0.07\,\mathrm{mm}$, less than the $0.086\,\mathrm{mm}$ between the window means of the repeats (Section~\ref{sec:hessenthaler}).
-\hl{[pending: manufactured-solution check of the coupling test]}
-A steadiness check on the QoI is no substitute: at $t = 80\,\mathrm{s}$ both calculations change by less than $0.04\%$ over the last second, although the tip still wanders. A measure normalised by a large total quantity can be met without converging the step, so the residual reduction at acceptance should be reported.
-Accepted unconverged steps do not always matter: in the Mok lid-driven cavity (Section~\ref{sec:mok}) on $64^2$ the either-measure test accepted $99\%$ of the steps with $r_1$ above the tolerance, yet it changes the periodic statistics by less than $0.01\%$.
-Without such repeats, neither outcome could have been known in advance.
+The either-measure test, $\min(r_1, r_2)$ of Eq.~\eqref{eq:coupling_residuals}, accepts a step once $r_2$, normalised by the total displacement, is small, whatever the reduction of the residual within the step.
+The manufactured solution, whose error is known exactly, shows that this can matter: on $n = 64$ with $\Delta t = 0.005$ and a tolerance of $10^{-4}$, it increases the error of the interface traction by factors of $4.1$ (Aitken) and $1.7$ (IQN-ILS), whereas the all-measure test, $\max(r_1, r_2)$, changes it by at most $2.5\%$.
+With $\Delta t = 6.25\times10^{-4}$ the traction error, as a root mean square over the second half of the calculation, is still about three times too large at $10^{-6}$ with the either-measure test, although the displacement and fluid velocity errors change by less than $0.1\%$; the all-measure test itself requires $10^{-5}$ there (\texttt{paper-data/mms\_fsi/coupling\_test/}).
+Robin--Neumann coupling is unaffected, since its additional pressure and flux criteria must also be met.
+The displacement alone therefore does not reveal the error: a tolerance check should include the interface traction or a force, and the smallest time step of the study.
+
+The effect on displacements in the physical benchmarks is small.
+In the Hessenthaler flap on L2, at a tolerance of $10^{-4}$, the either-measure test accepted every step after $t = 1\,\mathrm{s}$ with $r_1 > 10^{-4}$ (median $3.3\times10^{-2}$). It changes the transient tip deflection by up to $1\%$ ($t = 5$--$20\,\mathrm{s}$), whereas the later means cannot be told apart from those of repeated calculations (Section~\ref{sec:hessenthaler}).
+In the Mok lid-driven cavity on $64^2$ it accepted $99\%$ of the steps with $r_1$ above the tolerance, yet it changes the periodic displacement statistics by less than $0.01\%$ (Section~\ref{sec:mok}).
+Nor does a steadiness check on the QoI replace the residuals: at $t = 80\,\mathrm{s}$ the tip of the Hessenthaler flap changes by less than $0.04\%$ over the last second with either test, although it still wanders. The residual reduction at acceptance should therefore be reported.
 
 \emph{Internal agreement is not external verification.}
 IQN-ILS and Robin--Neumann agree to $4\times10^{-4}\%$ (ring added-mass frequency), $6\times10^{-6}$ (Womersley tube), $0.01\%$ (3-D pressure-pulse tube, L2), \hl{[pending: FSI1 with the reported set-up]}.
@@ -153,7 +155,7 @@ The present studies suggest that such agreement is weak evidence, and that a ver
 (i) the reference, its source and its category, since two published sets of FSI3 values differ by $18\%$ in one QoI (Section~\ref{sec:published_reliability});
 (ii) at least three levels for each error source, with space and time refined separately, since further levels changed the conclusions drawn from two or three in FSI3 and the 3-D pressure-pulse tube (Section~\ref{sec:cross_convergence});
 (iii) several QoI types, with the claim limited by the slowest-converging one;
-(iv) the iterative error, namely the form of the coupling convergence test, the residual reduction at acceptance and a tolerance check at the finest resolution, since a test normalised by a large total quantity can accept unconverged steps (Section~\ref{sec:iterative_errors});
+(iv) the iterative error, namely the form of the coupling convergence test, the residual reduction at acceptance and a tolerance check at the finest resolution that includes a force or traction, since a test normalised by a large total quantity can accept unconverged steps (Section~\ref{sec:iterative_errors});
 and (v) the code version, toolchain and platform, with cross-platform, decomposition and symmetry checks, since two of the defects found here could not be seen on a single platform or a single mesh level.
 None of these items requires a new benchmark, and all can be added to existing studies at a cost that is small compared with the refinement study itself.
 
