@@ -10,7 +10,7 @@ The time step is twice that of FSI3 (about 1\,300 to 2\,600 steps per period; Ta
 Two further runs of L1 to $t = 12\,\mathrm{s}$ measure the iterative and temporal errors, with the earlier build and the acceleration-only pressure condition on the same L1 fluid mesh (Appendix~\ref{app:provenance}): a coupling tolerance of $10^{-7}$ (at most 100 iterations) and a halved time step (\texttt{paper-data/hronturek\_fsi2\_gmsh/sensitivity\_L1/}).
 
 \paragraph{Reference solution.}
-The reference is the detailed Featflow level-4 table~\citep{FeatflowFSI,Turek2010}, which differs from the summary values of~\citet{Turek2006} by up to $5\%$ (Table~\ref{tab:hronturek_ref}; Section~\ref{sec:fsi23}).
+The reference is the detailed Featflow level-4 table~\citep{FeatflowFSI}, which differs from the summary values of~\citet{Turek2006} by up to $5\%$ (Table~\ref{tab:hronturek_ref}; Section~\ref{sec:fsi23}).
 Its FSI2 values change by $0.9$--$2.6\%$ between Featflow levels 3 and 4, and neither a finer level nor an independent converged sequence is published, so their error is only partly quantified; hence, this reference is categorised as C.
 No independent solution of FSI2 has been computed for this study.
 

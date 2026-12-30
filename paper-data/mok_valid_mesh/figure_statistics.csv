@@ -9,6 +9,6 @@ final,32,0.29254,0.19772,0.24399
 final,64,0.28969,0.20128,0.24477
 final,96,0.28838,0.20254,0.24485
 final,128,0.28759,0.20319,0.24481
-groupB_envelope,peak,0.2695,0.2769,
-groupB_envelope,trough,0.1967,0.1967,
-groupB_envelope,mean,0.2321,0.2466,
+groupB_envelope,peak,0.2720,0.2769,
+groupB_envelope,trough,0.1980,0.1980,
+groupB_envelope,mean,0.2350,0.2466,

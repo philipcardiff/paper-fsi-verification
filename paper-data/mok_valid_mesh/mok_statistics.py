@@ -6,7 +6,7 @@ import csv, math
 from pathlib import Path
 H = Path(__file__).resolve().parent; K = H.parent/"kratos_mok_lid_driven_cavity/runs"
 Q = ("peak", "trough", "mean"); T0, T1, P = 20.0, 70.0, 5.0; N = (16, 32, 64, 96, 128)
-PUBLISHED = dict(peak=(0.2695, 0.2769), trough=(0.1967, 0.1967), mean=(0.2321, 0.2466))   # group B
+PUBLISHED = dict(peak=(0.272, 0.2769), trough=(0.198, 0.198), mean=(0.235, 0.2466))   # group B
 def ours(n): return [tuple(map(float, l.split(","))) for l in (H/f"histories/history_{n}.csv").open() if l[0] != "#"]
 def kratos(n): return [(float(r["time"]), float(r["uy_mid"])) for r in csv.DictReader((K/n/"history.csv").open())]
 def stats(c):
