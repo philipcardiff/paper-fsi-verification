@@ -1,0 +1,4 @@
+mesh,tip_mean_40_45_s_mm,tip_minus_16.41_mm,centreline_points,centreline_rms_mm,voxels,mean_velocity_difference_pct
+L1,16.22055,-0.1895,59,0.1933,272,5.1052
+L2,16.69811,0.2881,59,0.29233,272,4.9784
+L3,16.73134,0.3213,59,0.30835,272,4.964

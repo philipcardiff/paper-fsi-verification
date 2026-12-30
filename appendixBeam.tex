@@ -18,7 +18,8 @@ An earlier same-lineage calculation~\citep{Tukovic2018} with the $0.2\,\mathrm{m
 
 \paragraph{Sequences.}
 Both inflows were computed on the half domain with the set-up of Section~\ref{sec:beam}, the corrected inflow on L1--L4 and the printed inflow on L1--L3 (Table~\ref{tab:beam_seq}).
-\hl{[pending: coupling-tolerance and time-step checks with the reported set-up]}
+The non-spatial errors, checked on L1 and L2 with the corrected inflow (\texttt{paper-data/beam\_checks/}), are small against the changes from L3 to L4 ($2.2\%$ in $u_x(A)$ and $1.0\%$ in $F_x$): coupling tolerances of $10^{-4}$ and $10^{-7}$, with the absolute floor scaled in proportion and, for the latter, tighter fluid and solid solver tolerances, change $u_x(A)$ and $F_x$ by at most $7\times10^{-8}$ (relative), and halving $\Delta t$ changes $u_x(A)$ by $+3.3\times10^{-4}$ on L1 and $-3.7\times10^{-5}$ on L2, and $F_x$ by $-6.5\times10^{-5}$ and $-8.7\times10^{-5}$.
+On L2 the forces alternate between successive time steps with an amplitude of $4\times10^{-5}$ of $F_x$, independently of the tolerances; the alternation is absent with the halved time step and does not affect the means.
 
 \begin{table}[htbp]
 	\centering

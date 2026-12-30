@@ -1,5 +1,7 @@
 # Mok lid-driven cavity: final mesh series
 
+**The paper takes its values from `../mok_valid_mesh/`.** The results below are earlier ones, kept for the record.
+
 Data behind the solids4foam columns of `tab:mok`, the solids4foam rows of `tab:refvals_mok`, and
 panel (b) and the solids4foam curve of panel (a) of `fig:mok_refs`.
 

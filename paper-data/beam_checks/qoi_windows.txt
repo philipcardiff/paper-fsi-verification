@@ -1,0 +1,238 @@
+cases/beam/chk/L1_tol4 t = 5.0 samples 1920 gaps 0
+ux 4.53610234e-05 last 4.53611394e-05 half-range/mean 1.8e-05 drift per window -3.5e-06
+uy 8.95502840e-07 last 8.95495240e-07 half-range/mean 8.8e-06 drift per window -2.4e-05
+uz -7.94857058e-07 last -7.94859509e-07 half-range/mean 5.3e-06 drift per window -1.5e-05
+Fx 1.18553072e+00 last 1.18553258e+00 half-range/mean 1.4e-05 drift per window -3.1e-06
+Fy 8.95132963e-02 last 8.95106129e-02 half-range/mean 3.1e-05 drift per window -6.8e-05
+Fz -3.30084236e-02 last -3.30074992e-02 half-range/mean 4.3e-05 drift per window +1.2e-05
+cases/beam/chk/L1_tol4 t = 8.0 samples 1920 gaps 0
+ux 4.53604159e-05 last 4.53603865e-05 half-range/mean 5.7e-07 drift per window -8.7e-07
+uy 8.95476540e-07 last 8.95476240e-07 half-range/mean 4.7e-07 drift per window -1.1e-06
+uz -7.94843153e-07 last -7.94841664e-07 half-range/mean 2.0e-06 drift per window +4.7e-06
+Fx 1.18551537e+00 last 1.18551596e+00 half-range/mean 1.5e-06 drift per window -8.7e-07
+Fy 8.94962900e-02 last 8.94955666e-02 half-range/mean 8.7e-06 drift per window -1.9e-05
+Fz -3.29945474e-02 last -3.29936590e-02 half-range/mean 2.8e-05 drift per window +6.4e-05
+cases/beam/chk/L1_tol4 t = 10.0 samples 1920 gaps 0
+ux 4.53603365e-05 last 4.53603412e-05 half-range/mean 5.6e-07 drift per window -2.7e-07
+uy 8.95476008e-07 last 8.95476142e-07 half-range/mean 2.4e-07 drift per window +2.5e-07
+uz -7.94836516e-07 last -7.94836302e-07 half-range/mean 3.8e-07 drift per window +8.6e-07
+Fx 1.18551337e+00 last 1.18551391e+00 half-range/mean 1.4e-06 drift per window -2.6e-07
+Fy 8.94940130e-02 last 8.94939735e-02 half-range/mean 1.8e-06 drift per window -6.0e-07
+Fz -3.29913987e-02 last -3.29913103e-02 half-range/mean 5.4e-06 drift per window +5.4e-06
+cases/beam/chk/L1_tol4 t = 12.0 samples 1920 gaps 0
+ux 4.53603080e-05 last 4.53603080e-05 half-range/mean 2.9e-07 drift per window -8.7e-08
+uy 8.95477300e-07 last 8.95477302e-07 half-range/mean 2.6e-07 drift per window +3.3e-07
+uz -7.94836237e-07 last -7.94836156e-07 half-range/mean 2.0e-07 drift per window -1.2e-07
+Fx 1.18551269e+00 last 1.18551394e+00 half-range/mean 1.3e-06 drift per window -8.7e-08
+Fy 8.94947644e-02 last 8.94947214e-02 half-range/mean 2.6e-06 drift per window +2.4e-06
+Fz -3.29919581e-02 last -3.29919119e-02 half-range/mean 6.9e-06 drift per window -5.9e-06
+cases/beam/chk/L1_tol7 t = 5.0 samples 1920 gaps 0
+ux 4.53610218e-05 last 4.53611034e-05 half-range/mean 1.7e-05 drift per window -3.6e-06
+uy 8.95502868e-07 last 8.95495375e-07 half-range/mean 8.8e-06 drift per window -2.4e-05
+uz -7.94857112e-07 last -7.94859627e-07 half-range/mean 5.2e-06 drift per window -1.5e-05
+Fx 1.18553075e+00 last 1.18553199e+00 half-range/mean 1.3e-05 drift per window -3.2e-06
+Fy 8.95133056e-02 last 8.95106970e-02 half-range/mean 3.1e-05 drift per window -6.8e-05
+Fz -3.30084420e-02 last -3.30075950e-02 half-range/mean 4.1e-05 drift per window +1.2e-05
+cases/beam/chk/L1_tol7 t = 8.0 samples 1920 gaps 0
+ux 4.53604174e-05 last 4.53604016e-05 half-range/mean 3.7e-07 drift per window -8.6e-07
+uy 8.95476560e-07 last 8.95476205e-07 half-range/mean 4.4e-07 drift per window -1.2e-06
+uz -7.94843201e-07 last -7.94841665e-07 half-range/mean 2.0e-06 drift per window +4.7e-06
+Fx 1.18551547e+00 last 1.18551506e+00 half-range/mean 3.7e-07 drift per window -8.6e-07
+Fy 8.94962939e-02 last 8.94956176e-02 half-range/mean 8.0e-06 drift per window -1.9e-05
+Fz -3.29945601e-02 last -3.29937149e-02 half-range/mean 2.7e-05 drift per window +6.4e-05
+cases/beam/chk/L1_tol7 t = 10.0 samples 1920 gaps 0
+ux 4.53603369e-05 last 4.53603316e-05 half-range/mean 1.2e-07 drift per window -2.8e-07
+uy 8.95476028e-07 last 8.95476175e-07 half-range/mean 1.6e-07 drift per window +2.5e-07
+uz -7.94836564e-07 last -7.94836360e-07 half-range/mean 2.9e-07 drift per window +8.6e-07
+Fx 1.18551344e+00 last 1.18551331e+00 half-range/mean 1.1e-07 drift per window -2.6e-07
+Fy 8.94940176e-02 last 8.94940531e-02 half-range/mean 2.7e-07 drift per window -6.0e-07
+Fz -3.29914122e-02 last -3.29914007e-02 half-range/mean 9.1e-07 drift per window +5.4e-06
+cases/beam/chk/L1_tol7 t = 12.0 samples 1920 gaps 0
+ux 4.53603093e-05 last 4.53603074e-05 half-range/mean 4.3e-08 drift per window -9.9e-08
+uy 8.95477321e-07 last 8.95477453e-07 half-range/mean 1.5e-07 drift per window +3.3e-07
+uz -7.94836285e-07 last -7.94836339e-07 half-range/mean 6.6e-08 drift per window -1.2e-07
+Fx 1.18551277e+00 last 1.18551273e+00 half-range/mean 3.9e-08 drift per window -9.1e-08
+Fy 8.94947688e-02 last 8.94948687e-02 half-range/mean 1.1e-06 drift per window +2.4e-06
+Fz -3.29919711e-02 last -3.29920635e-02 half-range/mean 2.8e-06 drift per window -5.9e-06
+cases/beam/chk/L1_dt2 t = 5.0 samples 3840 gaps 0
+ux 4.53761424e-05 last 4.53766749e-05 half-range/mean 4.0e-05 drift per window +2.5e-06
+uy 8.96800949e-07 last 8.96793940e-07 half-range/mean 9.9e-06 drift per window -2.0e-05
+uz -7.94802788e-07 last -7.94802614e-07 half-range/mean 6.7e-06 drift per window -9.3e-06
+Fx 1.18545184e+00 last 1.18546268e+00 half-range/mean 3.0e-05 drift per window +1.6e-06
+Fy 8.99897643e-02 last 8.99864381e-02 half-range/mean 4.6e-05 drift per window -6.1e-05
+Fz -3.32242862e-02 last -3.32222521e-02 half-range/mean 1.1e-04 drift per window +3.6e-05
+cases/beam/chk/L1_dt2 t = 8.0 samples 3840 gaps 0
+ux 4.53755756e-05 last 4.53755613e-05 half-range/mean 3.4e-07 drift per window -7.2e-07
+uy 8.96779728e-07 last 8.96779523e-07 half-range/mean 1.3e-06 drift per window -1.0e-06
+uz -7.94791031e-07 last -7.94789871e-07 half-range/mean 2.5e-06 drift per window +3.8e-06
+Fx 1.18543793e+00 last 1.18543736e+00 half-range/mean 8.1e-07 drift per window -7.3e-07
+Fy 8.99764585e-02 last 8.99758310e-02 half-range/mean 1.1e-05 drift per window -1.6e-05
+Fz -3.32133399e-02 last -3.32125894e-02 half-range/mean 3.3e-05 drift per window +5.3e-05
+cases/beam/chk/L1_dt2 t = 10.0 samples 3840 gaps 0
+ux 4.53755078e-05 last 4.53755027e-05 half-range/mean 1.2e-07 drift per window -2.3e-07
+uy 8.96778812e-07 last 8.96777977e-07 half-range/mean 1.4e-06 drift per window +8.6e-08
+uz -7.94785223e-07 last -7.94784765e-07 half-range/mean 2.0e-06 drift per window +8.2e-07
+Fx 1.18543620e+00 last 1.18543606e+00 half-range/mean 7.1e-07 drift per window -2.2e-07
+Fy 8.99741960e-02 last 8.99740704e-02 half-range/mean 9.8e-06 drift per window -1.6e-06
+Fz -3.32103622e-02 last -3.32101948e-02 half-range/mean 2.7e-05 drift per window +7.5e-06
+cases/beam/chk/L1_dt2 t = 12.0 samples 3840 gaps 0
+ux 4.53754849e-05 last 4.53754858e-05 half-range/mean 7.7e-08 drift per window -8.0e-08
+uy 8.96779583e-07 last 8.96780038e-07 half-range/mean 9.0e-07 drift per window +2.1e-07
+uz -7.94784738e-07 last -7.94784998e-07 half-range/mean 1.8e-06 drift per window -6.3e-08
+Fx 1.18543565e+00 last 1.18543567e+00 half-range/mean 6.8e-07 drift per window -7.2e-08
+Fy 8.99745685e-02 last 8.99747690e-02 half-range/mean 6.5e-06 drift per window +1.6e-06
+Fz -3.32105734e-02 last -3.32107071e-02 half-range/mean 1.9e-05 drift per window -3.8e-06
+cases/beam/L1_fd t = 5.0 samples 2560 gaps 0
+ux 4.53610220e-05 last 4.53611105e-05 half-range/mean 1.7e-05 drift per window -3.6e-06
+uy 8.95502868e-07 last 8.95495397e-07 half-range/mean 8.8e-06 drift per window -2.4e-05
+uz -7.94857111e-07 last -7.94859628e-07 half-range/mean 5.2e-06 drift per window -1.5e-05
+Fx 1.18553075e+00 last 1.18553212e+00 half-range/mean 1.3e-05 drift per window -3.2e-06
+Fy 8.95133060e-02 last 8.95106977e-02 half-range/mean 3.1e-05 drift per window -6.8e-05
+Fz -3.30084415e-02 last -3.30075926e-02 half-range/mean 4.2e-05 drift per window +1.2e-05
+cases/beam/L1_fd t = 8.0 samples 2560 gaps 0
+ux 4.53604174e-05 last 4.53604017e-05 half-range/mean 3.5e-07 drift per window -8.6e-07
+uy 8.95476561e-07 last 8.95476204e-07 half-range/mean 4.6e-07 drift per window -1.1e-06
+uz -7.94843200e-07 last -7.94841654e-07 half-range/mean 2.0e-06 drift per window +4.7e-06
+Fx 1.18551547e+00 last 1.18551500e+00 half-range/mean 4.4e-07 drift per window -8.6e-07
+Fy 8.94962944e-02 last 8.94956239e-02 half-range/mean 8.1e-06 drift per window -1.9e-05
+Fz -3.29945597e-02 last -3.29937193e-02 half-range/mean 2.7e-05 drift per window +6.4e-05
+cases/beam/L1_fd t = 10.0 samples 2560 gaps 0
+ux 4.53603369e-05 last 4.53603307e-05 half-range/mean 1.5e-07 drift per window -2.8e-07
+uy 8.95476029e-07 last 8.95476175e-07 half-range/mean 1.7e-07 drift per window +2.5e-07
+uz -7.94836563e-07 last -7.94836356e-07 half-range/mean 2.9e-07 drift per window +8.6e-07
+Fx 1.18551344e+00 last 1.18551323e+00 half-range/mean 2.2e-07 drift per window -2.6e-07
+Fy 8.94940180e-02 last 8.94940563e-02 half-range/mean 4.1e-07 drift per window -6.0e-07
+Fz -3.29914118e-02 last -3.29914021e-02 half-range/mean 1.2e-06 drift per window +5.4e-06
+cases/beam/L1_fd t = 12.0 samples 2560 gaps 0
+ux 4.53603093e-05 last 4.53603070e-05 half-range/mean 5.7e-08 drift per window -9.9e-08
+uy 8.95477321e-07 last 8.95477454e-07 half-range/mean 1.5e-07 drift per window +3.3e-07
+uz -7.94836284e-07 last -7.94836334e-07 half-range/mean 7.2e-08 drift per window -1.2e-07
+Fx 1.18551277e+00 last 1.18551262e+00 half-range/mean 1.6e-07 drift per window -9.0e-08
+Fy 8.94947691e-02 last 8.94948750e-02 half-range/mean 1.2e-06 drift per window +2.4e-06
+Fz -3.29919706e-02 last -3.29920686e-02 half-range/mean 3.0e-06 drift per window -5.9e-06
+cases/beam/L1_fd t = 16.0 samples 2560 gaps 0
+ux 4.53602960e-05 last 4.53602951e-05 half-range/mean 6.1e-08 drift per window -1.1e-08
+uy 8.95478313e-07 last 8.95478324e-07 half-range/mean 3.4e-08 drift per window +4.4e-08
+uz -7.94836818e-07 last -7.94836823e-07 half-range/mean 3.0e-08 drift per window -3.1e-08
+Fx 1.18551245e+00 last 1.18551238e+00 half-range/mean 1.5e-07 drift per window -1.0e-08
+Fy 8.94955558e-02 last 8.94955704e-02 half-range/mean 3.1e-07 drift per window +3.6e-07
+Fz -3.29927229e-02 last -3.29927366e-02 half-range/mean 8.4e-07 drift per window -9.5e-07
+cases/beam/chk/L2_tol4 t = 5.0 samples 1920 gaps 0
+ux 5.39209764e-05 last 5.39209246e-05 half-range/mean 2.5e-06 drift per window -3.3e-06
+uy 9.08976318e-07 last 9.08972482e-07 half-range/mean 4.5e-06 drift per window -1.3e-05
+uz -8.49908642e-07 last -8.49909850e-07 half-range/mean 2.1e-06 drift per window -7.3e-06
+Fx 1.27220152e+00 last 1.27220130e+00 half-range/mean 2.9e-06 drift per window -2.8e-06
+Fy 9.52719810e-02 last 9.52705420e-02 half-range/mean 1.5e-05 drift per window -3.9e-05
+Fz -3.94921699e-02 last -3.94916413e-02 half-range/mean 1.4e-05 drift per window +1.6e-05
+cases/beam/chk/L2_tol4 t = 8.0 samples 1920 gaps 0
+ux 5.39206301e-05 last 5.39207125e-05 half-range/mean 1.8e-06 drift per window -3.9e-07
+uy 9.08963811e-07 last 9.09020636e-07 half-range/mean 6.3e-05 drift per window -3.6e-07
+uz -8.49897901e-07 last -8.49909618e-07 half-range/mean 1.6e-05 drift per window +2.7e-06
+Fx 1.27219343e+00 last 1.27224703e+00 half-range/mean 4.2e-05 drift per window -3.9e-07
+Fy 9.52619331e-02 last 9.53463273e-02 half-range/mean 8.9e-04 drift per window -1.0e-05
+Fz -3.94831174e-02 last -3.95517818e-02 half-range/mean 1.8e-03 drift per window +3.2e-05
+cases/beam/chk/L2_tol4 t = 10.0 samples 1920 gaps 0
+ux 5.39205896e-05 last 5.39206779e-05 half-range/mean 1.7e-06 drift per window -1.1e-07
+uy 9.08964707e-07 last 9.09021917e-07 half-range/mean 6.3e-05 drift per window +4.5e-07
+uz -8.49894557e-07 last -8.49907180e-07 half-range/mean 1.5e-05 drift per window +2.4e-07
+Fx 1.27219252e+00 last 1.27224637e+00 half-range/mean 4.2e-05 drift per window -1.0e-07
+Fy 9.52613417e-02 last 9.53463591e-02 half-range/mean 8.9e-04 drift per window +1.8e-06
+Fz -3.94819176e-02 last -3.95512661e-02 half-range/mean 1.8e-03 drift per window -2.2e-06
+cases/beam/chk/L2_tol4 t = 12.0 samples 1920 gaps 0
+ux 5.39205772e-05 last 5.39206672e-05 half-range/mean 1.7e-06 drift per window -3.6e-08
+uy 9.08966087e-07 last 9.09023230e-07 half-range/mean 6.3e-05 drift per window +2.9e-07
+uz -8.49894898e-07 last -8.49907617e-07 half-range/mean 1.5e-05 drift per window -1.6e-07
+Fx 1.27219226e+00 last 1.27224616e+00 half-range/mean 4.2e-05 drift per window -3.2e-08
+Fy 9.52622567e-02 last 9.53472898e-02 half-range/mean 8.9e-04 drift per window +2.1e-06
+Fz -3.94827059e-02 last -3.95520884e-02 half-range/mean 1.8e-03 drift per window -4.6e-06
+cases/beam/chk/L2_tol7 t = 5.0 samples 1920 gaps 0
+ux 5.39209772e-05 last 5.39209279e-05 half-range/mean 2.4e-06 drift per window -3.3e-06
+uy 9.08976325e-07 last 9.08972522e-07 half-range/mean 4.5e-06 drift per window -1.3e-05
+uz -8.49908645e-07 last -8.49909901e-07 half-range/mean 2.0e-06 drift per window -7.3e-06
+Fx 1.27220154e+00 last 1.27220041e+00 half-range/mean 2.0e-06 drift per window -2.8e-06
+Fy 9.52719903e-02 last 9.52705255e-02 half-range/mean 1.5e-05 drift per window -3.9e-05
+Fz -3.94921682e-02 last -3.94916315e-02 half-range/mean 1.3e-05 drift per window +1.6e-05
+cases/beam/chk/L2_tol7 t = 8.0 samples 1920 gaps 0
+ux 5.39206307e-05 last 5.39205322e-05 half-range/mean 1.8e-06 drift per window -3.9e-07
+uy 9.08963817e-07 last 9.08906586e-07 half-range/mean 6.3e-05 drift per window -3.6e-07
+uz -8.49897904e-07 last -8.49884155e-07 half-range/mean 1.6e-05 drift per window +2.7e-06
+Fx 1.27219346e+00 last 1.27213961e+00 half-range/mean 4.2e-05 drift per window -3.9e-07
+Fy 9.52619416e-02 last 9.51761288e-02 half-range/mean 9.0e-04 drift per window -1.0e-05
+Fz -3.94831147e-02 last -3.94128614e-02 half-range/mean 1.8e-03 drift per window +3.2e-05
+cases/beam/chk/L2_tol7 t = 10.0 samples 1920 gaps 0
+ux 5.39205902e-05 last 5.39204973e-05 half-range/mean 1.7e-06 drift per window -1.1e-07
+uy 9.08964714e-07 last 9.08907639e-07 half-range/mean 6.3e-05 drift per window +4.5e-07
+uz -8.49894560e-07 last -8.49881666e-07 half-range/mean 1.5e-05 drift per window +2.4e-07
+Fx 1.27219255e+00 last 1.27213873e+00 half-range/mean 4.2e-05 drift per window -1.0e-07
+Fy 9.52613510e-02 last 9.51758185e-02 half-range/mean 9.0e-04 drift per window +1.8e-06
+Fz -3.94819156e-02 last -3.94120661e-02 half-range/mean 1.8e-03 drift per window -2.2e-06
+cases/beam/chk/L2_tol7 t = 12.0 samples 1920 gaps 0
+ux 5.39205777e-05 last 5.39204865e-05 half-range/mean 1.7e-06 drift per window -3.6e-08
+uy 9.08966094e-07 last 9.08908896e-07 half-range/mean 6.3e-05 drift per window +2.9e-07
+uz -8.49894901e-07 last -8.49882090e-07 half-range/mean 1.5e-05 drift per window -1.6e-07
+Fx 1.27219228e+00 last 1.27213848e+00 half-range/mean 4.2e-05 drift per window -3.2e-08
+Fy 9.52622663e-02 last 9.51766656e-02 half-range/mean 9.0e-04 drift per window +2.1e-06
+Fz -3.94827040e-02 last -3.94128203e-02 half-range/mean 1.8e-03 drift per window -4.6e-06
+cases/beam/chk/L2_dt2 t = 5.0 samples 3840 gaps 0
+ux 5.39189986e-05 last 5.39189634e-05 half-range/mean 3.3e-06 drift per window -3.0e-06
+uy 9.09179379e-07 last 9.09175789e-07 half-range/mean 4.7e-06 drift per window -1.3e-05
+uz -8.49777117e-07 last -8.49777836e-07 half-range/mean 3.0e-06 drift per window -6.5e-06
+Fx 1.27209068e+00 last 1.27208967e+00 half-range/mean 3.0e-06 drift per window -2.6e-06
+Fy 9.53350111e-02 last 9.53335095e-02 half-range/mean 1.9e-05 drift per window -3.9e-05
+Fz -3.95180505e-02 last -3.95173882e-02 half-range/mean 3.1e-05 drift per window +1.9e-05
+cases/beam/chk/L2_dt2 t = 8.0 samples 3840 gaps 0
+ux 5.39186530e-05 last 5.39186451e-05 half-range/mean 1.6e-07 drift per window -3.8e-07
+uy 9.09167302e-07 last 9.09167215e-07 half-range/mean 1.7e-06 drift per window -3.9e-07
+uz -8.49765913e-07 last -8.49763965e-07 half-range/mean 2.8e-06 drift per window +2.7e-06
+Fx 1.27208267e+00 last 1.27208218e+00 half-range/mean 7.0e-07 drift per window -3.9e-07
+Fy 9.53251114e-02 last 9.53244282e-02 half-range/mean 1.2e-05 drift per window -1.0e-05
+Fz -3.95089694e-02 last -3.95081850e-02 half-range/mean 3.2e-05 drift per window +3.2e-05
+cases/beam/chk/L2_dt2 t = 10.0 samples 3840 gaps 0
+ux 5.39186132e-05 last 5.39186105e-05 half-range/mean 5.5e-08 drift per window -1.1e-07
+uy 9.09168056e-07 last 9.09168465e-07 half-range/mean 1.4e-06 drift per window +4.2e-07
+uz -8.49762529e-07 last -8.49762342e-07 half-range/mean 2.0e-06 drift per window +2.5e-07
+Fx 1.27208177e+00 last 1.27208195e+00 half-range/mean 6.1e-07 drift per window -9.7e-08
+Fy 9.53244251e-02 last 9.53244052e-02 half-range/mean 8.0e-06 drift per window +1.5e-06
+Fz -3.95076829e-02 last -3.95075969e-02 half-range/mean 2.0e-05 drift per window -1.6e-06
+cases/beam/chk/L2_dt2 t = 12.0 samples 3840 gaps 0
+ux 5.39186007e-05 last 5.39186012e-05 half-range/mean 5.7e-08 drift per window -3.7e-08
+uy 9.09169353e-07 last 9.09169409e-07 half-range/mean 1.3e-06 drift per window +2.7e-07
+uz -8.49762815e-07 last -8.49763164e-07 half-range/mean 1.6e-06 drift per window -1.5e-07
+Fx 1.27208151e+00 last 1.27208163e+00 half-range/mean 6.3e-07 drift per window -3.3e-08
+Fy 9.53252868e-02 last 9.53254072e-02 half-range/mean 7.4e-06 drift per window +2.0e-06
+Fz -3.95084205e-02 last -3.95085994e-02 half-range/mean 1.8e-05 drift per window -4.5e-06
+cases/beam/L2_fd t = 5.0 samples 2560 gaps 0
+ux 5.39209772e-05 last 5.39209314e-05 half-range/mean 2.5e-06 drift per window -3.3e-06
+uy 9.08976325e-07 last 9.08972441e-07 half-range/mean 4.5e-06 drift per window -1.3e-05
+uz -8.49908646e-07 last -8.49909847e-07 half-range/mean 2.1e-06 drift per window -7.3e-06
+Fx 1.27220155e+00 last 1.27220049e+00 half-range/mean 2.1e-06 drift per window -2.8e-06
+Fy 9.52719908e-02 last 9.52704320e-02 half-range/mean 1.6e-05 drift per window -3.9e-05
+Fz -3.94921674e-02 last -3.94915408e-02 half-range/mean 1.4e-05 drift per window +1.6e-05
+cases/beam/L2_fd t = 8.0 samples 2560 gaps 0
+ux 5.39206307e-05 last 5.39205322e-05 half-range/mean 1.8e-06 drift per window -3.9e-07
+uy 9.08963817e-07 last 9.08906572e-07 half-range/mean 6.3e-05 drift per window -3.6e-07
+uz -8.49897904e-07 last -8.49884154e-07 half-range/mean 1.6e-05 drift per window +2.7e-06
+Fx 1.27219346e+00 last 1.27213964e+00 half-range/mean 4.2e-05 drift per window -3.9e-07
+Fy 9.52619428e-02 last 9.51760964e-02 half-range/mean 9.0e-04 drift per window -1.0e-05
+Fz -3.94831146e-02 last -3.94128387e-02 half-range/mean 1.8e-03 drift per window +3.2e-05
+cases/beam/L2_fd t = 10.0 samples 2560 gaps 0
+ux 5.39205902e-05 last 5.39204973e-05 half-range/mean 1.7e-06 drift per window -1.1e-07
+uy 9.08964715e-07 last 9.08907624e-07 half-range/mean 6.3e-05 drift per window +4.5e-07
+uz -8.49894560e-07 last -8.49881664e-07 half-range/mean 1.5e-05 drift per window +2.4e-07
+Fx 1.27219255e+00 last 1.27213876e+00 half-range/mean 4.2e-05 drift per window -1.0e-07
+Fy 9.52613523e-02 last 9.51757861e-02 half-range/mean 9.0e-04 drift per window +1.8e-06
+Fz -3.94819155e-02 last -3.94120434e-02 half-range/mean 1.8e-03 drift per window -2.2e-06
+cases/beam/L2_fd t = 12.0 samples 2560 gaps 0
+ux 5.39205778e-05 last 5.39204865e-05 half-range/mean 1.7e-06 drift per window -3.6e-08
+uy 9.08966095e-07 last 9.08908881e-07 half-range/mean 6.3e-05 drift per window +2.9e-07
+uz -8.49894901e-07 last -8.49882089e-07 half-range/mean 1.5e-05 drift per window -1.6e-07
+Fx 1.27219229e+00 last 1.27213851e+00 half-range/mean 4.2e-05 drift per window -3.2e-08
+Fy 9.52622676e-02 last 9.51766331e-02 half-range/mean 9.0e-04 drift per window +2.1e-06
+Fz -3.94827039e-02 last -3.94127975e-02 half-range/mean 1.8e-03 drift per window -4.6e-06
+cases/beam/L2_fd t = 16.0 samples 2560 gaps 0
+ux 5.39205725e-05 last 5.39204820e-05 half-range/mean 1.7e-06 drift per window -3.7e-09
+uy 9.08966823e-07 last 9.08909498e-07 half-range/mean 6.3e-05 drift per window +2.5e-08
+uz -8.49895349e-07 last -8.49882479e-07 half-range/mean 1.5e-05 drift per window -1.7e-08
+Fx 1.27219217e+00 last 1.27213840e+00 half-range/mean 4.2e-05 drift per window -3.5e-09
+Fy 9.52628344e-02 last 9.51771087e-02 half-range/mean 9.0e-04 drift per window +1.9e-07
+Fz -3.94832464e-02 last -3.94132559e-02 half-range/mean 1.8e-03 drift per window -4.3e-07

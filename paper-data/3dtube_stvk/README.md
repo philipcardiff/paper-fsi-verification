@@ -1,5 +1,7 @@
 # 3-D pressure-pulse tube: St Venant–Kirchhoff wall, L1–L4
 
+**The paper takes its values from `../3dtube_final/`.** The results below are earlier ones, kept for the record.
+
 This package holds the evidence for the paper's Section `sec:3dtube`: Table `tab:3dtube`, Figure `fig:3dtube_histories` and the *Space* bullet. It also backs Appendix E (`tab:refvals_3dtube`, `../reference_values/reference_values.csv`) and the tube entries of Section 6. The primary sequence is the quarter tube with a St Venant–Kirchhoff (StVK) wall on the four mesh levels L1–L4. It contains QoIs, point-A histories, axis-pressure probes, settings and scripts; there are no field data.
 
 ## Set-up

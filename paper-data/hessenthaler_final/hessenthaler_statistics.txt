@@ -1,0 +1,39 @@
+mean tip u_y (mm) over t = 40-45 s and 25-45 s; peak to peak (mm) over 25-45 s and 40-45 s
+L1                   16.2205 16.2374  0.141 9.87e-02
+L2                   16.6981 16.6469  0.189 6.41e-02
+L2_either            16.7643 16.6511  0.326 2.04e-01
+L2_repeat            16.6125 16.6266  0.139 2.76e-02
+L2_solid_24x16x130   16.7687 16.7606  0.113 9.30e-02
+L2_solid_6x4x33      16.2708 16.2706  0.012 4.96e-04
+L3                   16.7313 16.7280  0.017 2.64e-04
+
+changes between fluid meshes, 40-45 s: L1->L2 +0.478 mm (+2.9%), L2->L3 +0.033 mm (+0.2%); repeat of L2 -> L3 +0.119 mm (+0.7%); repeat of L2 - L2 -0.086 mm
+
+solid mesh on L2 (same machine), fine - reported and coarse - reported (mm)
+25-30 s: +0.150 (+0.9%)  -0.320 (-1.9%)
+30-35 s: +0.095 (+0.6%)  -0.383 (-2.3%)
+35-40 s: +0.135 (+0.8%)  -0.380 (-2.3%)
+40-45 s: +0.156 (+0.9%)  -0.342 (-2.1%)
+25-45 s: +0.134 (+0.8%)  -0.356 (-2.1%)
+
+coupling: iterations per step over the run and over 40-45 s, steps at the limit (60) over the run and over 40-45 s; r1, r2 (median, max) of the latter
+L1                   4.72 5.08  0 0
+L2                   4.22 4.16  0 0
+L2_either            3.64 3.64  0 0
+L2_repeat            4.21 4.45  0 0
+L2_solid_24x16x130   4.24 4.35  0 0
+L2_solid_6x4x33      5.36 7.69  65 22  r1 2.1e-04 9.9e-04  r2 8.6e-12 3.9e-11
+L3                   6.01 9.89  37 19  r1 3.3e-04 1.5e-03  r2 2.3e-11 1.1e-10
+
+either-measure test, steps after t = 1 s: 39500, accepted with r1 > 1e-4: 39500, r1 median 3.29e-02, r2 median 4.0e-05; all-measure: 0 of 40000
+largest difference of the tip (mm): either - all-measure (same machine); repeat - first run of the all-measure calculation (two machines)
+1-2 s: 0.047 (0.28%)   0.0001
+2-5 s: 0.045 (0.27%)   0.0006
+5-10 s: 0.119 (0.72%)   0.0005
+10-15 s: 0.157 (0.95%)   0.0007
+15-20 s: 0.154 (0.93%)   0.0009
+5-20 s: 0.157 (0.95%)   0.0009
+
+t = 30-80 s: mean, trend (mm per 50 s, with standard error, from 5 s means), peak to peak; change over the last second at 80 s (%)
+L2_repeat    16.619  -0.03 +- 0.04  0.206  0.035
+L2_either    16.688  -0.09 +- 0.10  0.452  0.010

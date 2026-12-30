@@ -183,7 +183,7 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		the mesh study compared different operators &
 		make geometric tolerances scale invariant \\
 		Either-measure coupling test (all cases) &
-		slow drift larger than the spatial differences (Hessenthaler); steady steps accepted at $r_1 = 0.72$ (FSI1) and $r_1 = 1$ (cavity) &
+		transient tip deflection changed by up to $1\%$ (Hessenthaler); steady steps accepted at $r_1 = 0.72$ (FSI1) and $r_1 = 1$ (cavity) &
 		$\min(r_1, r_2)$ with $r_2$ normalised by the total interface displacement &
 		log $r_1$ and $r_2$ at acceptance; tolerance sweep with the all-measure test &
 		the coupling tolerance does not bound the iterative error &
@@ -252,6 +252,6 @@ A moving-wall velocity condition whose non-orthogonal correction vanishes leaves
 In the same way, a fixed-gradient boundary pressure $p_b = p_P + g\,\hat{\bb{n}}\cdot\bb{d}$ omits $\bb{k}\cdot\nabla p$, which contributes to the first-order pressure error in the cells next to a tilting interface (Section~\ref{sec:mms_fsi}).
 
 \paragraph{Coupling residual measures.}
-An audit of the solver logs (\texttt{paper-data/r1\_audit/}) found steps accepted by the either-measure test with $r_1$ above the tolerance in every audited benchmark: $21$--$36\%$ of the steps of the ring added-mass problem, about $31\%$ of the 3-D pressure-pulse tube, almost every step of the uniform Turek--Hron families and of the Robin--Neumann Womersley runs, and, in steady problems, steps with no reduction of the interface mismatch.
+An audit of the solver logs (\texttt{paper-data/r1\_audit/}) found steps accepted by the either-measure test with $r_1$ above the tolerance in every audited benchmark: $21$--$36\%$ of the steps of the ring added-mass problem, almost every step of the uniform Turek--Hron families and of the Robin--Neumann Womersley runs, and, in steady problems, steps with no reduction of the interface mismatch.
 No step of the FSI3 runs with the all-measure test was accepted with $r_1$ above the tolerance.
 At a true steady state the residual is at round-off from the first iteration, so the purely relative $r_1$ cannot fall below the tolerance and every step runs to the iteration limit; the absolute tolerance $\epsilon_\mathrm{abs}$ of Section~\ref{sec:coupling_algorithms} provides the floor, and was used in the FSI1 mesh studies.

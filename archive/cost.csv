@@ -26,25 +26,24 @@ TurekHron FSI2,L1 tolerance 1e-7,,14.3 h + 1.0 h,24,UCD Sonic,restart at t=11.5 
 TurekHron FSI2,L1 dt halved,,17.1 h,24,UCD Sonic,jobs 1240151 1256477 1240152
 TurekHron FSI2,uniform 1x tolerance study,,1.1-1.2 h,1,,
 TurekHron FSI2,uniform 2x tolerance study,,4.0-4.1 h,7-8,,
-3dTube StVK,L1,,361 s,4,cluster node,
-3dTube StVK,L2,,1920 s,16,cluster node,
-3dTube StVK,L3,,15249 s,44,cluster node,
-3dTube StVK,L4,,210904 s,46,cluster node,about 2700 core-h in total
+3dTube StVK,L1,,427 s,4,cluster node,
+3dTube StVK,L2,,4061 s,16,cluster node,
+3dTube StVK,L3,,16762 s,46,cluster node,
+3dTube StVK,L4,,228098 s,46,cluster node,2.9e3 core-h
+3dTube StVK,"checks (coupling, time step) and axisymmetric runs",,966 core-h,,cluster node,
 3dTube Hookean,L1,,2511 s,8,macOS workstation,
 3dTube Hookean,L2,,2921 s,8,macOS workstation,
 3dTube Hookean,L3,,25060 s,32,desktop workstation,about 220 core-h
-3dTube,L3 dt halved,,9-10 s per step,44,cluster node,
-3dTube axisymmetric,L1-L4,,23 min; 32 min; 2.9 h; 11.7 h,1; 8; 6; 12,cluster,
-mokLidDrivenCavity,96^2,,3729 s,2,,
-mokLidDrivenCavity,quick run,,7 min,,,
+mokLidDrivenCavity,16^2-128^2,,197; 1460; 6584; 18703; 23557 s,1; 2; 4; 6; 8,cluster node,92 core-h
+mokLidDrivenCavity,checks,,132 core-h,,cluster node,"tight tolerances on 128^2 85, others 47"
 cavityFlexibleBottom,L1-L4,dt 0.5/0.25/0.125/0.0625 s,22 s; 128 s; 1019 s; 12383 s,1,Mac Studio (shared; upper bounds),13552 s total
-beamInCrossFlow,L4,,45 node-h,128-core nodes,MeluXina,
-beamInCrossFlow,both inflows to L4 with checks,,158 node-h (2.0e4 core-h),,MeluXina,
+beamInCrossFlow,L4,,31.9 h (coupled) + 4.9 h (rigid),46,cluster node,
+beamInCrossFlow,both inflows,,2.1e3 core-h,,cluster node,
+beamInCrossFlow,"checks on L1, L2",,36 core-h,,cluster node,
 blobInTreacle,full study,,40 min,,,
-Hessenthaler,L1 t=0-45 s,,14 h,24,UCD Sonic,
-Hessenthaler,L2,,8-19 h,24,UCD Sonic,
-Hessenthaler,L3 zero gradient,,37 h,48,UCD Sonic,1.8e3 core-h
-Hessenthaler,L3 acceleration,,54 h,48,UCD Sonic,2.6e3 core-h incl. steps at iteration limit
+Hessenthaler,L3,,35.9 h,128,MeluXina,4.6e3 core-h
+Hessenthaler,L1 + L2,,23.1 node-h,40; 48,MeluXina,
+Hessenthaler,L2 checks,,20.6; 29.2; 45.8; 46.2 h,12,UCD Sonic,1.7e3 core-h
 manufacturedSolutionFSI,Aitken n128,dt 6.25e-4 s,3000 s,4,UCD Sonic,mms_fsi/study_standard/results/coupled_runs.txt (V-A)
 manufacturedSolutionFSI,Robin-Neumann n128,dt 6.25e-4 s,606 s,4,UCD Sonic,V-R
 manufacturedSolutionFSI,"space, time and combined studies",30 runs,11.8 core-h,,UCD Sonic,V-A and V-R

@@ -1,5 +1,7 @@
 # Hessenthaler Phase I with the full interface pressure condition (Section `sec:hessenthaler`)
 
+**The paper takes its values from `../hessenthaler_final/`.** The results below are earlier ones, kept for the record.
+
 Data behind the `full` columns and rows of Tables `tab:hessenthaler_results` and
 `tab:hessenthaler_validation`, the L3 value of `tab:refvals_other`, and the Hessenthaler rows of
 `tab:provenance2` and `tab:cost`. The acceleration-only and zero-gradient sensitivity runs are in

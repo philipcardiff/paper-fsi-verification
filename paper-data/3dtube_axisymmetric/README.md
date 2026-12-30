@@ -1,5 +1,8 @@
 # 3-D pressure-pulse tube: axisymmetric (1° wedge) mesh sequence and the averaged c_p
 
+**The paper takes the wedge results from `../3dtube_final/`.** This folder holds the earlier ones and the
+wedge generator and extraction scripts used for both.
+
 Evidence for paper Section `sec:3dtube` (the *Axisymmetric sequence* bullet, the
 *Problem* paragraph on the wall law, the c_p definition and Table `tab:3dtube`),
 Appendix E (`tab:refvals_3dtube`) and the tube entries of Section 6.
