@@ -52,7 +52,7 @@ The interface pressure condition is the full form~\eqref{eq:interface_pressure};
 \end{table}
 
 \paragraph{Reference solution.}
-No independent numerical solution with a documented mesh study is available, so the reference is categorised as D. Quasi-monolithic solutions on the same meshes~\citep{CardiffBatistic2026QM}, of the same lineage, lie within $0.6\%$ of ours on L3, a consistency check rather than a reference.
+\citet{Hessenthaler2017b} solved the problem with an independent monolithic finite element method on three fluid meshes ($1.3$--$3.3\times10^5$ elements) and two domain lengths, and conclude that the fluid mesh does not significantly alter the motion of the solid. Their solid is incompressible, with a separately calibrated stiffness of $61\,\mathrm{kPa}$, and tip deflections are not tabulated per mesh, so neither the model-form difference nor the numerical error is quantified, and the reference is categorised as D. Quasi-monolithic solutions on the same meshes~\citep{CardiffBatistic2026QM}, of the same lineage, lie within $0.6\%$ of ours on L3, a consistency check rather than a reference.
 
 \paragraph{Verification results.}
 \begin{table}[htbp]
@@ -102,7 +102,7 @@ The centreline deviation is the root mean square difference in $y$ over the 59 p
 	\end{tabular}
 \end{table}
 
-Refinement of the fluid mesh moves the computed tip from below the measurement on L1 to above it on L2 and L3, while the velocity difference, largest at the jet cores, changes by less than $0.2$ percentage points. The remaining tip discrepancy on L3, $2\%$ of the measured value, is larger than the last fluid-mesh change and than the change with the solid mesh, whose refinement moves the tip further from the measurement; without an experimental uncertainty it can be neither attributed to the model nor judged.
+Refinement of the fluid mesh moves the computed tip from below the measurement on L1 to above it on L2 and L3, while the velocity difference, largest at the jet cores, changes by less than $0.2$ percentage points. The remaining tip discrepancy on L3, $2\%$ of the measured value, is larger than the last fluid-mesh change and than the change with the solid mesh, whose refinement moves the tip further from the measurement, but smaller than the stated error of the measured position, one voxel ($0.98\,\mathrm{mm}$ in this plane)~\citep{Hessenthaler2017a}, so it cannot be attributed to the model.
 
 \paragraph{Key findings.}
 For a complex three-dimensional geometry, three affordable non-nested meshes (the finest about 1.5 days of a 128-core node per run; Table~\ref{tab:cost}) give a mesh sensitivity, not an error estimate.

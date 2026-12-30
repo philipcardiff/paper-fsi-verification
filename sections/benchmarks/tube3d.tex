@@ -18,7 +18,7 @@
 \end{figure}
 
 \paragraph{Problem and purpose.}
-A $3\,\mathrm{ms}$ pressure pulse travelling through a fluid-filled elastic tube (Fig.~\ref{fig:3dtube_geom}) is the standard three-dimensional test of partitioned coupling under strong added mass ($\rho_S/\rho_F = 1.2$)~\citep{Formaggia2001, Gerbeau2003, Fernandez2005, kuttler2008fixed, Degroote2009}; most publications report only iteration counts and snapshots.
+A short pressure pulse, here of $3\,\mathrm{ms}$, travelling through a fluid-filled elastic tube (Fig.~\ref{fig:3dtube_geom}) is the standard three-dimensional test of partitioned coupling under strong added mass ($\rho_S/\rho_F = 1.2$)~\citep{Formaggia2001, Gerbeau2003, Fernandez2005, kuttler2008fixed, Degroote2009}; most publications report only iteration counts and snapshots.
 The tube has length $0.05\,\mathrm{m}$, inner radius $0.005\,\mathrm{m}$ and wall thickness $0.001\,\mathrm{m}$, with clamped ends; the fluid has $\rho_F = 1000\,\mathrm{kg/m^3}$ and $\nu_F = 3\times10^{-6}\,\mathrm{m^2/s}$, and the wall, a total Lagrangian St Venant--Kirchhoff continuum as in the references, $\rho_S = 1200\,\mathrm{kg/m^3}$, $E_S = 0.3\,\mathrm{MPa}$ and $\nu_S = 0.3$.
 The inlet pressure is $1333.2\,\mathrm{Pa}$ for $3\,\mathrm{ms}$, then ramped linearly to zero over $0.1\,\mathrm{ms}$; the outlet pressure is zero. At both ends the velocity has a zero normal gradient, and its normal component is corrected to the flux of the pressure equation. The response is computed to $20\,\mathrm{ms}$ to include the outlet reflection, whereas the QoIs characterise the incident wave.
 The QoIs are taken at point A, on the inner wall at mid-length: the first maximum of the radial wall displacement $u_{r,\max}$, the first minimum of the axial wall displacement $u_{z,\min}$ (before $6.5\,\mathrm{ms}$), and the arrival time $t_\mathrm{arr}$, the first time at which $u_r(A)$ reaches half its first peak.
@@ -31,7 +31,7 @@ The checks below use the same formulation and wall, except the comparison with B
 
 \paragraph{Reference solution.}
 No tabulated values exist; the references are point-A histories read from figures.
-\citet{Tukovic2018} used a single mesh and BDF2 at $\Delta t = 2.5\times10^{-5}\,\mathrm{s}$ in a partitioned finite volume method of the same code lineage; its curve is extracted from the vector graphics of the PDF.
+\citet{Tukovic2018} used a single mesh and BDF2 with three time steps in a partitioned finite volume method of the same code lineage; the curve for the smallest, $2.5\times10^{-5}\,\mathrm{s}$, is extracted from the vector graphics of the PDF.
 \citet{Lozovskiy2019} (monolithic finite elements) and \citet{Eken2016} (monolithic, side-centred finite volume fluid, finite element solid) are independent codes, both with BDF1 at $\Delta t = 10^{-4}\,\mathrm{s}$ and no time-step study; their curves are raster-digitised to about $2.5\%$ of their peaks (\texttt{paper-data/3dtube\_level3\_corrected\_ecore/}).
 \citet{Lozovskiy2019} compare three meshes, with largest changes between the two finest of $2.3\%$ in the radial and $0.7\%$ in the axial displacement, and \citet{Eken2016} show results on two; neither reports an observed order.
 All three switch the pulse off instantaneously.

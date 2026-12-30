@@ -246,8 +246,8 @@ For the flexible-bottom cavity the QoIs are the steady vertical displacement $u_
 		\midrule
 		Flexible-bottom cavity & $u_y$ (m) & $-0.239854$ (L4) & $-0.240529$ & GCI $0.35\%$ & B \\
 		 & $F_y$ (N/m) & $-5.256237$ (L4) & $-5.258119$ & GCI $0.045\%$ & \\
-		Beam in cross-flow & $u_x(A)$ ($10^{-5}\,\mathrm{m}$) & 5.880 (L4) & 5.951 & conditional & C \\
-		 & $F_x$ (N) & 1.3191 (L4) & 1.3268 & conditional & \\
+		Beam in cross-flow & $u_x(A)$ ($10^{-5}\,\mathrm{m}$) & 5.880 (L4) & 5.951 & conditional & B \\
+		 & $F_x$ (N) & 1.3191 (L4) & 1.3268 & conditional & C \\
 		Hessenthaler flap & $u_y$ (mm) & 16.731 (L3) & -- & -- & D \\
 		Blob in treacle & $u_x$, steady (m) & 0.1392455 (L4) & 0.139913 & GCI $0.60\%$ (p) & C \\
 		 & $u_y$, steady (m) & $-0.0138423$ (L4) & -- & -- & \\
@@ -257,6 +257,6 @@ For the flexible-bottom cavity the QoIs are the steady vertical displacement $u_
 \end{table}
 
 The reference limits of the cavity are those of two independent solutions: SU2--CalculiX, $u_y = -0.240559\,\mathrm{m}$ and $F_y = -5.257784\,\mathrm{N/m}$ (Table~\ref{tab:cavity_refs}); and FEniCSx, $u_y = -0.240544\,\mathrm{m}$ and $F_y = -5.257801\,\mathrm{N/m}$. Ours differ from the first by $0.013\%$ ($u_y$) and $0.006\%$ ($F_y$), and from the second by $0.006\%$ in both.
-The published reference values of the beam in cross-flow are $u_x(A) = 5.95\times10^{-5}\,\mathrm{m}$ and $F_x = 1.33\,\mathrm{N}$~\citep{Richter2012}, computed with the corrected inflow.
+The published reference values of the beam in cross-flow are $u_x(A) = 5.95\times10^{-5}\,\mathrm{m}$ and $F_x = 1.33\,\mathrm{N}$~\citep{Richter2012}, computed with the corrected inflow, with a stated accuracy of $1\%$; the tabulated sequence extrapolates to $5.924\times10^{-5}\,\mathrm{m}$ and $1.327\,\mathrm{N}$.
 The measured tip deflection of the Hessenthaler flap is $16.41\,\mathrm{mm}$. The computed value holds for a solid mesh of $12\times8\times65$ cells; halving the solid cell size raises the tip by $0.13$--$0.16\,\mathrm{mm}$ on L2 (Section~\ref{sec:hessenthaler}).
 The independent Kratos solution of the blob in treacle gives, on L5, $u_x = 0.1400699\,\mathrm{m}$ and $u_y = -0.0136773\,\mathrm{m}$ at the steady state and $u_x = 0.0610324\,\mathrm{m}$ at $t = 1\,\mathrm{s}$, and provisional Richardson values of $0.1404819$, $-0.0138962$ and $0.0610772\,\mathrm{m}$ (Section~\ref{sec:blob}).

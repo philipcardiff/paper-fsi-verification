@@ -16,7 +16,10 @@ The published reference values, $u_x(A) = 5.95\times10^{-5}\,\mathrm{m}$ and $F_
 The printed inflow of~\citet{Richter2012}, with a peak of $0.3\,\mathrm{m/s}$, is inconsistent with the stated mean velocity and Reynolds number; the author has confirmed that the reference values were computed with a $0.2\,\mathrm{m/s}$ peak (T.~Richter, private communication), which is the inflow solved here (Appendix~\ref{app:beam}).
 An independent Kratos Multiphysics~10.3 solution~\citep{Dadvand2010} on L1--L3 (Appendix~\ref{app:beam}) shows the same effect of the inflow: on L3 the printed profile multiplies its displacement by $1.759$ (ours: $1.758$), to $1.76$ times the reference value.
 With the corrected inflow the two codes approach the displacement from opposite sides; the Kratos L3 value is $1.5\%$ above our L4 and the conditional Richardson values differ by $0.3\%$ (displacement) and $0.4\%$ (force), but its apparent orders ($3.5$ and $1.8$) do not show it to be asymptotic.
-The reference values are published only to three digits, their sequence is not tabulated, and neither independent sequence is shown to be asymptotic; hence, this reference is categorised as C.
+The five levels of the reference are tabulated by~\citet{Richter2012}.
+Their displacements increase monotonically, at observed orders of $2.4$ and $2.1$ on the two finest triples, compatible with the formal order of two, and change by $0.2\%$ on the last level. The tabulated errors imply an extrapolated value of $5.924\times10^{-5}\,\mathrm{m}$, of which $5.95\times10^{-5}\,\mathrm{m}$ is a rounded form ($0.4\%$ larger), so the stated $1\%$ is taken as the uncertainty.
+The outlet condition is the same as ours and the inflow is confirmed, so the reference is of the same problem; hence, it is categorised as B for $u_x(A)$.
+The drag converges more slowly, at orders of $0.6$ and $1.4$ with a last change of $1.4\%$, and is not shown to be asymptotic, nor are the two independent sequences; hence, the reference is categorised as C for $F_x$.
 
 \paragraph{Verification results.}
 $u_x(A)$ and $F_x$ converge monotonically, at observed orders rising from $1.2$--$1.3$ (L1--L3) to $1.4$--$1.5$ (L2--L4), so the asymptotic range is suggested but not demonstrated, and no error bound is given (Table~\ref{tab:beam_seq}, Appendix~\ref{app:beam}).

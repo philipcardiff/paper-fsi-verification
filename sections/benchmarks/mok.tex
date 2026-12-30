@@ -15,9 +15,10 @@ Residual tolerances ten times larger change the QoIs on $64^2$ by less than $10^
 
 \paragraph{Reference solution.}
 The published midpoint histories fall into two inconsistent groups (Fig.~\ref{fig:mok_refs}a).
-In group A (Mok, Wall, Gerbeau and Vidrascu) the openings are defined through the mesh, so the problem is mesh dependent (peaks $0.177$--$0.215\,\mathrm{m}$); group B (Vald\'es~\citep{Valdes2007}, Tiba et al.~\citep{Tiba2026}) fixes the openings, and its two peaks differ by $2.7\%$.
-None provides a convergence demonstration.
-The Kratos tutorial example~\citep{KratosLDC}, nominally group B, fixes only the horizontal mesh displacement of the side walls, so its openings slide up with the mesh and shrink by about $15\%$; fixing them raises its peak by about $10\%$ on every mesh.
+In group A (peaks $0.177$--$0.215\,\mathrm{m}$) the openings are not specified (Mok, Wall) or are $0.1\,\mathrm{m}$ high with natural conditions on both (Gerbeau and Vidrascu); later authors leave two nodes free at each side~\citep{kuttler2008fixed}, so that the opening depends on the mesh.
+Group B (Vald\'es~\citep{Valdes2007}, Tiba et al.~\citep{Tiba2026}) prescribes openings of $0.125\,\mathrm{m}$ with a linear inflow, and its two peaks differ by $2.7\%$; Tiba et al.\ also use Kratos and do not state how the side-wall mesh moves.
+None reports a mesh study, and only Tiba et al.\ compare time steps.
+The Kratos tutorial example~\citep{KratosLDC}, nominally group B, lets the openings move with the mesh: it fixes only the horizontal mesh displacement of the side walls, so the openings slide up and shrink by about $15\%$; fixing them raises its peak by about $10\%$ on every mesh.
 
 The reference is an independent group-B solution computed with Kratos Multiphysics~10.3~\citep{Dadvand2010}, with the openings fixed and a zero normal gradient of both velocity components at the outlet, as in ours (stabilised P1/P1 fluid, Q1 total Lagrangian solid, MVQN coupling; Appendix~\ref{app:independent}; \texttt{paper-data/kratos\_mok\_lid\_driven\_cavity/}).
 Its time-step, coupling, solver and through-thickness errors, measured with the natural outlet condition of Kratos, are each at most about $0.1\%$, so the fluid mesh dominates.
@@ -71,10 +72,10 @@ The fluid mesh is valid at every time step on every mesh; on $64^2$ two other va
 The differences between the two codes shrink with refinement in every QoI (Table~\ref{tab:mok}): from $32^2$ to $128^2$ that in the peak falls from $-2.4\%$ to $-1.6\%$, in the trough from $+6.5\%$ to $+2.4\%$ and in the mean from $+1.4\%$ to $+0.04\%$.
 The troughs approach each other from opposite sides, whereas both peaks decrease; part of the difference on the coarser meshes is temporal, as the time steps differ there.
 In the peak and trough the remaining differences exceed the last mesh change of either code, as expected of two sequences that are not asymptotic.
-The published values are far less certain: they come without a convergence study, and the finest solutions of both codes lie above both group-B peaks (Kratos by $2.3\%$ and $5.1\%$, ours by $3.9\%$ and $6.7\%$) and the group-B trough (by $5.8\%$ and $3.3\%$); only the mean lies within the published range.
+The published values are far less certain: they come without a mesh study, and the finest solutions of both codes lie above both group-B peaks (Kratos by $2.3\%$ and $5.1\%$, ours by $3.9\%$ and $6.7\%$) and the group-B trough (by $5.8\%$ and $3.3\%$); only the mean lies within the published range.
 Reference and finest-level values are collected in Table~\ref{tab:refvals_mok}.
 
 \paragraph{Key findings.}
-A long-established benchmark can be ill defined, and a published reference implementation can solve a different problem from the one it is cited for: the Kratos tutorial example moves the openings that define group B.
+A long-established benchmark can be ill defined, and a published reference implementation can solve a different problem from the one it is cited for: the Kratos tutorial example moves the openings whose size defines group B.
 With consistent boundary conditions, two independent codes approach each other under refinement, to $1.6\%$ in the peak, $2.4\%$ in the trough and $0.04\%$ in the mean on the finest mesh, and both place the peak and trough above every published group-B value.
 When the FSI coupling fails to converge, insufficient convergence of the fluid and mesh-motion equations should be investigated as a potential cause.

@@ -5,9 +5,9 @@
 % number in this subsection; the runs are in study_2026-12/).
 
 \paragraph{Problem and purpose.}
-The ring and the Womersley tube are linear, and the analytic FSI solutions of \citet{Hessenthaler2020} (not the flap benchmark of Section~\ref{sec:hessenthaler}) are restricted to shear motions, in which the fluid domain does not deform; none of them tests the mesh motion, the moving-boundary treatment or a finite-strain solid against an exact solution.
+The ring and the Womersley tube are linear, and the analytic FSI solutions of \citet{Hessenthaler2020} (not the flap benchmark of Section~\ref{sec:hessenthaler}) include neo-Hookean solids but are restricted to motions parallel to the interface, which leave the shape of the fluid domain unchanged; none of them tests an interface that moves normal to itself at finite amplitude against an exact solution.
 We therefore use a manufactured solution~\citep{Roache2002}: a closed-form field for a channel with a compliant, finite-strain wall that satisfies the momentum equations with added body forces and both interface conditions exactly, so that the interface transfer, the mesh motion and the coupling are tested as they are used in every other case.
-Unlike the earlier FSI manufactured solutions (Section~\ref{sec:intro}), it keeps the fluid viscosity constant, lets the interface slide tangentially as well as move normal to itself, and closes the shear traction through the flow field (Appendix~\ref{app:mms}).
+Unlike the solutions of \citet{Etienne2012} and \citet{LaSpina2020}, it keeps the fluid viscosity constant, and unlike that of \citet{Fisch2014}, it needs no source in the interface traction balance; in addition, the interface slides tangentially as well as moving normal to itself, and the shear traction is closed through the flow field (Appendix~\ref{app:mms}).
 
 The fluid ($\rho_F = 1$, $\mu_F = 0.01$) occupies $0<x<L$, $0<y<h(x,t)$, with an inlet at $x = 0$, an outlet at $x = L$ and a no-slip wall at $y = 0$; the solid occupies $0<X<L$, $H<Y<H+T$ in its reference configuration, with $L = 2$, $H = 1$ and $T = 0.5$ in consistent units (Table~\ref{tab:mms_params}, Fig.~\ref{fig:mms_fsi_case}).
 The solid follows the compressible neo-Hookean law~\eqref{eqn:neo_hookean} in plane strain ($E_S = 10$, $\nu_S = 0.3$, $\rho_S = 1$); its lower face is the interface and its other faces are clamped.

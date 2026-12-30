@@ -42,7 +42,7 @@ The convective flux is the flux relative to the mesh, and the mesh flux is forme
 On the interface the fluid velocity equals the wall velocity, and the traction passed to the solid is the sum of the pressure and viscous face tractions.
 
 \paragraph{Mesh motion.}\label{sec:fluid_mesh_motion}
-The interior fluid mesh is moved once per coupling iteration by a Laplacian equation, with a diffusivity varying with the inverse square of the distance to the interface (for FSI1, to the flag and the cylinder; for the Mok cavity, to the membrane, the inlet and the outlet)~\citep{Tukovic2018}, in all cases except the Turek--Hron FSI2 and FSI3 Gmsh sequences.
+The interior fluid mesh is moved once per coupling iteration by a Laplacian equation~\citep{Tukovic2018}, with a diffusivity varying with the inverse square of the distance to the interface (for FSI1, to the flag and the cylinder; for the Mok cavity, to the membrane, the inlet and the outlet), in all cases except the Turek--Hron FSI2 and FSI3 Gmsh sequences.
 The equation is solved for the cell displacement in the manufactured solution and the Mok cavity and for the cell motion velocity in the others; the Mok cavity uses no non-orthogonal correction in the mesh equation, which the motion solver would lag by one coupling iteration.
 For the FSI2 and FSI3 sequences, the mesh is a quasi-static linear elastic pseudo-solid, with a stiffness varying with the inverse distance to the flag and the cylinder, for the total displacement from the initial mesh, solved by Newton--Krylov iterations, so the mesh depends only on the current interface position and not on its history; on these unstructured meshes the Laplacian folds cells at the full FSI3 amplitude (Appendix~\ref{app:lessons}).
 
@@ -73,7 +73,7 @@ Strong coupling is enforced by outer (coupling) iterations within each time step
 
 \paragraph{Dirichlet--Neumann.}
 The fluid receives the interface displacement (mesh motion and wall velocity) and the solid receives the fluid traction.
-Each step starts with a solid predictor, a solid solve with the fluid traction of the previous step, whose displacement is passed to the fluid unrelaxed~\citep{Tukovic2018}.
+Each step starts with a prediction of the interface displacement~\citep{Tukovic2018}, here a solid solve with the fluid traction of the previous step, whose displacement is passed to the fluid unrelaxed.
 Subsequent interface displacements are updated by fixed under-relaxation, by Aitken dynamic relaxation~\citep{kuttler2008fixed}, or by the interface quasi-Newton inverse least-squares method (IQN-ILS)~\citep{Degroote2009, Degroote2013}, with optional reuse of secant information from earlier steps and filtering of nearly dependent secant columns~\citep{Haelterman2016}.
 
 \paragraph{Interface pressure condition.}
