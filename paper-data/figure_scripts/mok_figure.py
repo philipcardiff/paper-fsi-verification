@@ -77,6 +77,8 @@ for k in (MOVING_OPENINGS | OWN) & set(refs):
 curves = {k: read(ref_dir / v["file"]) for k, v in refs.items() if "file" in v}
 group_b = {k: (stats(curves[k]) if k in curves else refs[k]["values"])
            for k, v in refs.items() if v["group_b"]}
+# Valdes (2007, pp. 160-161) states these values; his digitised curve lies about 1% lower
+group_b["Valdes2007"] = dict(peak=0.272, trough=0.198, mean=0.235)
 env = {q: (min(s[q] for s in group_b.values() if q in s),
            max(s[q] for s in group_b.values() if q in s)) for q in ("peak", "trough", "mean")}
 

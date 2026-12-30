@@ -37,7 +37,7 @@ For FSI3 the reference is the independent five-level sequence (levels 2--6) of~\
 It gives no frequency, for which the only reference is the Featflow level-4 value, of category C.
 
 Two sets of Featflow values are published for FSI2 and FSI3 (Table~\ref{tab:hronturek_ref}).
-The frequently quoted summary values are the ``ref.''\ rows of~\citet{Turek2006}, its level 4 (15\,872 elements); the detailed tables~\citep{FeatflowFSI,Turek2010} are later computations per level and time step, published with their histories, and the Featflow page shows only these, the summary values remaining in its source, commented out as ``old values''. \hl{[to check: whether Turek et al.~2010 contains these level-4 tables]}
+The frequently quoted summary values are the ``ref.''\ rows of~\citet{Turek2006}, its level 4 (15\,872 elements); the detailed tables~\citep{FeatflowFSI} (for FSI1 and FSI3 also in \citet{Turek2010}) are later computations per level and time step, published with their histories, and the Featflow page shows only these, the summary values remaining in its source, commented out as ``old values''.
 We use the detailed tables: their time steps are smaller, the summary FSI3 drag amplitude changes by $13\%$ when its own time step is halved, and~\citet{Failer2020} agrees with the table, not with the summary value (Tables~\ref{tab:hronturek_ref} and~\ref{tab:hronturek_gmsh}).
 The two sets differ by up to $18\%$, so a comparison must state which it uses.
 Applied to the published Featflow histories, our post-processing reproduces Featflow's tabulated statistics to within $0.6\%$ (FSI3) and $0.3\%$ (FSI2).
@@ -136,6 +136,8 @@ The flag-tip corners carry stress singularities, to which $u_x$ is sensitive, as
 Against~\citet{Failer2020} the drag mean agrees to $0.12\%$ and the lift amplitude approaches the reference ($+4.1$, $+2.2$ and $+1.0\%$ on L1--L3), within its provisional GCI ($3.0\%$); its last change, $1.2\%$, exceeds the remaining difference, so this agreement is not evidence of convergence.
 The displacements agree with the reference to $0.2\%$ on L1, but differ from it by $0.4$--$1.3\%$ on L2 and $0.55$--$1.1\%$ on L3, more than the reference uncertainty; $u_x$ turns slightly back towards it on L3, and the $u_y$ amplitude moves further away.
 Three levels cannot show where the sequence settles; no modelling difference is indicated.
+An independent partitioned solution with a finite volume fluid and a finite element solid, the first of the methods compared by~\citet{Turek2010}, lies closer to ours: on its finest mesh ($941\,158$ unknowns, $\Delta t = 0.001\,\mathrm{s}$) its displacements, drag mean and lift amplitude agree with our L3 to $0.4\%$ and its drag amplitude to $0.8\%$.
+Its own last refinement still changes these values by up to $2.9\%$, so it is not a reference.
 Against the Featflow level-4 table the L3 differences, $0.12$--$2.7\%$, lie within the uncertainty of that table, whose lift amplitude is $1.7\%$ below the converged value of~\citet{Failer2020}.
 Reference and finest-level values are collected in Tables~\ref{tab:refvals_fsi1} and~\ref{tab:refvals_fsi3}.
 
