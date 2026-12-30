@@ -1,5 +1,7 @@
 # Hessenthaler Phase I on the rF fluid meshes (Section `sec:hessenthaler`)
 
+**The paper takes its values from `../hessenthaler_final/`.** The results below are earlier ones, kept for the record.
+
 Data behind Tables `tab:hessenthaler_results` and `tab:hessenthaler_validation`.
 
 ## Files

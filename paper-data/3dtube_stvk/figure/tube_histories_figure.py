@@ -18,10 +18,10 @@ Inputs (CSV, SI units, one row per time step / sample):
       Eken2016_fig5.6_pointA.csv (digitised; '#' comment headers).
 
     python3 tube_histories_figure.py \
-        --level "L1=../results/L1stvk_pointA_histories.csv" \
-        --level "L2=../results/L2stvk_pointA_histories.csv" \
-        --level "L3=../results/L3stvk_pointA_histories.csv" \
-        --level "L4=../results/L4stvk_pointA_histories.csv" \
+        --level "L1=../../3dtube_final/quarter_tube/L1F0/pointA.csv" \
+        --level "L2=../../3dtube_final/quarter_tube/L2F0/pointA.csv" \
+        --level "L3=../../3dtube_final/quarter_tube/L3F0/pointA.csv" \
+        --level "L4=../../3dtube_final/quarter_tube/L4F0/pointA.csv" \
         --reference-dir ../../3dtube_level3_corrected_ecore/figure/data/reference \
         --out ../../../figures/3dtube_pointA_histories.pdf
 """

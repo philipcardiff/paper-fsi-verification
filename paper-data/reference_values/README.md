@@ -50,14 +50,15 @@ frequency, drag mean and lift amplitude are provisional (`../hronturek_fsi2_gmsh
 The partitioned manufactured-solution errors are those of the sin^4 variant at n = 128
 (Table `tab:mms_fsi`): Aitken from `../mms_fsi/study_2026-12/results/errors.csv`, and
 Robin-Neumann with the full interface pressure condition, its viscous term evaluated at the
-interface faces (solids4foam PR #860). The cavity, blob, Mok, Womersley and Robin-Neumann
+interface faces (solids4foam PR #860). The cavity, blob, Womersley and Robin-Neumann
 manufactured-solution values come from reruns with that build; their raw data are still to be
 added to paper-data.
 
-The Mok reference is category C: the Kratos solution (openings fixed; 32^2, 64^2, 128^2 at
-dt = 0.0125 s) differs from solids4foam by up to 2.3% once the outlets are matched, more than
-the last mesh changes of either code. The peak is the Kratos 128^2 value (not extrapolated),
-the trough a Richardson value and the mean a provisional Richardson value.
+The Mok reference is category C: the Kratos solution on 128^2 (openings fixed, zero gradient of both
+velocity components at the outlet, dt = 0.0125 s). Its sequence is not asymptotic, so nothing is
+extrapolated; the GCIs of the trough and mean are provisional. The present values are in
+`../mok_valid_mesh/`, those of the tube in `../3dtube_final/`, of the beam in `../beam_final/` and of
+the Hessenthaler flap in `../hessenthaler_final/`.
 
 The exact fields of the manufactured solution are not tabulated: they are evaluated
 by `../mms_fsi/derive/generated/mmsFsiExact.H` (Appendix C of the paper).
