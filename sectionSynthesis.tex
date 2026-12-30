@@ -190,7 +190,7 @@ Published values should be quoted with their source and reference category, and 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 The Hessenthaler flap shows why verification and validation are kept apart: refinement moves the computed tip from below the measurement to above it (Section~\ref{sec:hessenthaler}), so the close agreement of any one mesh is partly a cancellation of discretisation error, and a validation statement made on it would credit the model with an accuracy that belongs to the discretisation error.
-Validation requires a verified solution with a stated numerical uncertainty and an experimental uncertainty; here neither is available. \hl{[to check against Hessenthaler et al.~2017a, Table 5: stated error of the measured position]}
+Validation requires a verified solution with a stated numerical uncertainty and an experimental uncertainty; here the numerical uncertainty is not established, and the stated error of the measured position, one voxel, exceeds the differences discussed.
 
 The problems of the suite are incompressible, laminar, Newtonian flows coupled to elastic solids, solved here with a body-fitted ALE fluid, a Lagrangian solid and a sharp interface.
 The problem definitions and references do not depend on that approach: the suite is equally suitable for verifying immersed-boundary and fictitious-domain methods, Eulerian and meshless formulations, and reduced solid models such as beams and plates, provided that the QoIs are evaluated as defined here.
