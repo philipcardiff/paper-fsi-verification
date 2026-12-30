@@ -189,44 +189,44 @@ For FSI2 (Table~\ref{tab:refvals_fsi2}) the definitions are the same, over the l
 \end{table}
 
 \paragraph{Three-dimensional pressure-pulse tube.}
-The QoIs are taken at point A (Fig.~\ref{fig:3dtube_geom}): the first maximum of the radial wall displacement $u_{r,\max}$, the first minimum of the axial wall displacement $u_{z,\min}$, the arrival time $t_\mathrm{arr}$, the first time at which $u_r(A)$ reaches half its first peak, the pressure-front speed $c_p$, the least-squares slope of the arrival of half the inlet pressure on the axis at $z = 1$--$4\,\mathrm{cm}$, evaluated on the probe signal averaged over a centred window of $0.4\,\mathrm{ms}$, and the wall-front speed $c_\mathrm{wall}$, the same slope for the arrival of half the first peak of $u_r$ on the inner wall (Table~\ref{tab:refvals_3dtube}).
-The wall is the St Venant--Kirchhoff continuum of the published calculations. The reference is category D. From L3 to L4 the wall QoIs change by at most $0.11\%$, but $u_{r,\max}$ is not monotone and the L2--L4 observed order of $u_{z,\min}$ ($3.1$) lies far above the formal value, so no extrapolated value is given, and the last change is a scale of the remaining sensitivity, not a bound. An axisymmetric model on the same four levels agrees with the three-dimensional L4 to $0.02\%$; on it $u_{z,\min}$ converges at an observed order of $2.4$ to a Richardson estimate of $-0.08847\,\mathrm{mm}$, from which the three-dimensional L4 differs by $0.05\%$ (\texttt{paper-data/3dtube\_axisymmetric/}). The pressure-front speed $c_p$ is the primary wave-speed QoI; it decreases monotonically with refinement, changes by at most $0.06\%$ when $\Delta t$ is halved on L3 (Hookean wall), and its last change, $0.22\%$, is the scale of its remaining sensitivity (Section~\ref{sec:3dtube}); without the averaging it is $4.633\,\mathrm{m/s}$ on L4 and still falls with refinement ($-0.76\%$ from L3). The wall-front speed $c_\mathrm{wall}$ is a secondary check, insensitive to the time step ($0.004\%$, Hookean wall). A Hookean wall instead changes $u_{r,\max}$ by $+0.42\%$, $u_{z,\min}$ by $+3.35\%$ (shallower), $t_\mathrm{arr}$ by $+0.77\%$, $c_p$ by $-0.51\%$ and $c_\mathrm{wall}$ by $-0.32\%$ (axisymmetric L4), so a code with that law should be compared allowing for these differences.
+The QoIs are taken at point A (Fig.~\ref{fig:3dtube_geom}): the first maximum of the radial wall displacement $u_{r,\max}$, the first minimum of the axial wall displacement $u_{z,\min}$, the arrival time $t_\mathrm{arr}$, the first time at which $u_r(A)$ reaches half its first peak, and the pressure-front speed $c_p$, the least-squares slope of the arrival of half the inlet pressure on the axis at $z = 1$--$4\,\mathrm{cm}$, evaluated on the probe signal averaged over a centred window of $0.4\,\mathrm{ms}$, which filters out a through-thickness resonance of the wall (Table~\ref{tab:refvals_3dtube}).
+The wall is the St Venant--Kirchhoff continuum of the published calculations. The reference is category D. From L3 to L4 the wall QoIs change by at most $0.10\%$, but $u_{r,\max}$ is not monotone and the L2--L4 observed order of $u_{z,\min}$ ($3.2$) lies far above the formal value, so no extrapolated value is given, and the last change is a scale of the remaining sensitivity, not a bound. An axisymmetric model agrees with the three-dimensional L4 to $0.03\%$ on the same level and to $0.04\%$ on one level finer (\texttt{paper-data/3dtube\_final/}). The pressure-front speed $c_p$ decreases monotonically with refinement and changes by at most $0.007\%$ when $\Delta t$ is halved on L2 or L3; it is not extrapolated, as its observed order of $1.1$ does not persist on the axisymmetric sequence (Section~\ref{sec:3dtube}). Without the averaging it is $4.627\,\mathrm{m/s}$ on L4 and changes irregularly with refinement ($-0.81\%$ from L3). A Hookean wall instead changes $u_{r,\max}$ by $+0.42\%$, $u_{z,\min}$ by $+3.34\%$ (shallower), $t_\mathrm{arr}$ by $+0.76\%$ and $c_p$ by $-0.65\%$ (axisymmetric L4), so a code with that law should be compared allowing for these differences.
 
 \begin{table}[htbp]
 	\centering
 	\small
-	\caption{Three-dimensional pressure-pulse tube, St Venant--Kirchhoff wall: point-A QoIs on L4 ($8.192\times10^{6}$ fluid cells, $\Delta t = 3.125\times10^{-6}\,\mathrm{s}$, BDF2) and the change from L3 to L4. $c_p$, the primary wave speed, is evaluated on the axis-pressure signal averaged over $0.4\,\mathrm{ms}$; $c_\mathrm{wall}$ is a secondary check. From Table~\ref{tab:3dtube}.}
+	\caption{Three-dimensional pressure-pulse tube, St Venant--Kirchhoff wall: point-A QoIs on L4 ($8.192\times10^{6}$ fluid cells, $\Delta t = 3.125\times10^{-6}\,\mathrm{s}$, BDF2) and the change from L3 to L4. $c_p$ is evaluated on the axis-pressure signal averaged over $0.4\,\mathrm{ms}$. From Table~\ref{tab:3dtube}.}
 	\label{tab:refvals_3dtube}
 	\begin{tabular}{lrr}
 		\toprule
 		Quantity & L4 & Change L3$\to$L4 \\
 		\midrule
-		$u_{r,\max}$ (mm) & 0.15762 & $+0.07\%$ \\
-		$u_{z,\min}$ (mm) & $-0.08851$ & $0.11\%$ \\
-		$t_\mathrm{arr}$ (ms) & 5.788 & $+0.02\%$ \\
-		$c_p$ (m/s) & 4.658 & $-0.22\%$ \\
-		$c_\mathrm{wall}$ (m/s) & 5.080 & $-0.05\%$ \\
+		$u_{r,\max}$ (mm) & 0.15764 & $+0.07\%$ \\
+		$u_{z,\min}$ (mm) & $-0.08851$ & $0.10\%$ \\
+		$t_\mathrm{arr}$ (ms) & 5.790 & $+0.02\%$ \\
+		$c_p$ (m/s) & 4.659 & $-0.09\%$ \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
 \paragraph{Mok lid-driven cavity.}
 The QoIs are the peak, the trough and the mean of the vertical displacement of the membrane midpoint over $t = 20$--$70\,\mathrm{s}$, for the group-B definition with the openings fixed (Table~\ref{tab:refvals_mok}).
-The reference (category C) is the independent Kratos solution; with the outlets matched it differs from ours on $96^2$ by up to $2.5\%$ (trough), more than the last mesh changes of either code (Section~\ref{sec:mok}).
+The reference (category C) is the independent Kratos solution on $128^2$, whose sequence is not asymptotic; on this mesh it differs from ours by $-1.6\%$ (peak), $+2.4\%$ (trough) and $+0.04\%$ (mean), and the differences decrease with refinement (Section~\ref{sec:mok}).
 
 \begin{table}[htbp]
 	\centering
 	\small
-	\caption{Mok lid-driven cavity: membrane-midpoint statistics (m) of the Kratos reference ($32^2$, $64^2$, $128^2$ at $\Delta t = 0.0125\,\mathrm{s}$; peak: the $128^2$ value, not extrapolated; trough: Richardson value with GCI; mean: provisional Richardson value) and our values on $96^2$ and $128^2$ ($\Delta t = 0.025\,\mathrm{s}$; not extrapolated). From Table~\ref{tab:mok}.}
+	\caption{Mok lid-driven cavity: membrane-midpoint statistics (m) of the Kratos reference ($128^2$, $\Delta t = 0.0125\,\mathrm{s}$), with its change from $64^2$ and its provisional GCI from $32^2$, $64^2$ and $128^2$ (none for the peak, whose changes do not decrease), and our values on $96^2$ and $128^2$ ($\Delta t = 0.025\,\mathrm{s}$). Nothing is extrapolated. From Table~\ref{tab:mok}.}
 	\label{tab:refvals_mok}
 	\begin{tabular}{lrrr}
 		\toprule
 		 & Peak & Trough & Mean \\
 		\midrule
-		Kratos reference & 0.2835 & 0.2055 & 0.2434 \\
-		GCI of the reference & -- & $0.13\%$ & provisional \\
-		solids4foam, $96^2$ & 0.2860 & 0.2035 & 0.2440 \\
-		solids4foam, $128^2$ & 0.2853 & 0.2048 & 0.2443 \\
+		Kratos reference, $128^2$ & 0.2831 & 0.2081 & 0.2449 \\
+		\quad change from $64^2$ & $-0.44\%$ & $-0.37\%$ & $-0.39\%$ \\
+		\quad provisional GCI & -- & $0.40\%$ & $0.83\%$ \\
+		Present, $96^2$ & 0.2884 & 0.2025 & 0.2449 \\
+		Present, $128^2$ & 0.2876 & 0.2032 & 0.2448 \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -238,7 +238,7 @@ For the flexible-bottom cavity the QoIs are the steady vertical displacement $u_
 	\centering
 	\footnotesize
 	\setlength{\tabcolsep}{4pt}
-	\caption{Flexible-bottom cavity, beam in cross-flow, Hessenthaler flap and blob in treacle: finest-level values, extrapolated values with their uncertainty where the rules of Section~\ref{sec:convergence_method} allow them, and the reference category. Cavity: partitioned, Richardson values at the observed order ($1.93$ for $u_y$, $1.86$ for $F_y$) from the three finest levels, with GCI; beam: corrected inflow, conditional Richardson values from L2--L4; Hessenthaler: full interface pressure condition, no extrapolation (three-level mesh sensitivity); blob: provisional Richardson values of $u_x$, steady at the observed order $1.71$ and at $t = 1\,\mathrm{s}$ at $1.80$, with provisional GCIs; steady $u_y$ not extrapolated (observed orders $1.26$ and $1.31$); $\Delta t = 0.01\,\mathrm{s}$ on L1--L3 and $0.005\,\mathrm{s}$ on L4.}
+	\caption{Flexible-bottom cavity, beam in cross-flow, Hessenthaler flap and blob in treacle: finest-level values, extrapolated values with their uncertainty where the rules of Section~\ref{sec:convergence_method} allow them, and the reference category. Cavity: partitioned, Richardson values at the observed order ($1.93$ for $u_y$, $1.86$ for $F_y$) from the three finest levels, with GCI; beam: corrected inflow, conditional Richardson values from L2--L4; Hessenthaler: no extrapolation (mesh sensitivity); blob: provisional Richardson values of $u_x$, steady at the observed order $1.71$ and at $t = 1\,\mathrm{s}$ at $1.80$, with provisional GCIs; steady $u_y$ not extrapolated (observed orders $1.26$ and $1.31$); $\Delta t = 0.01\,\mathrm{s}$ on L1--L3 and $0.005\,\mathrm{s}$ on L4.}
 	\label{tab:refvals_other}
 	\begin{tabular}{llrrrl}
 		\toprule
@@ -248,7 +248,7 @@ For the flexible-bottom cavity the QoIs are the steady vertical displacement $u_
 		 & $F_y$ (N/m) & $-5.256237$ (L4) & $-5.258119$ & GCI $0.045\%$ & \\
 		Beam in cross-flow & $u_x(A)$ ($10^{-5}\,\mathrm{m}$) & 5.880 (L4) & 5.951 & conditional & C \\
 		 & $F_x$ (N) & 1.3191 (L4) & 1.3268 & conditional & \\
-		Hessenthaler flap & $u_y$ (mm) & 16.735 (L3) & -- & -- & D \\
+		Hessenthaler flap & $u_y$ (mm) & 16.731 (L3) & -- & -- & D \\
 		Blob in treacle & $u_x$, steady (m) & 0.1392455 (L4) & 0.139913 & GCI $0.60\%$ (p) & C \\
 		 & $u_y$, steady (m) & $-0.0138423$ (L4) & -- & -- & \\
 		 & $u_x$, $t = 1\,\mathrm{s}$ (m) & 0.0608266 (L4) & 0.0609950 & GCI $0.35\%$ (p) & \\
@@ -258,5 +258,5 @@ For the flexible-bottom cavity the QoIs are the steady vertical displacement $u_
 
 The reference limits of the cavity are those of two independent solutions: SU2--CalculiX, $u_y = -0.240559\,\mathrm{m}$ and $F_y = -5.257784\,\mathrm{N/m}$ (Table~\ref{tab:cavity_refs}); and FEniCSx, $u_y = -0.240544\,\mathrm{m}$ and $F_y = -5.257801\,\mathrm{N/m}$. Ours differ from the first by $0.013\%$ ($u_y$) and $0.006\%$ ($F_y$), and from the second by $0.006\%$ in both.
 The published reference values of the beam in cross-flow are $u_x(A) = 5.95\times10^{-5}\,\mathrm{m}$ and $F_x = 1.33\,\mathrm{N}$~\citep{Richter2012}, computed with the corrected inflow.
-The measured tip deflection of the Hessenthaler flap is $16.41\,\mathrm{mm}$; L3 gives $16.726\,\mathrm{mm}$ with the acceleration-only and $16.724\,\mathrm{mm}$ with the zero-gradient interface pressure condition.
+The measured tip deflection of the Hessenthaler flap is $16.41\,\mathrm{mm}$. The computed value holds for a solid mesh of $12\times8\times65$ cells; halving the solid cell size raises the tip by $0.13$--$0.16\,\mathrm{mm}$ on L2 (Section~\ref{sec:hessenthaler}).
 The independent Kratos solution of the blob in treacle gives, on L5, $u_x = 0.1400699\,\mathrm{m}$ and $u_y = -0.0136773\,\mathrm{m}$ at the steady state and $u_x = 0.0610324\,\mathrm{m}$ at $t = 1\,\mathrm{s}$, and provisional Richardson values of $0.1404819$, $-0.0138962$ and $0.0610772\,\mathrm{m}$ (Section~\ref{sec:blob}).

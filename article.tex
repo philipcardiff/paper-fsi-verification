@@ -218,7 +218,7 @@ In the row of cells next to the interface it converges at about first order, an 
 The ring frequency error at a practical resolution is the phase error of the second-order time integration, the finest Womersley amplitudes lie within $0.12\%$ of the exact solution, and the extrapolated flexible-bottom cavity solution agrees with two independent limits to within $0.013\%$ in the displacement and $0.006\%$ in the force, well inside its own discretisation uncertainty.
 
 \paragraph{The iterative error must be measured, not assumed.}
-A coupling test that accepts a step when either of two residual measures meets the tolerance can accept unconverged steps, and in a quasi-steady case produced a drift larger than the spatial differences under study that a steadiness check did not detect.
+A coupling test that accepts a step when either of two residual measures meets the tolerance can accept unconverged steps: in the Hessenthaler flap it accepted every step after the start-up with a residual reduction far short of the tolerance, which changed the transient tip deflection by up to $1\%$, while its effect on the late state could not be separated from the sensitivity of that state to round-off.
 Requiring every measure to meet the tolerance, with tolerance sweeps at fixed discretisation, controls it.
 
 \paragraph{An open, tiered suite makes rigorous verification routine.}

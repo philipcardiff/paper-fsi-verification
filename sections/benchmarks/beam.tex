@@ -21,7 +21,7 @@ The reference values are published only to three digits, their sequence is not t
 \paragraph{Verification results.}
 $u_x(A)$ and $F_x$ converge monotonically, at observed orders rising from $1.2$--$1.3$ (L1--L3) to $1.4$--$1.5$ (L2--L4), so the asymptotic range is suggested but not demonstrated, and no error bound is given (Table~\ref{tab:beam_seq}, Appendix~\ref{app:beam}).
 L4 lies $1.2\%$ ($u_x(A)$) and $0.8\%$ ($F_x$) below the reference values, and the conditional Richardson values (Table~\ref{tab:refvals_other}) lie within $0.3\%$ of them, inside the stated accuracy of $1\%$.
-\hl{[pending: coupling-tolerance and time-step checks with the reported set-up]}; a fifth level, which would test whether the order stabilises, is estimated at $340$--$930$ node-hours.
+On L1 and L2, coupling tolerances of $10^{-4}$ and $10^{-7}$ and a halved time step change both QoIs by less than $1/60$ of the changes from L3 to L4 (Appendix~\ref{app:beam}); a fifth level, which would test whether the order stabilises, is estimated at $340$--$930$ node-hours.
 
 \paragraph{Key findings.}
 A convergence study compared with reference values can expose an error in a published definition, here confirmed by the author of the benchmark and supported by an independent code.

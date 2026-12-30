@@ -9,47 +9,44 @@ The top $0.125\,\mathrm{m}$ of each side wall is an opening fixed in space: the 
 The membrane, $0.002\,\mathrm{m}$ thick below $y = 0$, is clamped at both ends and traction free underneath ($E_S = 250\,\mathrm{Pa}$, $\nu_S = 0$, $\rho_S = 500\,\mathrm{kg/m^3}$, St Venant--Kirchhoff); fluid and membrane start from rest.
 The QoIs are the peak, trough and mean of the vertical displacement of the membrane midpoint over $t = 20$--$70\,\mathrm{s}$; this is the group-B definition below.
 
-%solids4foam is run on
-The fluid domain is discretised using uniform $n^2$ meshes, $n = 16$, $32$, $64$, $96$ and $128$, with $\Delta t = 0.2$, $0.1$, $0.05$, $0.025$ and $0.025\,\mathrm{s}$ (combined refinement), and a membrane of $n\times8$ high-order solid cells; the fluid mesh is moved by a Laplacian of the displacement with a uniform diffusivity, without non-orthogonal correction (Section~\ref{sec:fluid_mesh_motion}).
-The coupling is IQN-ILS with the all-measure test at $10^{-5}$ and the full interface pressure condition~\eqref{eq:interface_pressure}; the non-final PIMPLE outer correctors are relaxed ($p$ 0.3, $\mathbf{U}$ 0.7), with up to 100 correctors under residual control.
-Without relaxation the outer loop does not converge in some steps, and the inexact fluid response stalls the coupling above the tolerance or, on $128^2$, makes it diverge, and a non-orthogonal correction in the mesh equation, lagged by one coupling iteration, stalls the coupling on $128^2$ (Appendix~\ref{app:lessons}).
+The fluid domain is discretised using uniform $n^2$ meshes, $n = 16$, $32$, $64$, $96$ and $128$, with $\Delta t = 0.2$, $0.1$, $0.05$, $0.025$ and $0.025\,\mathrm{s}$ (combined refinement), and a membrane of $n\times8$ high-order solid cells; the fluid mesh is moved by a Laplacian of the displacement with a diffusivity varying with the inverse square of the distance to the membrane, the inlet and the outlet, without non-orthogonal correction, and slides along the side walls below the openings (Section~\ref{sec:fluid_mesh_motion}).
+The coupling is IQN-ILS with the all-measure test at $10^{-5}$ and the full interface pressure condition~\eqref{eq:interface_pressure}; the non-final PIMPLE outer correctors are relaxed ($p$ 0.3, $\mathbf{U}$ 0.7), with up to 200 correctors until the initial residuals fall below $10^{-5}$ ($p$) and $10^{-7}$ ($\mathbf{U}$).
+Residual tolerances ten times larger change the QoIs on $64^2$ by less than $10^{-7}\,\mathrm{m}$, but on $128^2$ they leave the fluid response too inexact for the coupling to converge (Appendix~\ref{app:lessons}).
 
 \paragraph{Reference solution.}
 The published midpoint histories fall into two inconsistent groups (Fig.~\ref{fig:mok_refs}a).
 In group A (Mok, Wall, Gerbeau and Vidrascu) the openings are defined through the mesh, so the problem is mesh dependent (peaks $0.177$--$0.215\,\mathrm{m}$); group B (Vald\'es~\citep{Valdes2007}, Tiba et al.~\citep{Tiba2026}) fixes the openings, and its two peaks differ by $2.7\%$.
 None provides a convergence demonstration.
-The Kratos tutorial example~\citep{KratosLDC}, nominally group B, fixes only the horizontal mesh displacement of the side walls, so its openings slide up with the mesh and shrink by about $15\%$; its peak lies $9$--$11\%$ below the group-B solutions on every mesh.
+The Kratos tutorial example~\citep{KratosLDC}, nominally group B, fixes only the horizontal mesh displacement of the side walls, so its openings slide up with the mesh and shrink by about $15\%$; fixing them raises its peak by about $10\%$ on every mesh.
 
-The reference is an independent group-B solution computed with Kratos Multiphysics~10.3~\citep{Dadvand2010} with the openings fixed (stabilised P1/P1 fluid, Q1 total Lagrangian solid, MVQN coupling; Appendix~\ref{app:independent}; \texttt{paper-data/kratos\_mok\_lid\_driven\_cavity/}).
-Its time-step, coupling, solver and through-thickness errors are each at most about $0.1\%$, and the fluid mesh dominates.
-On $32^2$, $64^2$ and $128^2$ at $\Delta t = 0.0125\,\mathrm{s}$ the trough converges at order $1.91$ (GCI $0.13\%$) and the mean at $1.35$ (provisional); the peak, at order $0.39$, is not extrapolated, and its $128^2$ value changed by $-0.37\%$ in the last refinement (values in Table~\ref{tab:mok}).
-The outlets differ: the natural $p = 0$ condition of Kratos differs from ours by the viscous traction $\nu\,\hat{\bb{n}}\cdot(\bb{\nabla}\bb{v}_F)^T$.
-Constraining the Kratos outlet to a zero normal gradient of $u_y$ raises the peak, trough and mean by $0.39\%$, $1.35\%$ and $0.81\%$ on $96^2$, almost independently of the mesh \hl{[pending: Kratos zero-gradient-outlet runs in paper-data]}.
-With the outlets matched, the $96^2$ differences from solids4foam are $-0.32\%$, $+2.5\%$ and $+0.89\%$, larger than the last mesh changes of either code; hence, this reference is categorised as C.
+The reference is an independent group-B solution computed with Kratos Multiphysics~10.3~\citep{Dadvand2010}, with the openings fixed and a zero normal gradient of both velocity components at the outlet, as in ours (stabilised P1/P1 fluid, Q1 total Lagrangian solid, MVQN coupling; Appendix~\ref{app:independent}; \texttt{paper-data/kratos\_mok\_lid\_driven\_cavity/}).
+Its time-step, coupling, solver and through-thickness errors, measured with the natural outlet condition of Kratos, are each at most about $0.1\%$, so the fluid mesh dominates.
+On $16^2$, $32^2$, $64^2$ and $128^2$ at $\Delta t = 0.0125\,\mathrm{s}$ the trough and mean decrease monotonically, but the order observed on the three finer meshes, $1.10$ and $0.67$, is well below that on the three coarser ones, $1.97$ and $1.38$, and the changes of the peak do not decrease ($-0.38\%$ and $-0.44\%$ in the last two refinements).
+The sequence is therefore not asymptotic and is not extrapolated: the $128^2$ values serve as the reference, with last changes of $-0.44\%$ (peak), $-0.37\%$ (trough) and $-0.39\%$ (mean) and provisional GCIs of $0.40\%$ (trough) and $0.83\%$ (mean); hence, this reference is categorised as C.
 
 \paragraph{Verification results.}
 
 \begin{table}[htbp]
 	\centering
 	\small
-	\setlength{\tabcolsep}{5pt}
-	\caption{Mok lid-driven cavity: membrane-midpoint statistics (m) over $t = 20$--$70\,\mathrm{s}$ for solids4foam and Kratos (openings fixed). $^\dagger$~solids4foam $\Delta t = 0.025\,\mathrm{s}$, Kratos $0.0125\,\mathrm{s}$. $^z$~Kratos with a zero-gradient outlet. Kratos reference: trough Richardson value, mean provisional, peak the $128^2$ value (not extrapolated). Source: \texttt{paper-data/mok\_final/} and \texttt{paper-data/kratos\_mok\_lid\_driven\_cavity/}.}
+	\setlength{\tabcolsep}{3.5pt}
+	\caption{Mok lid-driven cavity: membrane-midpoint statistics (m) over $t = 20$--$70\,\mathrm{s}$ of the present and the Kratos solutions, and the difference of Kratos relative to ours. $\Delta t$ is that of the present solution; Kratos uses $0.025\,\mathrm{s}$ on $96^2$ and $0.0125\,\mathrm{s}$ on the other meshes. Source: \texttt{paper-data/mok\_valid\_mesh/} and \texttt{paper-data/kratos\_mok\_lid\_driven\_cavity/}.}
 	\label{tab:mok}
-	\begin{tabular}{lrrrrrr}
+	\begin{tabular}{lrrrrrrrrr}
 		\toprule
-		& \multicolumn{3}{c}{solids4foam} & \multicolumn{3}{c}{Kratos (openings fixed)} \\
-		\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-		Mesh ($\Delta t$) & Peak & Trough & Mean & Peak & Trough & Mean \\
+		& \multicolumn{3}{c}{Present} & \multicolumn{3}{c}{Kratos} & \multicolumn{3}{c}{Difference (\%)} \\
+		\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+		Mesh ($\Delta t$) & Peak & Trough & Mean & Peak & Trough & Mean & Peak & Trough & Mean \\
 		\midrule
-		$16^2$ (0.2\,s) & 0.2932 & 0.1941 & 0.2422 & 0.2875 & 0.2052 & 0.2458 \\
-		$32^2$ (0.1\,s) & 0.2886 & 0.1982 & 0.2422 & 0.2882 & 0.2078 & 0.2473 \\
-		$64^2$ (0.05\,s) & 0.2868 & 0.2018 & 0.2435 & 0.2850 & 0.2063 & 0.2449 \\
-		$96^2$ (0.025\,s) & 0.2860 & 0.2035 & 0.2440 & 0.2839 & 0.2059 & 0.2442 \\
-		$96^2$ (0.025\,s)$^z$ & & & & 0.2851 & 0.2087 & 0.2462 \\
-		$128^2$$^\dagger$ & 0.2853 & 0.2048 & 0.2443 & 0.2835 & 0.2057 & 0.2439 \\
+		$16^2$ (0.2\,s) & 0.2962 & 0.1927 & 0.2429 & 0.2846 & 0.2170 & 0.2515 & $-3.93$ & $+12.62$ & $+3.52$ \\
+		$32^2$ (0.1\,s) & 0.2925 & 0.1977 & 0.2440 & 0.2855 & 0.2105 & 0.2474 & $-2.42$ & $+6.47$ & $+1.40$ \\
+		$64^2$ (0.05\,s) & 0.2897 & 0.2013 & 0.2448 & 0.2844 & 0.2089 & 0.2459 & $-1.83$ & $+3.77$ & $+0.45$ \\
+		$96^2$ (0.025\,s) & 0.2884 & 0.2025 & 0.2449 & 0.2837 & 0.2084 & 0.2453 & $-1.63$ & $+2.88$ & $+0.18$ \\
+		$128^2$ (0.025\,s) & 0.2876 & 0.2032 & 0.2448 & 0.2831 & 0.2081 & 0.2449 & $-1.55$ & $+2.42$ & $+0.04$ \\
 		\midrule
-		Kratos reference & & & & 0.2835 & 0.2055 & 0.2434 \\
-		Published group B & & & & 0.2695--0.2769 & 0.1967 & 0.2321--0.2466 \\
+		\multicolumn{10}{l}{Published, group B:} \\
+		Vald\'es~\citep{Valdes2007} & 0.2695 & 0.1967 & 0.2321 & & & & & & \\
+		Tiba et al.~\citep{Tiba2026} & 0.2769 & -- & 0.2466 & & & & & & \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -57,28 +54,27 @@ With the outlets matched, the $96^2$ differences from solids4foam are $-0.32\%$,
 \begin{figure}[htbp]
 	\centering
 	% Source: paper-data/figure_scripts/mok_figure.py on the published curves
-	% (tutorial verification/reference), paper-data/mok_final/ and
+	% (tutorial verification/reference), paper-data/mok_valid_mesh/ and
 	% paper-data/kratos_mok_lid_driven_cavity/.
 	\includegraphics{figures/verification/mokLidDrivenCavity_study}
-	\caption{Mok lid-driven cavity. (a) Membrane-midpoint histories over the last four lid periods: published group-A curves (Mok, Gerbeau and Vidrascu), Kassiotis et al., the Kratos tutorial example (moving openings), the group-B curve of Vald\'es, and the group-B solutions of Kratos (openings fixed) and solids4foam on $96^2$. (b) Peak, mean and trough under combined refinement ($n^2$ cells; $\Delta t = 0.2$--$0.025\,\mathrm{s}$ for $n = 16$--$128$): solids4foam (Table~\ref{tab:mok}; $\Delta t = 0.025\,\mathrm{s}$ also on $128^2$); Kratos with the openings fixed (green, dashed; $128^2$ at $\Delta t = 0.0125\,\mathrm{s}$); the published group-B range (shaded). Five published curves are exact extractions of the PDF vector paths; the Kratos example curve is raster-digitised (about $0.5\%$ of the peak). Source: \texttt{paper-data/mok\_final/}.}
+	\caption{Mok lid-driven cavity. (a) Membrane-midpoint histories over the last four lid periods: published group-A curves (Mok, Gerbeau and Vidrascu), Kassiotis et al., the Kratos tutorial example (moving openings), the group-B curve of Vald\'es, and the present and Kratos group-B solutions on $96^2$. (b) Peak, mean and trough on $n^2$ cells, $n = 16$--$128$: present and Kratos solutions (Table~\ref{tab:mok}, with the time steps); the published group-B range (shaded). Five published curves are exact extractions of the PDF vector paths; the Kratos example curve is raster-digitised (about $0.5\%$ of the peak).}
 	\label{fig:mok_refs}
 \end{figure}
 
 Neither code is in the asymptotic range (Table~\ref{tab:mok}).
-The solids4foam peak changes by $-1.60\%$, $-0.63\%$, $-0.27\%$ and $-0.26\%$ and the trough by $+1.43\%$, $+1.26\%$, $+0.61\%$ and $+0.43\%$ (relative to the $96^2$ peak); the changes are monotone but slow: the orders observed on $32^2$, $64^2$ and $128^2$ (ratio 2 in $h$ and $\Delta t$) are $0.24$, $0.29$ and $0.54$ for the peak, trough and mean, so no limit is extrapolated, and Kratos shows the same slow convergence of the peak.
-A time-step study on $64^2$ changes the response by at most $0.17\%$ of the peak, so the mesh dominates; the full interface pressure condition changes the QoIs by at most $0.16\%$ ($16^2$ trough), decreasing with the mesh.
-The all-measure test is met in every step, with at most 11, 10, 9 and 19 coupling iterations per step on $16^2$--$96^2$; on $128^2$ at most 72, with 29 steps of 20 or more, near the same lid phase in most periods; no fluid solve reaches the limit of 100 outer correctors (at most 68).
-Tighter coupling and solver tolerances on $128^2$ change the QoIs by at most $7\times10^{-6}\,\mathrm{m}$, IQN-ILS and Aitken relaxation agree to the coupling tolerance, and the standard and high-order solids to $0.04\%$.
-These sensitivities (time step, interface pressure condition, tolerances, coupling algorithm, solid model) were measured with an earlier set-up, in which the mesh equation was solved for the motion velocity; that set-up changes the QoIs by at most $0.5\%$ ($128^2$ trough).
+Our peak changes by $-1.28\%$, $-0.99\%$, $-0.46\%$ and $-0.27\%$ and the trough by $+1.75\%$, $+1.23\%$, $+0.44\%$ and $+0.22\%$ (relative to the $96^2$ peak); the changes are monotone but slow: the orders observed on $32^2$, $64^2$ and $128^2$ (ratio 2 in $h$ and $\Delta t$) are $0.44$ and $0.90$, so no limit is extrapolated. The mean changes by at most $0.03\%$ of the peak from $64^2$ on.
+On $64^2$, doubling and halving the time step change the QoIs by at most $0.19\%$ and $0.05\%$ of the peak, so the mesh dominates.
+The all-measure test is met in every step, with at most 12 coupling iterations, and no fluid solve reaches the limit of outer correctors (at most 85).
+Tolerances ten times tighter on $128^2$ change the QoIs by less than $10^{-6}\,\mathrm{m}$; on $64^2$ IQN-ILS and Aitken relaxation agree to $3\times10^{-7}\,\mathrm{m}$, and the standard and high-order solids to $0.05\%$ of the peak.
+The fluid mesh is valid at every time step on every mesh; on $64^2$ two other valid mesh motions, one with fixed side walls, change the peak by at most $0.16\%$ and the trough and mean by at most $0.06\%$.
 
-Against Kratos the trough difference shrinks with refinement ($+5.7\%$ on $16^2$, $+1.2\%$ on $96^2$ and $+0.48\%$ on $128^2$), the mean difference from $32^2$ on ($-0.15\%$ on $128^2$), and the peak difference stays below $1\%$ from $32^2$ on ($-0.63\%$ on $128^2$).
-These differences are of the size of the outlet effect, which does not close them; the finest solutions of both codes lie above both published group-B peaks (the Kratos $128^2$ peak by $2.4\%$ and $5.2\%$, ours by $3.0\%$ and $5.9\%$) and the trough (the Kratos reference by $4.5\%$, ours by $4.1\%$); only the mean lies within the published range.
+The differences between the two codes shrink with refinement in every QoI (Table~\ref{tab:mok}): from $32^2$ to $128^2$ that in the peak falls from $-2.4\%$ to $-1.6\%$, in the trough from $+6.5\%$ to $+2.4\%$ and in the mean from $+1.4\%$ to $+0.04\%$.
+The troughs approach each other from opposite sides, whereas both peaks decrease; part of the difference on the coarser meshes is temporal, as the time steps differ there.
+In the peak and trough the remaining differences exceed the last mesh change of either code, as expected of two sequences that are not asymptotic.
+The published values are far less certain: they come without a convergence study, and the finest solutions of both codes lie above both group-B peaks (Kratos by $2.3\%$ and $5.1\%$, ours by $3.9\%$ and $6.7\%$) and the group-B trough (by $5.8\%$ and $3.3\%$); only the mean lies within the published range.
 Reference and finest-level values are collected in Table~\ref{tab:refvals_mok}.
-On $96^2$ and $128^2$ the wall faces at the lower corners of the openings, where the sliding wall passes the fixed corner, degrade from about $t = 15\,\mathrm{s}$: on $128^2$ two of them are inverted at every written time from then on, and on $96^2$ one is highly skewed; a check every $0.25\,\mathrm{s}$ with the zero-gradient interface pressure condition shows such faces inverting near the lid peaks on both meshes. All cell volumes stay positive, and the effect of these faces on the QoIs was not measured, so the $96^2$ and $128^2$ values, and the orders that use them, carry this unquantified effect.
 
 \paragraph{Key findings.}
 A long-established benchmark can be ill defined, and a published reference implementation can solve a different problem from the one it is cited for: the Kratos tutorial example moves the openings that define group B.
-With the openings fixed, two independent codes converge towards each other to within about $1\%$, and both place the peak and trough above every published group-B value, which appear to be under-resolved single-mesh results.
-An outlet condition that differs only by a viscous traction changes the trough by more than a per cent, as much as the remaining code-to-code differences.
-%Where the coupling appears not to converge, the fluid outer loop and the mesh-motion equation should be checked before the coupling algorithm.
+With consistent boundary conditions, two independent codes approach each other under refinement, to $1.6\%$ in the peak, $2.4\%$ in the trough and $0.04\%$ in the mean on the finest mesh, and both place the peak and trough above every published group-B value.
 When the FSI coupling fails to converge, insufficient convergence of the fluid and mesh-motion equations should be investigated as a potential cause.
