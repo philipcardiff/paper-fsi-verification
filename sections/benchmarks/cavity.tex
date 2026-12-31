@@ -16,7 +16,7 @@ The inflow is parabolic with a mean of $1\,\mathrm{m/s}$ (peak $1.5\,\mathrm{m/s
 The plate is St Venant--Kirchhoff ($E_S = 500\,\mathrm{Pa}$, $\nu_S = 0.4$, $\rho_S = 1000\,\mathrm{kg/m^3}$) in plane strain.
 The QoIs are the steady vertical displacement $u_y$ of point A, at mid-span on the top (wetted) surface of the plate as in~\citet{Tukovic2018} (the mid-thickness value differs by $0.5\%$), and the steady vertical force $F_y$ on the plate per metre depth.
 
-Four uniformly refined levels, L1--L4 ($\Delta x = 0.1$ to $0.0125\,\mathrm{m}$), are computed with Aitken relaxation, the all-measure coupling test at $10^{-5}$, the full interface pressure condition~\eqref{eq:interface_pressure} and a pseudo-time step halved with the mesh spacing ($\Delta t = 0.5$ to $0.0625\,\mathrm{s}$).
+Four uniformly refined levels, L1--L4 ($\Delta x = 0.1$ to $0.0125\,\mathrm{m}$), are computed with Aitken relaxation, the all-measure coupling test at $10^{-5}$, the full interface pressure condition~\eqref{eq:interface_pressure} and backward Euler pseudo-time steps halved with the mesh spacing ($\Delta t = 0.5$ to $0.0625\,\mathrm{s}$).
 The continuity face flux is interpolated with skew correction, and the deformed area of the plate's traction boundary is evaluated at the face.
 
 \paragraph{Reference solution.}
@@ -46,7 +46,7 @@ Our extrapolated limits differ from those of SU2--CalculiX by $0.013\%$ in $u_y$
 		\toprule
 		Solution & Role & $u_y$ (m) & Order & $F_y$ (N/m) & Order \\
 		\midrule
-		solids4foam, partitioned & -- & $-0.240529$ & 1.93 & $-5.258119$ & 1.86 \\
+		Present, partitioned & -- & $-0.240529$ & 1.93 & $-5.258119$ & 1.86 \\
 		SU2--CalculiX, partitioned & reference & $-0.240559$ & 1.14 & $-5.257784$ & 3.07 \\
 		FEniCSx, monolithic & reference & $-0.240544$ & 1.28 & $-5.257801$ & 2.18 \\
 		\bottomrule

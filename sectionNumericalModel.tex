@@ -1,60 +1,43 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Numerical methods}\label{sec:numerical_methods}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Every result in Sections 4-6 was produced with the partitioned procedures
-% described here (solids4foam fluidSolidInterface: fixedRelaxation, Aitken,
-% IQNILS; Robin condition elasticWallPressure). Coupling test checked against
-% fluidSolidInterface.C (development 0fcb7307c, lines 2256-2346) and the
-% *CouplingInterface.C handling of allowUnconvergedCoupling.
-% The longer version of this section (per-case scheme lists, Algorithm 1,
-% case-by-case interface pressure conditions, boundary non-orthogonality
-% discussion) is in archive/numerical_methods_detail.tex.
-
 All results in this paper were obtained with the partitioned fluid--solid interaction framework of the open-source toolbox solids4foam~\citep{Cardiff2025}, which builds on the OpenFOAM finite volume library~\citep{Weller1998} and follows the partitioned approach of \citet{Tukovic2018}.
 The fluid and the solid are discretised on separate cell-centred finite volume meshes and solved by separate field solvers, which exchange interface displacements and tractions within each time step.
 The methods are established; this section states what is needed to interpret the errors studied in Sections~\ref{sec:verification_methodology}--\ref{sec:synthesis}.
-The configuration of every reported result (OpenFOAM v2412 or v2512 with PETSc,
-solids4foam commit, compiler and optimisation level, interface pressure
-condition, coupling test, tolerances and iteration limits) is given in
-Table~\ref{tab:provenance} (Appendix~\ref{app:provenance});
-%the compiler belongs to the configuration, since the same source compiled at \texttt{-O2} and \texttt{-O3} can give executables that behave differently (Appendix~\ref{app:lessons}).
-the compiler optimisation level is included because different
-levels can expose latent implementation errors
-(Appendix~\ref{app:lessons}).
+The numerical settings of every case are given in Tables~\ref{tab:settings_fluid} and~\ref{tab:settings_solid}, and the code version, compiler and optimisation level of every result in Table~\ref{tab:provenance} (Appendix~\ref{app:provenance}); the optimisation level is recorded because different levels can expose latent implementation errors (Appendix~\ref{app:lessons}).
 
 %%--------------------------------------------------------------------------------------------------------------------%%
 \subsection{Fluid}\label{sec:fluid_solver}
 %%--------------------------------------------------------------------------------------------------------------------%%
 
-The incompressible Navier--Stokes equations in ALE form (Section~\ref{sec:fluid_governing_eqn}) are solved by a segregated, pressure-based procedure (\texttt{pimpleFluid}, adapted from OpenFOAM's \texttt{pimpleFoam}) with collocated variables, Rhie--Chow-type momentum interpolation of the face fluxes~\citep{Rhie1983} and PIMPLE pressure--velocity coupling (PISO pressure correctors within outer correctors).
+The incompressible Navier--Stokes equations in ALE form (Section~\ref{sec:fluid_governing_eqn}) are solved by a segregated, pressure-based procedure with collocated variables, Rhie--Chow-type momentum interpolation of the face fluxes~\citep{Rhie1983} and PIMPLE pressure--velocity coupling (PISO pressure correctors within outer correctors).
 The spatial operators are second order: midpoint quadrature, linear
 interpolation, least-squares or Gauss gradients, and Laplacian fluxes with
 deferred non-orthogonal correction~\citep{Jasak1996}.
-%Convection is interpolated centrally for the ring, the Womersley tube, the manufactured solution and the collapsible channel, with a central/linear-upwind blend for the Hessenthaler flap, and with linear-upwind interpolation otherwise (gradient-limited only for the Mok cavity, the beam in cross-flow and the diagnostic uniform Turek--Hron families).
-Convective fluxes are discretised using central, linear-upwind, or
-blended central/linear-upwind interpolation, with gradient limiting
-where required; the choice of scheme is benchmark-dependent.
+Convective fluxes are discretised using central, linear-upwind or blended central/linear-upwind interpolation, with unlimited gradients.
 The face flux is the interpolated cell velocity plus a term proportional to the difference between the interpolated and the face pressure gradients, which suppresses pressure oscillations~\citep{Rhie1983}.
 The coefficient of this term contains the inverse of the momentum diagonal, so without further treatment the spatial scheme would change with the time step and the smoothing would vanish as $\Delta t \to 0$.
 A time-derivative correction, which gives the face flux its own time history, removes this dependence~\citep{Cubero2007, Bartholomew2018}; in the solver used here the correction is limited where it is not small compared with the flux, so a weak dependence on the time step remains (Section~\ref{sec:mms_fsi}).
-Time is discretised with the second-order backward difference formula (BDF2), except in the BDF1 comparison of Section~\ref{sec:3dtube}; steady problems are advanced in pseudo-time.
-The convective flux is the flux relative to the mesh, and the mesh flux is formed from the volumes swept by each face with the BDF2 weights, so that the discrete space-conservation law~\eqref{eqn:gcl} holds.
+Time is discretised in the fluid and the solid with the second-order backward difference formula (BDF2), except in the BDF1 comparison of Section~\ref{sec:3dtube}; steady problems are advanced in pseudo-time, the flexible-bottom cavity with backward Euler steps.
+The convective flux is the flux relative to the mesh, and the mesh flux is formed from the volumes swept by each face with the weights of the time scheme, so that the discrete space-conservation law~\eqref{eqn:gcl} holds.
 On the interface the fluid velocity equals the wall velocity, and the traction passed to the solid is the sum of the pressure and viscous face tractions.
 
 \paragraph{Mesh motion.}\label{sec:fluid_mesh_motion}
-The interior fluid mesh is moved once per coupling iteration by a Laplacian equation~\citep{Tukovic2018}, with a diffusivity varying with the inverse square of the distance to the interface (for FSI1, to the flag and the cylinder; for the Mok cavity, to the membrane, the inlet and the outlet), in all cases except the Turek--Hron FSI2 and FSI3 Gmsh sequences.
-The equation is solved for the cell displacement in the manufactured solution and the Mok cavity and for the cell motion velocity in the others; the Mok cavity uses no non-orthogonal correction in the mesh equation, which the motion solver would lag by one coupling iteration.
-For the FSI2 and FSI3 sequences, the mesh is a quasi-static linear elastic pseudo-solid, with a stiffness varying with the inverse distance to the flag and the cylinder, for the total displacement from the initial mesh, solved by Newton--Krylov iterations, so the mesh depends only on the current interface position and not on its history; on these unstructured meshes the Laplacian folds cells at the full FSI3 amplitude (Appendix~\ref{app:lessons}).
+The interior fluid mesh is moved once per coupling iteration by a Laplacian equation~\citep{Tukovic2018}, whose diffusivity falls with the square of the distance to the interface (Table~\ref{tab:settings_fluid}).
+Two problems need a different treatment.
+In the Mok cavity the diffusivity also depends on the distances to the inlet and the outlet, which keeps the mesh valid next to the openings, and the equation has no non-orthogonal correction, which would lag by one coupling iteration and can stall the coupling (Appendix~\ref{app:lessons}).
+For Turek--Hron FSI2 and FSI3 the mesh is a quasi-static linear elastic pseudo-solid for the total displacement from the initial mesh: on these unstructured meshes the Laplacian folds cells at the full FSI3 amplitude, and the pseudo-solid mesh depends only on the current interface position, not on its history.
 
 %%--------------------------------------------------------------------------------------------------------------------%%
 \subsection{Solid}\label{sec:solid_solver}
 %%--------------------------------------------------------------------------------------------------------------------%%
 
-The solid (Section~\ref{sec:solid_model}) is discretised by a cell-centred finite volume method for the total displacement~\citep{Jasak2000, Cardiff2021}, small-strain for the linear-elastic walls (ring, Womersley tube) and total Lagrangian otherwise, with BDF2 in time and a Newton--Krylov solve through PETSc SNES~\citep{PETSc, Cardiff2026}.
+The solid (Section~\ref{sec:solid_model}) is discretised by a cell-centred finite volume method for the total displacement~\citep{Jasak2000, Cardiff2021}, small-strain for the linear-elastic walls (ring, Womersley tube) and total Lagrangian otherwise, and is solved by Newton--Krylov iterations~\citep{PETSc, Cardiff2026}, except in the flexible-bottom cavity and the blob in treacle, where it is solved by segregated iterations~\citep{Jasak2000}.
 The \emph{standard} spatial variant uses a linear least-squares reconstruction of the displacement and a compact-stencil (Rhie--Chow-type) momentum stabilisation scaled by a user factor~\citep{Cardiff2026}; it is formally second order, but the stabilisation stiffens thin, bending-dominated structures on coarse meshes (Section~\ref{sec:fsi1}).
 The \emph{high-order} variant reconstructs the displacement with a cubic moving-least-squares fit on an extended stencil and integrates the face fluxes by quadrature of the reconstructed stress~\citep{Batistic2026}.
 The coupled scheme remains formally second order with either variant; the high-order variant reduces the error constant for thin structures (static Turek--Hron flap with 6 cells through the thickness: $0.17\%$ from the converged tip deflection, against $21.6\%$).
-The total Lagrangian solids take the deformed area of a traction boundary, $J|\bb{F}^{-T}\bb{N}|$, from the adjacent cell, an $O(h)$ error; the optional face evaluation that removes it is used for the manufactured solution, the flexible-bottom cavity, the blob in treacle, the 3-D pressure-pulse tube, the beam in cross-flow and Turek--Hron FSI3 (Appendix~\ref{app:lessons}).
+On a traction boundary of a total Lagrangian solid, the deformed area $J|\bb{F}^{-T}\bb{N}|$ is evaluated at the boundary face, from the surface gradient of the displacement in the standard variant and at the quadrature points in the high-order variant, so that the applied load is second-order accurate (Appendix~\ref{app:lessons}).
+The exception is the Hessenthaler flap, where it is taken from the adjacent cell; in a static calculation with the loads of L1 this changes the tip deflection by $0.04\%$ (\texttt{paper-data/hessenthaler\_final/}).
 
 %%--------------------------------------------------------------------------------------------------------------------%%
 \subsection{Interface transfer}\label{sec:interface_transfer}
@@ -86,19 +69,8 @@ where $\bb{a}^\Gamma$ is the acceleration of the wall; the viscous term is evalu
 Three forms appear in this paper: a zero normal gradient, which omits every term; the acceleration-only form, $\hat{\bb{n}}_F\cdot\bb{\nabla} p_F = -\hat{\bb{n}}_F\cdot\bb{a}^\Gamma$; and the full form~\eqref{eq:interface_pressure}.
 Each omitted term leaves an $O(h)$ pressure error in the row of cells next to the interface (Appendix~\ref{app:lessons}); at a steady state the acceleration vanishes, and the zero gradient then omits only the viscous and body-force terms.
 With the full form the predicted interface face flux uses the same gradient as the pressure equation, so the converged interface flux equals the mesh flux.
-The reported solutions use the full form (Tables~\ref{tab:provenance} and~\ref{tab:provenance2}); the acceleration-only form, used in some checks, changes the transient cases tested by at most $0.22\%$ (FSI3 L1, the 3-D pressure-pulse tube and the collapsible channel) and the L3 tip of the Hessenthaler flap by $0.05\%$, and a zero gradient changes the tip displacement of the beam in cross-flow by $1.4\%$ and $1.2\%$ on L1 and L2.
+The reported solutions use the full form (Table~\ref{tab:provenance}); the acceleration-only form, used in some checks, changes the transient cases tested by at most $0.22\%$ (FSI3 L1, the 3-D pressure-pulse tube and the collapsible channel) and the L3 tip of the Hessenthaler flap by $0.05\%$, and a zero gradient changes the tip displacement of the beam in cross-flow by $1.4\%$ and $1.2\%$ on L1 and L2.
 
-%In an enclosed fluid domain no boundary prescribes the pressure, and the pressure equation with a prescribed gradient on every wall is solvable only if its source and boundary fluxes are compatible.
-%In the continuum, condition~\eqref{eq:interface_pressure} is compatible by construction: for $\bb{\nabla}\cdot\bb{v}_F = 0$, $\bb{\nabla}\cdot\bb{a} = \mathrm{tr}[(\bb{\nabla}\bb{v}_F)^2]$, so that
-%\begin{equation}
-%% 	\oint_{\Gamma} \hat{\bb{n}}_F\cdot\bb{a}^\Gamma\,\mathrm{d}S = \int_{\Omega_F}\mathrm{tr}\big[(\bb{\nabla}\bb{v}_F)^2\big]\,\mathrm{d}V ,
-%% 	\label{eq:enclosed_compatibility}
-%% \end{equation}
-%% the integral of the pressure source of the momentum equation.
-%% Incompressibility makes the net normal velocity and $\partial\bb{v}_F/\partial t$ vanish on the closed boundary, but not the net normal acceleration: \eqref{eq:enclosed_compatibility} is non-zero in general, though of second order in the amplitude and zero for a rigidly translating enclosure.
-%% Discretely, the flux implied by the prescribed gradient is added to the predicted wall flux only after the global net-flux correction of the predicted flux, and is removed again by the pressure equation, so it cancels from the discrete compatibility condition whatever its net value; the condition then reduces to zero net flux of the wall motion, i.e.\ conservation of the enclosed volume, and the prescribed gradient is not altered.
-%% Removing instead the mean of the prescribed gradient, which changes the condition, left a wall-pressure error that did not decrease with refinement in a uniformly accelerating closed box; the ring results of Table~\ref{tab:ring} were computed with that variant; the flux treatment changes their frequencies by at most $2.4\times10^{-7}$ (Section~\ref{sec:ring}) and, on a coarse mesh, the interface displacement history by at most $2.7\times10^{-6}$ of its peak (Appendix~\ref{app:lessons}).
-%% The Robin condition makes the pressure equation non-singular, so Robin--Neumann coupling has no such compatibility condition.
 For enclosed fluid domains, the pressure boundary condition must
 satisfy the global compatibility condition of the pressure Poisson
 equation. Equation~\ref{eq:interface_pressure} satisfies this condition at the continuum
@@ -125,9 +97,9 @@ Two normalised measures are formed with the Euclidean norm over the interface po
 	\label{eq:coupling_residuals}
 \end{equation}
 where the maximum in $r_1$ is over the coupling iterations $k$ of the current step and $\|\bb{d}^\Gamma\|_{\max}$ is the largest norm of the \emph{total} interface displacement reached so far in the run.
-The \emph{either-measure test}, the solids4foam default, accepts a step when $\min(r_1, r_2)$ is at most the coupling tolerance $\epsilon$; the \emph{all-measure test} (\texttt{requireAllResidualMeasures}) accepts it only when $\max(r_1, r_2) \le \epsilon$.
+The \emph{either-measure test} accepts a step when $\min(r_1, r_2)$ is at most the coupling tolerance $\epsilon$; the \emph{all-measure test} accepts it only when $\max(r_1, r_2) \le \epsilon$.
 The either-measure test does not bound the reduction of the residual within a step: in slowly varying phases with a large total displacement, $r_2$ can be small after a single relaxed iteration (Section~\ref{sec:iterative_errors}).
-An optional absolute tolerance $\epsilon_\mathrm{abs}$ (\texttt{outerCorrAbsoluteTolerance}) additionally accepts a step when the largest point mismatch, $\max_i|\bb{r}_i|$, is below $\epsilon_\mathrm{abs}$; it relaxes either test, and it is used only where the solution becomes steady, so that $r_1$ cannot fall below $\epsilon$ (Tables~\ref{tab:provenance} and~\ref{tab:provenance2}).
+An optional absolute tolerance $\epsilon_\mathrm{abs}$ additionally accepts a step when the largest point mismatch, $\max_i|\bb{r}_i|$, is below $\epsilon_\mathrm{abs}$; it relaxes either test, and is used where $r_1$ cannot fall below $\epsilon$, namely where the solution becomes steady and in the Aitken calculations of the manufactured solution with the smallest time step (Table~\ref{tab:settings_solid}).
 Robin--Neumann iterations also require the change of interface pressure and the interface leakage flux to fall below their own tolerances.
-A step that does not meet the test within the iteration limit stops the run, unless \texttt{allowUnconvergedCoupling} is set, in which case the last iterate is accepted with a warning; this option is set for the Turek--Hron FSI2 and FSI3 sequences, the beam in cross-flow and the Hessenthaler flap, and the steps that reached the limit are reported with each case.
-The interface residual does not measure the convergence of the field solvers within a coupling iteration: the fluid uses either a fixed number of outer correctors (FSI2, FSI3) or residual control of its outer loop, and the solid Newton solve its own tolerance, as listed in Table~\ref{tab:provenance}.
+A step that does not meet the test within the iteration limit stops the run, except in the cases marked in Table~\ref{tab:settings_solid}, where the last iterate is accepted; the number of such steps is given in Table~\ref{tab:provenance}.
+The interface residual does not measure the convergence of the field solvers within a coupling iteration: the fluid uses either a fixed number of outer correctors (one or three) or residual control of its outer loop, and the solid solver has its own tolerance (Tables~\ref{tab:settings_fluid} and~\ref{tab:settings_solid}).

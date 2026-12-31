@@ -1,0 +1,12 @@
+JobID             State ExitCode    Elapsed CPUTimeRAW        NodeList 
+------------ ---------- -------- ---------- ---------- --------------- 
+1496556       COMPLETED      0:0   11:50:02    1022448         sonic90 
+1496557       COMPLETED      0:0   17:48:55    1539240         sonic81 
+run exit=0 Tue 29 Dec 12:26:07 GMT 2026
+rigid fluid solves 5000 outer mean 4.05 max 12 distribution {4: 4809, 5: 153, 6: 21, 7: 8, 8: 4, 9: 3, 10: 1, 12: 1}
+coupled fluid solves 127425 outer mean 5.93 max 11 distribution {2: 10530, 3: 252, 4: 14469, 5: 22431, 6: 34945, 7: 25128, 8: 5522, 9: 8135, 10: 5163, 11: 850}
+not converged within limit: 0 | patterns {'FOAM Warning': 1, 'did not converge': 1} | PETSc {'CONVERGED_FNORM_ABS': 52567, 'CONVERGED_RTOL': 549202, 'CONVERGED_FNORM_RELATIVE': 67062, 'CONVERGED_SNORM_RELATIVE': 175221} | max Co coupled 4.39403666817 | ExecutionTime = 63760.98 s  ClockTime = 64133 s
+run exit=0 Tue 29 Dec 06:22:14 GMT 2026
+rigid fluid solves 10000 outer mean 3.59 max 10 distribution {3: 4738, 4: 4682, 5: 558, 6: 18, 7: 1, 8: 2, 10: 1}
+coupled fluid solves 101683 outer mean 4.17 max 10 distribution {2: 20804, 3: 893, 4: 39846, 5: 20682, 6: 18809, 7: 641, 8: 3, 9: 1, 10: 4}
+not converged within limit: 0 | patterns {} | PETSc {'CONVERGED_FNORM_ABS': 10000, 'CONVERGED_RTOL': 470247, 'CONVERGED_FNORM_RELATIVE': 58893, 'CONVERGED_SNORM_RELATIVE': 165473} | max Co coupled 4.31618968792 | ExecutionTime = 42258.18 s  ClockTime = 42600 s

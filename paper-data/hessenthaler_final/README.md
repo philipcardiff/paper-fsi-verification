@@ -25,3 +25,7 @@ window mean as the first. The 6x4x33 mesh is nested in the other two in two dire
 
 The solutions with the acceleration-only and zero-gradient pressure conditions are in
 `../hessenthaler_rF/` and `../hessenthaler_fullp/`; they use another mesh-motion diffusivity.
+
+`traction_area_check.csv`: static calculation of the flap alone, with the interface traction and
+pressure of L1 at t = 45 s held fixed, and the deformed area of the traction boundary taken from
+the adjacent cell (as in the runs) or evaluated at the boundary face: -0.0066 mm (-0.04%).

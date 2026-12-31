@@ -1,0 +1,9 @@
+Pseudo-time step halved to 0.0125 s, change of the final value (%)
+1x t = 30 s ux +0.0564 uy +0.0008 drag +0.0084 lift -0.0070
+2x t = 30 s ux +0.0076 uy +0.0021 drag +0.0015 lift +0.0003
+Robin-Neumann against IQN-ILS, 1x, relative difference
+ux   means over last 0.5 s 5.2e-07, largest at one time 1.5e-04
+uy   means over last 0.5 s 2.2e-07, largest at one time 1.8e-06
+drag means over last 0.5 s 7.2e-08, largest at one time 2.3e-05
+lift means over last 0.5 s 7.7e-08, largest at one time 1.3e-03
+Robin steps 1000 with a criterion not met 33 largest pressure residual 7.3e-05 mean iterations 11.7

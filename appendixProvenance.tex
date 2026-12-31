@@ -1,75 +1,116 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Configuration, provenance and cost of the results}
+\section{Numerical settings, provenance and cost of the results}
 \label{app:provenance}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Built from revision_plan.md sections 3 and 4 (coupling and provenance
-% audits, 8 Dec 2026) and the previous tab:provenance / tab:cost /
-% tab:driver_properties (full text in archive/provenance_detail.tex).
 % Machine-readable versions: archive/provenance.csv, archive/cost.csv,
-% archive/driver_properties.csv. Update the \hl entries after the reruns.
+% archive/driver_properties.csv.
 
 \newcolumntype{J}[1]{>{\raggedright\arraybackslash}p{#1}}%
-Tables~\ref{tab:provenance} and~\ref{tab:provenance2} give the configuration of every reported result and classify it (Cl.) as
+\paragraph{Numerical settings.}
+Tables~\ref{tab:settings_fluid} and~\ref{tab:settings_solid} give the settings of the reported calculations of each case (Section~\ref{sec:numerical_methods}); a variation studied in a case section changes only the setting named there.
+In all cases the diffusive fluxes use linear interpolation with non-orthogonal correction, no gradient is limited, the interface pressure condition is the full form~\eqref{eq:interface_pressure}, and the coupling test is the all-measure test.
+Residual control of the fluid outer loop refers to the initial residuals of the pressure $p$ and the velocity $\mathbf{U}$, and the Newton tolerances are relative unless marked as absolute.
+
+\begin{sidewaystable}[p]
+	\scriptsize
+	\setlength{\tabcolsep}{3pt}
+	\renewcommand{\arraystretch}{1.1}
+	\caption{Numerical settings of the fluid and of the fluid mesh. LS: least squares. Time: scheme of the fluid and the solid; (pseudo): pseudo-time. Mesh motion: equation, and coefficient as a function of the distance $d$ to the interface unless stated, evaluated at the first cell. Outer loop: maximum number of outer correctors and tolerance of the residual control. Correctors: pressure / non-orthogonal correctors per outer corrector. Linear: absolute tolerance of the linear solvers.}
+	\label{tab:settings_fluid}
+	\begin{tabular}{@{}J{2.6cm}J{2.2cm}J{1.4cm}J{2.1cm}J{5.2cm}J{4.2cm}J{1.4cm}J{2.6cm}@{}}
+		\toprule
+		Case & Convection & Gradient & Time & Mesh motion & Outer loop & Correctors & Linear \\
+		\midrule
+		Ring & linear & LS & BDF2 & velocity Laplacian, $d^{-2}$ & $\le50$; $p$, $\mathbf{U}$ $10^{-7}$ & 3 / 1 & $10^{-10}$ \\
+		Womersley tube & linear & LS & BDF2 & velocity Laplacian, $d^{-2}$ & $\le50$; $p$ $10^{-8}$ & 3 / 0 & $p$ $10^{-12}$, $\mathbf{U}$ $10^{-13}$ \\
+		Manufactured FSI & linear & Gauss & BDF2 & displacement Laplacian, $d^{-2}$ & $\le100$; $p$, $\mathbf{U}$ $10^{-5}$ & 2 / 1 & $10^{-12}$ \\
+		Collapsible channel & linear & Gauss & BDF2 & velocity Laplacian, $d^{-2}$ & 1, no control & 3 / 1 & $10^{-8}$ \\
+		Turek--Hron FSI1 & linear-upwind & LS & BDF2 (pseudo) & velocity Laplacian, $d^{-2}$, $d$ to flag and cylinder & 3, no control & 3 / 1 & $10^{-9}$ \\
+		Turek--Hron FSI2, FSI3 & linear-upwind & LS & BDF2 & linear elastic pseudo-solid, stiffness $d^{-1}$$^{\,a}$, $d$ to flag and cylinder & 3, no control & 3 / 1 & $10^{-9}$ \\
+		Flexible-bottom cavity & linear-upwind & LS & BDF1 (pseudo) & velocity Laplacian, $d^{-2}$$^{\,a}$ & 1, no control & 3 / 1 & $10^{-6}$ (L4: $10^{-8}$) \\
+		Mok cavity & linear-upwind & LS & BDF2 & displacement Laplacian, $d^{-2}$, $d$ to membrane, inlet and outlet; no non-orthogonal correction & $\le200$, relaxed ($p$ 0.3, $\mathbf{U}$ 0.7); $p$ $10^{-5}$, $\mathbf{U}$ $10^{-7}$ & 3 / 1 & $10^{-9}$ \\
+		Beam in cross-flow & linear-upwind & LS & BDF2 (pseudo) & velocity Laplacian, $d^{-2}$ & $\le50$; $p$, $\mathbf{U}$ $10^{-6}$ & 3 / 1 & $10^{-10}$ \\
+		Blob in treacle & linear-upwind & LS & BDF2 & velocity Laplacian, $d^{-2}$$^{\,a}$ & $\le20$, relaxed ($\mathbf{U}$ 0.9)$^{\,b}$; $p$, $\mathbf{U}$ $10^{-9}$ & 3 / 1 & $10^{-10}$ \\
+		3-D tube & linear-upwind & LS & BDF2 & velocity Laplacian, $d^{-2}$ & $\le20$; $\mathbf{U}$ $10^{-5}$ (wedge: $\le50$; $p$ $10^{-8}$) & 3 / 1 & $10^{-3}$, relative \\
+		Hessenthaler flap & linear 75\%, linear-upwind 25\% & LS & BDF2 & velocity Laplacian, $d^{-2}$ & $\le20$; $p$, $\mathbf{U}$ $10^{-5}$ & 3 / 1 & $p$ $10^{-7}$ or $10^{-2}$ relative, $\mathbf{U}$ $10^{-8}$ \\
+		\bottomrule
+		\multicolumn{8}{@{}l}{$^{a}$ $d$ evaluated at the interface faces, where it vanishes (Appendix~\ref{app:lessons}). \quad $^{b}$ With the consistent (SIMPLEC-type) pressure equation.}
+	\end{tabular}
+\end{sidewaystable}
+
+\begin{sidewaystable}[p]
+	\scriptsize
+	\setlength{\tabcolsep}{3pt}
+	\renewcommand{\arraystretch}{1.1}
+	\caption{Numerical settings of the solid and of the coupling. Traction area: where the deformed area of a traction boundary is evaluated (Section~\ref{sec:solid_solver}). RN: Robin--Neumann, with the tolerances of its pressure ($p$) and flux criteria. $\epsilon$, $\epsilon_\mathrm{abs}$: coupling tolerance and absolute floor. Limit: coupling iterations per step; ``accept'': the last iterate is accepted at the limit. Reuse: earlier steps whose secant information IQN-ILS reuses.}
+	\label{tab:settings_solid}
+	\begin{tabular}{@{}J{2.6cm}J{3.9cm}J{2.0cm}J{2.6cm}J{5.0cm}J{1.7cm}J{1.7cm}J{2.0cm}J{0.9cm}@{}}
+		\toprule
+		Case & Solid (variant; strain) & Traction area & Solid tolerance & Coupling & $\epsilon$ & $\epsilon_\mathrm{abs}$ (m) & Limit & Reuse \\
+		\midrule
+		Ring & high-order (standard for comparison); small & -- & $10^{-8}$ & IQN-ILS; RN ($p$, flux $10^{-5}$) & $10^{-6}$ & -- & 100; 200 (RN) & 5 \\
+		Womersley tube & standard; small & -- & $10^{-8}$ & RN ($p$, flux $10^{-5}$); IQN-ILS & $10^{-6}$ & -- & 200 (RN); 100 & 5 \\
+		Manufactured FSI & standard; finite & face & $10^{-13}$ absolute & Aitken; IQN-ILS; RN ($p$ $10^{-6}$, flux $10^{-5}$) & $10^{-6}$ & --$^{\,a}$ & 1000 & 0 or 5 \\
+		Collapsible channel & high-order; finite & quadrature points & $10^{-9}$ & RN ($p$ $10^{-4}$, flux $5\times10^{-3}$); IQN-ILS & $10^{-4}$; $10^{-5}$ (IQN-ILS) & -- & 200 & 3 \\
+		Turek--Hron FSI1 & high-order; finite & quadrature points & $10^{-6}$ & IQN-ILS; RN ($p$, flux $10^{-5}$) for comparison & $10^{-5}$ & $10^{-10}$ & 30; 300 (RN) & 5 \\
+		Turek--Hron FSI2, FSI3 & standard; finite & face & $10^{-9}$ & IQN-ILS & $10^{-6}$ & -- & 50, accept & 5 \\
+		Flexible-bottom cavity & standard, segregated; finite & face & $10^{-6}$ & Aitken & $10^{-5}$ & $10^{-10}$ & 20 (L4: 40) & -- \\
+		Mok cavity & high-order (standard for comparison); finite & quadrature points & $10^{-10}$ & IQN-ILS; Aitken for comparison & $10^{-5}$ & -- & 100 & 5 \\
+		Beam in cross-flow & standard; finite & face & $10^{-6}$ & IQN-ILS & $10^{-5}$ & $10^{-12}$ & 100, accept & 0 \\
+		Blob in treacle & standard, segregated; finite & face & $10^{-11}$ & IQN-ILS & $10^{-8}$ & $10^{-9}$ & 100 & 0 \\
+		3-D tube & standard; finite & face & $10^{-6}$ & RN ($p$, flux $10^{-5}$); IQN-ILS & $10^{-6}$ & -- & 100 & 2 \\
+		Hessenthaler flap & standard; finite & adjacent cell & $10^{-6}$ & IQN-ILS & $10^{-4}$ & -- & 60, accept & 2 \\
+		\bottomrule
+		\multicolumn{9}{@{}l}{$^{a}$ $10^{-10}$ in the Aitken calculations with $n \ge 64$ at $\Delta t = 6.25\times10^{-4}$.}
+	\end{tabular}
+\end{sidewaystable}
+
+\paragraph{Provenance.}
+Table~\ref{tab:provenance} gives the code version of every reported result and classifies it (Cl.) as
 \emph{F}, the final released configuration, recomputed with the tagged solids4foam release;
 \emph{H}, historical but valid, computed with a build that lacks some corrections that are now on by default, with their effect bounded by the check in the table or argued to be small in the section concerned; or
 \emph{D}, a deliberate diagnostic configuration, reported to demonstrate an error or a sensitivity and not as a reference result.
-The interface pressure condition (Section~\ref{sec:coupling_algorithms}) is a zero gradient (zero), the acceleration-only form (acc.), the full form~\eqref{eq:interface_pressure} (full) or a flux-consistent gradient (flux-cons.).
-The coupling is Robin--Neumann (RN), Dirichlet--Neumann with Aitken or IQN-ILS, or the quasi-monolithic coupling of~\citet{CardiffBatistic2026QM} (QM), with the either-measure (E) or all-measure (A) test, tolerance $\epsilon$ and iteration limit; ``allow'' marks \texttt{allowUnconvergedCoupling}, with the number of steps at the limit.
-The tolerances are the absolute fluid solver tolerance, or the fixed numbers of outer, pressure and non-orthogonal correctors, and the solid Newton tolerance.
-``Fixes absent'' lists the default-on solids4foam changes not in the build: \#671, a continuity-consistent wall-normal velocity derivative; \#760, the boundary non-orthogonal correction; \#777, the viscous term of the full interface pressure condition; \#860, its evaluation at the interface faces (before, the wall-cell operator gave about $0.36$ of the exact term).
-The interface-transfer and aliasing corrections (\#546) are in every build where they are relevant, and the deformed-traction-area correction (\#756) is opt-in and used for the manufactured solution (MMS), the flexible-bottom cavity, the blob in treacle, the 3-D tube, the beam in cross-flow and the FSI2 and FSI3 Gmsh sequences.
-The build \texttt{482fa4623} is an earlier head of solids4foam PR~\#860 and contains every correction listed here, but not the later restriction of the wall-face viscous term to faces on one side of a sharp edge, which \texttt{2134edf0d} adds and which changes $u_x$ of FSI1 by $+0.21\%$ on 4x.
-The derived data of the results computed with these builds are in \texttt{paper-data/full\_pressure\_reruns/} (ring, Womersley tube, flexible-bottom cavity and blob in treacle), \texttt{mms\_fsi/study\_standard/}, \texttt{collapsible\_strict/}, \texttt{fsi1\_final/}, \texttt{hronturek\_fsi2\_gmsh\_v2/}, \texttt{hronturek\_fsi3\_gmsh\_v2/}, \texttt{3dtube\_final/}, \texttt{mok\_valid\_mesh/}, \texttt{beam\_final/}, \texttt{beam\_checks/} and \texttt{hessenthaler\_final/}, and those of the covering checks in \texttt{paper-data/provenance\_checks/}.
-The builds are G11.5 (GCC 11.5 \texttt{-O3}, Linux, UCD Sonic), G11.4 (GCC 11.4 \texttt{-O3}, Linux), G13.3 (GCC 13.3 \texttt{-O2 -fno-tree-vectorize -march=znver2}, MeluXina) and C (Apple Clang \texttt{-O3}, macOS); \#777b is the branch of solids4foam PR~\#777, $^a$ marks a commit that first recorded the values, an upper bound on that of the run, $^\ell$ the local commit \texttt{64896b0a5}, $^m$ the removal of the gradient mean, and $^c$ a fixed number of outer correctors without residual control.
+The interface pressure condition (Section~\ref{sec:coupling_algorithms}) is a zero gradient (zero), the acceleration-only form (acc.) or the full form~\eqref{eq:interface_pressure} (full).
+``Fixes absent'' lists the default-on solids4foam changes not in the build: \#760, the boundary non-orthogonal correction; \#777, the viscous term of the full interface pressure condition; \#860, its evaluation at the interface faces (before, the wall-cell operator gave about $0.36$ of the exact term).
+The interface-transfer and aliasing corrections (\#546) are in every build where they are relevant, and the evaluation of the deformed traction area at the face (\#756) is an option, used as stated in Table~\ref{tab:settings_solid}.
+The build \texttt{482fa4623} contains every correction listed here, but not the restriction of the fits of the wall-face viscous term to one side of a sharp edge, which \texttt{2134edf0d} contains; the restriction changes $u_x$ of FSI1 by $+0.21\%$ on 4x, and together with residual control of the fluid outer correctors it changes the QoIs on L1 by at most $0.06\%$ (FSI3) and $0.022\%$ (FSI2).
+The derived data of these results are in \texttt{paper-data/ring\_added\_mass\_final/}, \texttt{womersley\_final/}, \texttt{mms\_fsi/study\_standard/}, \texttt{collapsible\_strict/}, \texttt{fsi1\_cubic/}, \texttt{fsi1\_checks/}, \texttt{hronturek\_fsi2\_gmsh\_v2/}, \texttt{hronturek\_fsi3\_gmsh\_v2/}, \texttt{hronturek\_l1\_checks/}, \texttt{full\_pressure\_reruns/} (flexible-bottom cavity and blob in treacle), \texttt{3dtube\_final/}, \texttt{mok\_valid\_mesh/}, \texttt{beam\_final/}, \texttt{beam\_checks/} and \texttt{hessenthaler\_final/}, and those of the covering checks in \texttt{provenance\_checks/}.
+The builds are G11.5 (GCC 11.5 \texttt{-O3}, Linux, UCD Sonic), G11.4 (GCC 11.4 \texttt{-O3}, Linux), G13.3 (GCC 13.3 \texttt{-O2 -fno-tree-vectorize -march=znver2}, MeluXina) and C (Apple Clang \texttt{-O3}, macOS), with OpenFOAM v2512 unless stated; $^a$ marks a commit that first recorded the values, an upper bound on that of the run, and $^\ell$ the local commit \texttt{64896b0a5}.
 No result is yet in class F \hl{[rerun pending: regression of the cheap cases on the release tag]}.
 The per-run provenance (commits, compilers, platforms, jobs), the recorded costs and the reproducibility properties of the verification drivers are archived in machine-readable form (\texttt{provenance.csv}, \texttt{cost.csv} and \texttt{driver\_properties.csv} in the archive record).
 For the results whose commit is marked as an upper bound the working tree of the run was not recorded, and no run logs survive for the ring with the zero-gradient interface condition.
 
 \begin{sidewaystable}[p]
 	\scriptsize
-	\setlength{\tabcolsep}{2.5pt}
+	\setlength{\tabcolsep}{3pt}
 	\renewcommand{\arraystretch}{1.0}
-	\caption{Configuration and provenance of the reported results; abbreviations are defined in the text of Appendix~\ref{app:provenance}.}
+	\caption{Provenance of the reported results; abbreviations are defined in the text, and the settings are in Tables~\ref{tab:settings_fluid} and~\ref{tab:settings_solid}. Limit: steps accepted at the iteration limit of the coupling.}
 	\label{tab:provenance}
-	\begin{tabular}{@{}J{2.3cm}J{0.42cm}J{3.05cm}J{1.3cm}J{3.0cm}J{2.25cm}J{6.5cm}@{}}
+	\begin{tabular}{@{}J{3.7cm}J{0.5cm}J{5.6cm}J{1.4cm}J{10.2cm}@{}}
 		\toprule
-		Case / sequence & Cl. & solids4foam commit; OpenFOAM; build & Interface $p$ & Coupling; test; $\epsilon$; limit & Fluid / solid tolerance & Fixes absent; covering check \\
+		Case / sequence & Cl. & solids4foam commit; build & Interface $p$ & Fixes absent; covering check; limit \\
 		\midrule
-		Ring, Table~\ref{tab:ring} & H & \texttt{5456df797}; v2512; G11.5 & full & IQN-ILS, RN; A; $10^{-6}$; 100--200 & outer loop $10^{-7}$ / $10^{-8}$ & none; sweep, Table~\ref{tab:tol_sweeps} \\
-		Ring, zero gradient & D & \texttt{0a3719424}$^a$; v2412; G11.4 & zero & IQN-ILS; E; $10^{-6}$ & -- & shows the $O(h)$ wall-pressure error \\
-		Womersley tube & H & \texttt{5456df797}; v2512; G11.5 & full & RN, IQN-ILS; A; $10^{-6}$; 200 & outer loop $10^{-8}$ (pressure) / $10^{-8}$ & none \\
-		MMS & H & \texttt{dd2c53ae3}; IQN-ILS: \texttt{0f36ec601} (merged in \texttt{6f30e4f5f}); v2512; G11.5 & full & Aitken, IQN-ILS, RN; A; $10^{-6}$; 1000 & $10^{-12}$, outer loop $10^{-5}$ / $10^{-13}$ & none; $10^{-8}$ changes the $n = 64$ errors by $\le0.06\%$ \\
-		MMS, QM & H & \texttt{4071b431e}, \texttt{677865f55}; v2512; C & -- & monolithic Newton; rtol $10^{-10}$ & -- & same-lineage check \\
-		Collapsible channel & H & RN: \texttt{dd2c53ae3}; IQN-ILS: \texttt{0f36ec601} (merged in \texttt{6f30e4f5f}); v2512; G11.5 & full & RN, IQN-ILS; A; $10^{-4}$ (comparison $10^{-5}$); 200 & $10^{-8}$ / $10^{-9}$ & none; all tolerances tightened on L3: $\le0.016\%$ of the peak; acc.\ to full $0.01\%$, zero to full $0.13\%$ (IQN-ILS, coarser mesh) \\
-		FSI1, cubic solid & H & \texttt{2134edf0d}; v2512; G11.5; 8 ranks & full & IQN-ILS; A, $\epsilon_\mathrm{abs}=10^{-10}\,$m; $10^{-5}$; 30 & $10^{-9}$ / rtol $10^{-6}$ & none \\
-		FSI2, Gmsh L1--L3 & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & IQN-ILS; A; $10^{-6}$; 50, allow (L2 7, L3 132) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#860 sharp-edge filter (not tested on FSI2; FSI3 L1 $\le0.06\%$, lift mean $0.17\%$; L2 $\le0.035\%$) \\
-		FSI2, L1 checks & H & \texttt{9e6d1bfb2}; v2512; G11.5 & acc. & IQN-ILS; A; $10^{-6}$, $10^{-7}$; 50, 100, allow ($\Delta t/2$: 1) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#760, \#777 (code and settings of the row above change L1 by $\le0.04\%$) \\
-		FSI3, Gmsh L1--L3 & H & \texttt{482fa4623}; v2512; G11.5 (L3: G13.3); \#756 & full & IQN-ILS; A; $10^{-6}$; 50, allow (0) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#860 sharp-edge filter (L1 $\le0.06\%$, lift mean $0.17\%$; L2 $\le0.035\%$) \\
-		FSI3, L1 checks & H & \texttt{9e6d1bfb2}; v2512; G11.5 & acc. & IQN-ILS (RN check); A; $10^{-6}$; 50, allow (0) & 3/3/1 correctors$^c$ / $10^{-9}$ & \#760 (block mesh $\le0.37\%$), \#777 (L1 $\le0.22\%$; lift mean $0.03\%$ of the lift amplitude) \\
-		FSI3, uniform, block & D & \texttt{d49552f4c}, \texttt{206437983}, \texttt{30d6e22f3} & zero, acc. & IQN-ILS; E; $10^{-5}$; 30 & -- & mesh-motion and mesh-family diagnostics, A/B tests \\
-		\bottomrule
-	\end{tabular}
-\end{sidewaystable}
-
-\begin{sidewaystable}[p]
-	\scriptsize
-	\setlength{\tabcolsep}{2.5pt}
-	\renewcommand{\arraystretch}{1.0}
-	\caption{Configuration and provenance of the reported results, continued from Table~\ref{tab:provenance}.}
-	\label{tab:provenance2}
-	\begin{tabular}{@{}J{2.3cm}J{0.42cm}J{3.05cm}J{1.3cm}J{3.0cm}J{2.25cm}J{6.5cm}@{}}
-		\toprule
-		Case / sequence & Cl. & solids4foam commit; OpenFOAM; build & Interface $p$ & Coupling; test; $\epsilon$; limit & Fluid / solid tolerance & Fixes absent; covering check \\
-		\midrule
-		3-D tube, quarter and axisymmetric & H & \texttt{5456df797}; v2512; G11.5; \#756 & full & RN, IQN-ILS; A; $10^{-6}$; 100 (not reached) & rel.\ $10^{-3}$, mesh motion $10^{-9}$ (absolute) / $10^{-6}$ & none; all tolerances tightened (L1, L2): $\le3\times10^{-6}$; axisymmetric L2, L4, L5: 1, 3 and 1 steps accepted at up to twice a tolerance \\
-		3-D tube, BDF1 comparison & D & \texttt{206437983}; v2512; C, GCC 13.3 \texttt{-O3} & acc. & RN; E; $10^{-6}$; 100 (not reached) & rel.\ $10^{-3}$ / $10^{-6}$ & \#760, \#860; Hookean wall \\
-		Mok cavity & H & \texttt{5456df797}; v2512; G11.5; displacement mesh motion & full & IQN-ILS; A; $10^{-5}$; 100 (max.\ 12) & up to 200 relaxed outer correctors, residual control ($p$ $10^{-5}$, $\mathbf{U}$ $10^{-7}$) / $10^{-10}$ & none; all tolerances tightened ($128^2$): $<10^{-6}\,$m \\
-		Flexible-bottom cavity & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & Aitken; A, $\epsilon_\mathrm{abs}=10^{-10}\,$m; $10^{-5}$; 20 (L4: 40) & $10^{-6}$ (L4: $10^{-8}$) & none \\
-		Blob in treacle & H & \texttt{482fa4623}; v2512; G11.5; \#756 & full & IQN-ILS; A, $\epsilon_\mathrm{abs}=10^{-9}\,$m; $10^{-8}$; -- (max.\ 21) & $10^{-10}$ / $10^{-11}$; 20 outer correctors & none; $10^{-6}$ against $10^{-8}$: $u_y$ $0.35\%$ \\
-		Beam in cross-flow & H & \texttt{5456df797}; v2512; G11.5 & full & IQN-ILS; A, $\epsilon_\mathrm{abs}=10^{-12}\,$m; $10^{-5}$; 100, allow (corrected L4: 1 step) & residual control $10^{-6}$ / $10^{-6}$ & none; $10^{-4}$, $10^{-7}$ (L1, L2): $\le7\times10^{-8}$ \\
-		Hessenthaler flap & H & \texttt{ab0d18ba9} (bit-identical to \texttt{62860e03f}); v2512; G13.3 & full & IQN-ILS; A; $10^{-4}$; 60, allow (L3: 37) & up to 20 outer correctors, residual control ($10^{-5}$) / $10^{-6}$ & none \\
-		Hessenthaler, L2 checks & H & \texttt{62860e03f}; v2512; G11.5 & full & IQN-ILS; A (E: coupling test); $10^{-4}$; 60, allow (solid $6\times4\times33$: 65) & as above & none; repeat of L2: $-0.086\,$mm \\
-		Hessenthaler, other pressure conditions & D & \texttt{206437983}+\#676$^\ell$; v2512; G11.5 & acc., zero & IQN-ILS; A; $10^{-4}$; 60, allow (L3: 2\,044 acc., 441 zero) & as above & \#760, \#777 (L1 tip $+0.005\,$mm) \\
+		Ring, Table~\ref{tab:ring} & H & \texttt{5456df797}; G11.5 & full & none; sweep, Table~\ref{tab:tol_sweeps} \\
+		Ring, zero gradient & D & \texttt{0a3719424}$^a$; v2412; G11.4 & zero & either-measure test; shows the $O(h)$ wall-pressure error \\
+		Womersley tube & H & \texttt{5456df797}; G11.5 & full & none \\
+		MMS & H & \texttt{dd2c53ae3}; IQN-ILS: \texttt{0f36ec601} (merged in \texttt{6f30e4f5f}); G11.5 & full & none; $\epsilon = 10^{-8}$ changes the $n = 64$ errors by $\le0.06\%$ \\
+		MMS, QM & H & \texttt{4071b431e}, \texttt{677865f55}; C & -- & same-lineage check; monolithic Newton solve to a relative tolerance of $10^{-10}$ \\
+		Collapsible channel & H & RN: \texttt{dd2c53ae3}; IQN-ILS: \texttt{0f36ec601} (merged in \texttt{6f30e4f5f}); G11.5 & full & none; all tolerances tightened on L3: $\le0.016\%$ of the peak; acc.\ to full $0.01\%$, zero to full $0.13\%$ (IQN-ILS, coarser mesh) \\
+		FSI1, cubic solid, and checks & H & \texttt{2134edf0d}; G11.5 & full & none; in the RN check 33 of 1\,000 steps were accepted with a stalled pressure residual ($\le7.3\times10^{-5}$) \\
+		FSI2, Gmsh L1--L3 & H & \texttt{482fa4623}; G11.5 & full & one-sided viscous term at sharp edges; with it and residual control (\texttt{5456df797}, $10^{-7}$) L1 changes by $\le0.022\%$; limit: L2 7, L3 132 \\
+		FSI2, L1 checks & H & \texttt{482fa4623}; G11.5 & full & as the row above; limit (100): 2 at $\epsilon = 10^{-7}$ \\
+		FSI3, Gmsh L1--L3 & H & \texttt{482fa4623}; G11.5 (L3: G13.3) & full & one-sided viscous term at sharp edges; with it and residual control (\texttt{5456df797}, $10^{-7}$) L1 changes by $\le0.06\%$; limit: 0 \\
+		FSI3, L1 checks & H & \texttt{482fa4623}; G11.5 & full & as the row above; half step restarted from $t = 4\,\mathrm{s}$; limit (100): 1 at $\epsilon = 10^{-7}$ \\
+		FSI3, RN check on L1 & H & \texttt{9e6d1bfb2}; G11.5 & acc. & \#760 ($\le0.37\%$ on another mesh), \#777 (L1 $\le0.22\%$; lift mean $0.03\%$ of the lift amplitude); limit: 0 \\
+		3-D tube, quarter and axisymmetric & H & \texttt{5456df797}; G11.5 & full & none; all tolerances tightened (L1, L2): $\le3\times10^{-6}$; axisymmetric L2, L4, L5: 1, 3 and 1 steps accepted at up to twice a tolerance \\
+		3-D tube, BDF1 comparison & D & \texttt{206437983}; C, GCC 13.3 \texttt{-O3} & acc. & either-measure test; \#760, \#860; Hookean wall \\
+		Mok cavity & H & \texttt{5456df797}; G11.5 & full & none; all tolerances tightened ($128^2$): $<10^{-6}\,$m \\
+		Flexible-bottom cavity & H & \texttt{482fa4623}; G11.5 & full & none \\
+		Blob in treacle & H & \texttt{482fa4623}; G11.5 & full & none; $\epsilon = 10^{-6}$ against $10^{-8}$: $u_y$ $0.35\%$ \\
+		Beam in cross-flow & H & \texttt{5456df797}; G11.5 & full & none; $\epsilon = 10^{-4}$, $10^{-7}$ (L1, L2): $\le7\times10^{-8}$; limit: corrected L4 1 \\
+		Hessenthaler flap & H & \texttt{ab0d18ba9} (bit-identical to \texttt{62860e03f}); G13.3 & full & none; limit: L3 37 \\
+		Hessenthaler, L2 checks & H & \texttt{62860e03f}; G11.5 & full & none; coupling-test comparison with the either-measure test; repeat of L2: $-0.086\,$mm; limit: solid $6\times4\times33$ 65 \\
+		Hessenthaler, other pressure conditions & D & \texttt{206437983}+\#676$^\ell$; G11.5 & acc., zero & \#760, \#777 (L1 tip $+0.005\,$mm); limit: L3 2\,044 acc., 441 zero \\
 		\bottomrule
 	\end{tabular}
 \end{sidewaystable}
@@ -91,9 +132,9 @@ Table~\ref{tab:cost} summarises the cost of the studies (Section~\ref{sec:cost})
 		Womersley tube & $\le25$\,min serial & $\approx30$\,min on 5 cores \\
 		Manufactured solution & $n = 128$, $\Delta t = 6.25\times10^{-4}$: 50\,min (Aitken), 10\,min (Robin--Neumann) on 4 ranks & $\approx12$ core-hours \\
 		Collapsible channel & 70\,min serial & $\approx2.5$\,h, one case per core \\
-		Turek--Hron FSI1, cubic solid & 4x: 6.7\,h on 8 ranks & $\approx64$ core-hours \\
-		Turek--Hron FSI3 & L3: 139\,h on 48 ranks & $\approx7.8\times10^{3}$ core-hours \\
-		Turek--Hron FSI2 & L3: 221\,h on 46 ranks & $\approx1.2\times10^{4}$ core-hours \\
+		Turek--Hron FSI1, cubic solid & 4x: 6.7\,h on 8 ranks & $\approx64$ core-hours; checks $\approx28$ \\
+		Turek--Hron FSI3 & L3: 139\,h on 48 ranks & $\approx7.8\times10^{3}$ core-hours; checks on L1 $\approx1.1\times10^{3}$ \\
+		Turek--Hron FSI2 & L3: 221\,h on 46 ranks & $\approx1.2\times10^{4}$ core-hours; checks on L1 $\approx1.6\times10^{3}$ \\
 		3-D pressure-pulse tube & L4: 63.4\,h on 46 ranks & $\approx4.1\times10^{3}$ core-hours, with the axisymmetric runs and the checks \\
 		Mok lid-driven cavity & $128^2$: 6.5\,h on 8 ranks & $\approx92$ core-hours; checks $\approx130$ \\
 		Flexible-bottom cavity & L4: 5.5\,h serial & $\approx6$ core-hours \\

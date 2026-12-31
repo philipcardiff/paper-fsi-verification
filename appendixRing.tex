@@ -37,9 +37,9 @@ FEBio therefore reproduces the viscous frequency shift of the reference ($0.001$
 	\end{tabular}
 \end{table}
 
-\paragraph{Comparison with solids4foam.}
-The finite volume fluid meshes do not resolve the Stokes layer ($\delta/h=0.009$--$0.036$), and the solids4foam ratio errors (moderate level, standard solid: $-0.023\%$, $-0.0044\%$ and $-0.0009\%$ on mesh factors 1, 2 and 4) fall with refinement towards the inviscid ratio, not towards the viscous shift ($-0.026\%$).
-The remaining solids4foam amplitude decay falls by factors of $7.1$ and $7.5$ with each halving of the time step, close to the $\Delta t^3$ scaling of the BDF2 dissipation, so it is the decay of the time scheme, and the physical viscous decay is not resolved.
+\paragraph{Comparison with the finite volume solution.}
+The finite volume fluid meshes do not resolve the Stokes layer ($\delta/h=0.009$--$0.036$), and our ratio errors (moderate level, standard solid: $-0.023\%$, $-0.0044\%$ and $-0.0009\%$ on mesh factors 1, 2 and 4) fall with refinement towards the inviscid ratio, not towards the viscous shift ($-0.026\%$).
+The remaining amplitude decay of our solution falls by factors of $7.1$ and $7.5$ with each halving of the time step, close to the $\Delta t^3$ scaling of the BDF2 dissipation, so it is the decay of the time scheme, and the physical viscous decay is not resolved.
 The viscous shift and damping are therefore verified for FEBio only, and the two discretisations agree to $0.1\%$ in the ratio.
 
 \paragraph{SU2--CalculiX: artificial compressibility.}
