@@ -2,12 +2,7 @@
 \section{Lessons for FSI solver developers}
 \label{app:lessons}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Sources: solids4foam_learnings.md (register entries 1-18), Sections 5.1.3,
-% 5.3.1 and 5.3.2, paper-data/r1_audit/ for the coupling-test audit, and
-% revision/interface_pressure_maths.md for the enclosed-domain statement.
-% The full text of the previous version of this appendix (evidence histories,
-% intermediate numbers, the QM-without-treatments table tab:mms_fsi_qm and
-% Fig. fig:mms_fsi) is in archive/lessons_detail.tex.
+% A longer version is in archive/lessons_detail.tex.
 
 \newcolumntype{J}[1]{>{\raggedright\arraybackslash}p{#1}}%
 Tables~\ref{tab:defects}--\ref{tab:lessons_coupling} list the issues that the verification campaign revealed in solids4foam, its set-ups and the benchmark definitions, stated generically with solids4foam as the example.
@@ -44,16 +39,16 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		with both terms orders $1.81$--$1.96$, finest pressure error halved; viscous term alone worse &
 		carry the full normal momentum balance, including the body force \\
 		Wall-normal velocity derivative (FSI3) &
-		displacement and force amplitudes of a block FSI3 mesh change by $1.5$--$3.8\%$ between wall-condition variants &
+		FSI3 displacement and force amplitudes change by $1.5$--$3.8\%$ between wall-condition variants on one mesh &
 		$\partial v_n/\partial n$ in the moving-wall condition inconsistent with continuity &
 		A/B of the wall condition on one mesh and on exact-reference cases &
 		corrected: FSI3 all towards the reference; ring, collapsible $<10^{-3}$, Womersley $\approx10^{-4}$ &
 		give wall conditions their own order tests \\
-		Boundary non-orthogonal correction (MMS, FSI3) &
+		Boundary non-orthogonal correction (MMS) &
 		orders differ between the flat and the tilting-interface MMS variants &
-		boundary delta vector purely normal on non-coupled patches (OpenCFD releases): correction identically zero &
+		boundary delta vector purely normal on non-coupled patches: correction identically zero &
 		tilting-interface MMS; unit test on a skewed patch &
-		viscous wall-traction error that does not vanish under refinement at fixed angle (see below); FSI3 $\le0.37\%$ &
+		viscous wall-traction error that does not vanish under refinement at fixed angle (see below) &
 		unit-test boundary corrections on skewed patches; affects any moving wall, also in pure CFD \\
 		Outlet face flux (MMS) &
 		first-order pressure, error concentrated at the outlet and growing as $\Delta t$ falls &
@@ -64,7 +59,7 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		End flux under a mixed velocity condition (Womersley) &
 		temporal order falling towards one on every mesh &
 		mixed condition treated as fixed velocity: end flux in error by a term $\propto\Delta t\,\partial p/\partial n$ (see below) &
-		fluid-only run on a static mesh; independent of coupling, start-up, \texttt{ddtCorr} and tolerances &
+		fluid-only run on a static mesh; independent of coupling, start-up, the time-derivative correction and tolerances &
 		time errors at 200 steps per period fall by factors of $12$--$27$; an $O(\Delta t\,h)$ remainder is negligible at the steps used &
 		trace a sub-nominal temporal order in a truncated domain to the boundary treatment first \\
 		Time-step dependence of the momentum interpolation (MMS) &
@@ -73,12 +68,6 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		calculations with only this coefficient changed; an unmodified solver; the full correction &
 		mimics an error in the code or in the exact solution; $2$--$3\%$ of the spatial error per halving on $n = 128$ &
 		use an interpolation independent of $\Delta t$ for temporal studies, or verify space at one fixed $\Delta t$ \\
-		Unconverged mesh motion (all cases with a distance-based diffusivity) &
-		mesh solver stops after one iteration at any tolerance; more coupling iterations; IQN-ILS stagnates (MMS) &
-		a diffusivity singular on the interface faces dominates the residual normalisation &
-		log the iterations of the mesh solver; move the interface and return it &
-		the mesh depends on the iteration history; QoIs change by up to $0.16\%$ on coarse meshes and by $\le0.003\%$ on the finest (FSI1) &
-		evaluate the distance at the first cell; check that every linear solver converges \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -90,8 +79,7 @@ The mathematical content that the tables cannot carry follows them; the evidence
 	\renewcommand{\arraystretch}{1.1}
 	\caption{Lessons, part 2: solid, discretisation, mesh and geometry. QM: quasi-monolithic coupling~\citep{CardiffBatistic2026QM}.}
 	\label{tab:lessons_solid}
-	\label{tab:mms_fsi_qm}% stub: the QM-without-treatments table is archived (archive/lessons_detail.tex); see the QM row
-	\begin{tabular}{@{}J{1.75cm}J{2.5cm}J{2.55cm}J{2.45cm}J{2.5cm}J{2.45cm}@{}}
+		\begin{tabular}{@{}J{1.75cm}J{2.5cm}J{2.55cm}J{2.45cm}J{2.5cm}J{2.45cm}@{}}
 		\toprule
 		Lesson (case) & Observed symptom & Underlying cause & Diagnostic test & Consequence for verification & Recommendation \\
 		\midrule
@@ -125,18 +113,18 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		repeat one level at a second $\Delta t$ &
 		with $\Delta t\propto h$, mixed into the mesh convergence &
 		state $\Delta t$ per level for steady studies \\
-		Path-dependent mesh motion (FSI3, uniform family; Mok) &
-		first-order displacements crossing the reference between 2x and 4x; spurious two-level orders $2.6$--$3.8$; Mok: drift of $3\,\mathrm{mm}$ per lid period on $16^2$ &
-		Laplacian of the mesh velocity: mesh drifts from cycle to cycle, levels compared at different elapsed times &
-		isolate components: solid alone, rigid flag (CFD3), fluid with prescribed interface motion; drift of the in-phase force &
-		apparent convergence and agreement were artefacts &
-		mesh motion a function of the current interface position; a two-level agreement is not convergence \\
-		Mesh-family size jumps (FSI3, block family) &
-		apparent order about three on three levels, then a $1$--$2\%$ change on a fourth &
-		neighbour size ratios of $2$--$2.8$ in the wake on every level &
-		audit of neighbour size ratios &
-		misleading observed orders &
-		audit size ratios before a convergence study \\
+		Path-dependent mesh motion (Mok) &
+		fluid mesh drifts by $3\,\mathrm{mm}$ per lid period on $16^2$; the calculations fail after 14--24 periods &
+		Laplacian of the mesh velocity: the mesh depends on the history of the interface motion &
+		compare the mesh at the same phase of successive periods &
+		the discretisation changes from period to period, so periodic statistics are taken on a changing mesh &
+		mesh motion a function of the current interface position \\
+		Unconverged mesh motion (all cases with a distance-based diffusivity) &
+		mesh solver stops after one iteration at any tolerance; more coupling iterations; IQN-ILS stagnates (MMS) &
+		a diffusivity singular on the interface faces dominates the residual normalisation &
+		log the iterations of the mesh solver; move the interface and return it &
+		the mesh depends on the iteration history; QoIs change by up to $0.16\%$ on coarse meshes and by $\le0.003\%$ on the finest (FSI1) &
+		evaluate the distance at the first cell; check that every linear solver converges \\
 		Geometry fidelity (3-D tube, Hessenthaler) &
 		$1\,\mu\mathrm{m}$ interface gap; flap area $2.8\%$ short, local load changed by $5$--$150\%$ &
 		walls defined to too few digits; octree mesher without feature-edge capture &
@@ -163,10 +151,10 @@ The mathematical content that the tables cannot carry follows them; the evidence
 	\centering
 	\scriptsize
 	\setlength{\tabcolsep}{2pt}
-	\renewcommand{\arraystretch}{1.1}
+	\renewcommand{\arraystretch}{0.95}
 	\caption{Lessons, part 3: coupling, transfer, build and benchmark definition.}
 	\label{tab:lessons_coupling}
-	\begin{tabular}{@{}J{1.75cm}J{2.5cm}J{2.55cm}J{2.45cm}J{2.5cm}J{2.45cm}@{}}
+	\begin{tabular}{@{}J{1.75cm}J{2.5cm}J{2.75cm}J{2.35cm}J{2.6cm}J{2.35cm}@{}}
 		\toprule
 		Lesson (case) & Observed symptom & Underlying cause & Diagnostic test & Consequence for verification & Recommendation \\
 		\midrule
@@ -216,7 +204,7 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		published values not reproduced (beam $\times1.8$; cavity $\approx2\%$ with a uniform inflow); FSI3 summary values $18\%$ from the tables &
 		printed inflow inconsistent (Appendix~\ref{app:beam}); unstated depth, inflow profile, monitoring point ($1.2\%$) or source table &
 		convergence study against each stated definition; rerun of the original code &
-		the released code of the cavity's publication reproduces the St Venant--Kirchhoff solution, not the published value &
+		the original code of the cavity's publication reproduces the St Venant--Kirchhoff solution, not the published value &
 		state inflow, depth convention, monitoring points and source table; release the case definition \\
 		Silent set-up failure (collapsible) &
 		one of two nominally identical runs differs by up to $0.99\%$ of the peak &
@@ -231,7 +219,7 @@ The mathematical content that the tables cannot carry follows them; the evidence
 \paragraph{Aliasing in field algebra.}
 In the 3-D pressure-pulse tube the wall viscous force was formed as an inner product of two temporary fields; OpenFOAM's field algebra writes such a product into the storage of a temporary operand while its loops access result and operands through \texttt{\_\_restrict\_\_} pointers, so at \texttt{-O3} one component was formed from already overwritten values, whereas \texttt{-O2} builds were correct.
 The site and about 15 others with the same mechanism were corrected in solids4foam.
-The cause lies in OpenFOAM's field algebra and is reported upstream, with a standalone reproducer using only OpenFOAM on the official v2512 image~\citep{OpenFOAMissue3657}; a change that provides in-place and non-in-place variants of the field functions is under development~\citep{OpenFOAMmr696}.
+The cause lies in OpenFOAM's field algebra and is reported upstream, with a standalone reproducer using only OpenFOAM~\citep{OpenFOAMissue3657}; a change that provides in-place and non-in-place variants of the field functions is under development~\citep{OpenFOAMmr696}.
 
 \paragraph{Enclosed fluid.}
 With a prescribed gradient on every wall, the discrete pressure equation has a solution only if the prescribed wall fluxes are compatible with its source.
@@ -252,6 +240,5 @@ A moving-wall velocity condition whose non-orthogonal correction vanishes leaves
 In the same way, a fixed-gradient boundary pressure $p_b = p_P + g\,\hat{\bb{n}}\cdot\bb{d}$ omits $\bb{k}\cdot\nabla p$, which contributes to the first-order pressure error in the cells next to a tilting interface (Section~\ref{sec:mms_fsi}).
 
 \paragraph{Coupling residual measures.}
-An audit of the solver logs (\texttt{paper-data/r1\_audit/}) found steps accepted by the either-measure test with $r_1$ above the tolerance in every audited benchmark: $21$--$36\%$ of the steps of the ring added-mass problem, almost every step of the uniform Turek--Hron families and of the Robin--Neumann Womersley runs, and, in steady problems, steps with no reduction of the interface mismatch.
-No step of the FSI3 runs with the all-measure test was accepted with $r_1$ above the tolerance.
-At a true steady state the residual is at round-off from the first iteration, so the purely relative $r_1$ cannot fall below the tolerance and every step runs to the iteration limit; the absolute tolerance $\epsilon_\mathrm{abs}$ of Section~\ref{sec:coupling_algorithms} provides the floor, and was used in the FSI1 mesh studies.
+With the either-measure test, steps were accepted with $r_1$ above the tolerance in every benchmark examined (\texttt{paper-data/r1\_audit/}): $21$--$36\%$ of the steps of the ring added-mass problem and, in steady problems, steps with no reduction of the interface mismatch.
+At a true steady state the residual is at round-off from the first iteration, so the purely relative $r_1$ cannot fall below the tolerance and every step runs to the iteration limit; the absolute tolerance $\epsilon_\mathrm{abs}$ of Section~\ref{sec:coupling_algorithms} provides the floor.

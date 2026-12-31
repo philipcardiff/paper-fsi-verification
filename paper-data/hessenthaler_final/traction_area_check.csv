@@ -1,0 +1,4 @@
+calculation,traction_area,tip_uy_mm
+"static solid, L1 interface load at t = 45 s",adjacent cell,16.1897
+"static solid, L1 interface load at t = 45 s",boundary face,16.1831
+"FSI run L1 at t = 45 s",adjacent cell,16.1876

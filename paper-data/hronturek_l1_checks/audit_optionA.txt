@@ -1,0 +1,80 @@
+1496369|A:t3|COMPLETED|0:0|00:00:56|1344|sonic77
+1496374|A:fsi3t|COMPLETED|0:0|00:38:10|54960|sonic81
+1496375|A:fsi2t|COMPLETED|0:0|00:42:38|61392|sonic85
+1496556|A:fsi3L1|COMPLETED|0:0|11:50:02|1022448|sonic90
+1496557|A:fsi2L1|COMPLETED|0:0|17:48:55|1539240|sonic81
+1500617|A:rep2|COMPLETED|0:0|00:16:00|23040|sonic85
+1500618|A:rep3|COMPLETED|0:0|00:32:05|46200|sonic78
+1500619|A:f2tol|COMPLETED|0:0|1-00:05:51|2082024|sonic85
+1500620|A:f2dt|COMPLETED|0:0|1-02:47:50|2315280|sonic78
+1500621|A:f3tol|COMPLETED|0:0|12:48:27|1106568|sonic82
+1500622|A:f3dt|FAILED|1:0|00:48:35|69960|sonic84
+1503476|A:rtest|COMPLETED|0:0|00:09:21|13464|sonic84
+1503482|A:base4|COMPLETED|0:0|05:30:27|475848|sonic90
+1503507|A:npchk|FAILED|1:0|00:00:00|0|sonic39
+1503508|A:npchk|COMPLETED|0:0|00:00:08|8|sonic39
+1503509|A:prep|COMPLETED|0:0|00:00:07|7|sonic39
+1503510|A:f3half|COMPLETED|0:0|09:43:12|839808|sonic88
+1503511|A:f3same|COMPLETED|0:0|04:47:16|413664|sonic79
+== checks/fsi2_L1_dthalf
+rigid fluid solves 10000 outer mean 3.00 max 3 distribution {3: 10000}
+coupled fluid solves 278695 outer mean 3.00 max 3 distribution {3: 278695}
+not converged within limit: 0 | patterns {} | PETSc {'CONVERGED_FNORM_ABS': 113538, 'CONVERGED_RTOL': 1087058, 'CONVERGED_FNORM_RELATIVE': 132606, 'CONVERGED_SNORM_RELATIVE': 391246} | max Co coupled 2.19936985984 | ExecutionTime = 95839.23 s  ClockTime = 96468 s
+0
+run exit=0 Wed 30 Dec 20:35:33 GMT 2026
+== checks/fsi2_L1_tol1e-7
+rigid fluid solves 5000 outer mean 3.00 max 3 distribution {3: 5000}
+coupled fluid solves 254787 outer mean 3.00 max 3 distribution {3: 254787}
+not converged within limit: 0 | patterns {'FOAM Warning': 2, 'did not converge': 2} | PETSc {'CONVERGED_FNORM_ABS': 71494, 'CONVERGED_RTOL': 934381, 'CONVERGED_FNORM_RELATIVE': 67075, 'CONVERGED_SNORM_RELATIVE': 411005} | max Co coupled 4.39724825875 | ExecutionTime = 86060.31 s  ClockTime = 86748 s
+Final residual: 1.50685691591e-07
+Final residual: 2.33731582735e-07
+0
+run exit=0 Wed 30 Dec 17:53:35 GMT 2026
+== checks/fsi3_L1_from4_half
+coupled fluid solves 109107 outer mean 3.00 max 3 distribution {3: 109107}
+not converged within limit: 0 | patterns {} | PETSc {'CONVERGED_RTOL': 443216, 'CONVERGED_SNORM_RELATIVE': 184747, 'CONVERGED_FNORM_RELATIVE': 53667} | max Co coupled 1.62894566195 | ExecutionTime = 34562.32 s  ClockTime = 34955 s
+0
+run exit=0 Thu 31 Dec 04:14:42 GMT 2026
+== checks/fsi3_L1_from4_same
+coupled fluid solves 49199 outer mean 3.00 max 3 distribution {3: 49199}
+not converged within limit: 0 | patterns {} | PETSc {'CONVERGED_RTOL': 225204, 'CONVERGED_SNORM_RELATIVE': 82974, 'CONVERGED_FNORM_RELATIVE': 25524} | max Co coupled 3.25775625371 | ExecutionTime = 17077.68 s  ClockTime = 17207 s
+0
+run exit=0 Thu 31 Dec 00:45:04 GMT 2026
+== repro/fsi3_L1_to4
+rigid fluid solves 10000 outer mean 3.00 max 3 distribution {3: 10000}
+coupled fluid solves 52411 outer mean 3.00 max 3 distribution {3: 52411}
+not converged within limit: 0 | patterns {} | PETSc {'CONVERGED_FNORM_ABS': 10000, 'CONVERGED_RTOL': 238229, 'CONVERGED_FNORM_RELATIVE': 31025, 'CONVERGED_SNORM_RELATIVE': 83797} | max Co coupled 4.31848339815 | ExecutionTime = 19624.12 s  ClockTime = 19823 s
+0
+run exit=0 Wed 30 Dec 17:49:11 GMT 2026
+startFrom       startTime;
+run exit=0 Wed 30 Dec 17:49:11 GMT 2026
+identical 20004 rows ./fluid/forces/0/force.dat
+identical 20004 rows ./fluid/forces/0/moment.dat
+identical 20004 rows ./fluid/forcesPlate/0/moment.dat
+identical 20004 rows ./fluid/forcesPlate/0/force.dat
+identical 20001 rows ./0/solidPointDisplacement_pointDisp.dat
+identical 62412 rows ./fsiResiduals.dat
+4 5 5.52441739381e-07
+old levels rewritten for the half step $SCRATCH/fsi23final/checks/fsi3_L1_from4_half 4 largest relative volume change per half step 4.27e-04
+diff -r $SCRATCH/gmsh_v2_runs/cases/fsi3_L1_np24/system/controlDict $SCRATCH/fsi23final/checks/fsi3_L1_from4_half/system/controlDict
+26c26
+< endTime         6.2;
+---
+> endTime         6.02;
+28c28
+< deltaT          0.0002;
+---
+> deltaT          0.0001;
+32c32
+< writeInterval   1250;
+---
+> writeInterval   2500;
+startFrom       latestTime;
+run exit=0 Thu 31 Dec 04:14:42 GMT 2026
+diff -r $SCRATCH/gmsh_v2_runs/cases/fsi3_L1_np24/system/controlDict $SCRATCH/fsi23final/checks/fsi3_L1_from4_same/system/controlDict
+26c26
+< endTime         6.2;
+---
+> endTime         6.02;
+startFrom       latestTime;
+run exit=0 Thu 31 Dec 00:45:04 GMT 2026

@@ -1,8 +1,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Verification methodology}\label{sec:verification_methodology}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Evidence base: paper-data/benchmark_inventory.md, paper-data/benchmarks.yaml
-% and the verification/ directories of the solids4foam development branch.
 
 Code verification asks whether the discrete equations are solved correctly and whether the discretisation error vanishes at the expected rate; it does not ask whether the governing equations describe a physical system~\citep{Roache1998, Roy2005, Oberkampf2008, Oberkampf2010, ASMEVV20}.
 For a coupled FSI calculation, the difference between a computed quantity $f$ and the exact solution $f_\mathrm{exact}$ of the stated mathematical problem is organised by three dominant sources,
@@ -101,16 +99,14 @@ A non-asymptotic sequence is not extrapolated to a limit: its last change and th
 Neither a conditional nor a provisional indicator is a bound or a confidence interval~\citep{Eca2014}, and where no evidence exists for an error source its contribution is stated as unknown rather than estimated.
 
 \paragraph{Iterative and coupling errors.}
-Coupling and field-solver iterative errors accumulate over the time steps~\citep{Eca2019} and must be small compared with the discretisation error being measured, otherwise a refinement study converges towards a tolerance floor; the direct test is a tolerance sweep at fixed discretisation.
+Coupling and field-solver iterative errors accumulate over the time steps~\citep{Eca2019} and must be small compared with the discretisation error being measured, otherwise a refinement study converges towards a tolerance floor.
 The meaning of a tolerance depends on the convergence test.
-The either-measure test $\min(r_1, r_2)$ of Eq.~\eqref{eq:coupling_residuals}, which can be met by a measure normalised by the \emph{total} interface displacement, does not bound the reduction of the interface residual within a step: in slowly varying phases it can accept steps that are far from converged, and a steadiness or periodicity check on a QoI cannot be relied on to detect the resulting error.
-Verification runs should therefore use the all-measure test $\max(r_1, r_2)$ (Section~\ref{sec:coupling_algorithms}), record the residuals at acceptance and not restart from states computed with a weaker test; the all-measure test alone does not show that the iterative error is negligible, which requires a tolerance sweep.
-The sweep should include the pressure or the interface traction and the smallest time step of the study, since both are more sensitive to the coupling tolerance than the displacement (Section~\ref{sec:iterative_errors}).
-All reported studies use the all-measure test, with an absolute floor where the solution becomes steady (the Hessenthaler flap without a floor); the diagnostic calculations with the either-measure test are marked in Tables~\ref{tab:provenance} and~\ref{tab:provenance2}.
-With the either-measure test, steps were accepted with $r_1$ above the tolerance in every benchmark examined (Appendix~\ref{app:lessons}); the iterative error is therefore estimated from tolerance sweeps with the all-measure test at fixed discretisation (Section~\ref{sec:iterative_errors}), not from the coupling tolerance.
+The commonly used test $\min(r_1, r_2) \le \epsilon$ (Eq.~\eqref{eq:coupling_residuals}) can be met by the measure normalised by the \emph{total} interface displacement alone, and then does not bound the reduction of the interface residual within a step: in slowly varying phases it can accept steps that are far from converged, and a steadiness or periodicity check on a QoI cannot be relied on to detect the resulting error (Appendix~\ref{app:lessons}).
+Every reported result therefore uses the stricter test $\max(r_1, r_2) \le \epsilon$, with an absolute floor where the solution becomes steady and $r_1$ cannot fall further; the only exceptions are the calculations that examine the weaker test (Section~\ref{sec:iterative_errors}) and two diagnostic comparisons (the zero-gradient ring and the BDF1 tube, Table~\ref{tab:provenance}).
+The strict test alone does not show that the iterative error is negligible; this is assessed by tolerance sweeps at fixed discretisation, which should include the pressure or the interface traction and the smallest time step of the study, since both are more sensitive to the coupling tolerance than the displacement (Section~\ref{sec:iterative_errors}).
 
 \paragraph{Code, build and platform.}
-The code under test is the compiled executable, so the solids4foam commit, OpenFOAM release, compiler, optimisation level and platform are recorded with each result (Appendix~\ref{app:provenance}, Table~\ref{tab:provenance}); replication on a second platform and checks of symmetry or decomposition invariance are inexpensive and can expose defects that no refinement study reveals (Appendix~\ref{app:lessons}).
+The code under test is the compiled executable, so the versions of the code and of its libraries, the compiler, the optimisation level and the platform are recorded with each result (Table~\ref{tab:provenance}, Appendix~\ref{app:provenance}); replication on a second platform and checks of symmetry or decomposition invariance are inexpensive and can expose defects that no refinement study reveals (Appendix~\ref{app:lessons}).
 
 \paragraph{Proportionate control of error sources.}
 Verification is not a fixed matrix of studies: for each QoI on which a claim is made, the error sources that materially affect it must be shown to be controlled below the uncertainty relevant to the claim.

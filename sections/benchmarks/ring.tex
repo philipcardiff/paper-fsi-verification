@@ -42,7 +42,7 @@ IQN-ILS and Robin--Neumann both use the full interface pressure condition~\eqref
 \paragraph{Reference solution.}
 The reference is the exact linear eigenvalue of a plane-strain continuum ring loaded by the exact potential-flow added-mass traction, computed by Chebyshev collocation; refining the collocation changes the frequencies by $\approx5\times10^{-8}$, so this reference is categorised as A (values in Table~\ref{tab:refvals_ring}, Appendix~\ref{app:reference_values}).
 Its model-form limits are linear geometry, small amplitude and an inviscid fluid; a linearised viscous solution shifts the wet frequencies by at most $-0.073\%$, so the frequency and the ratio are verified against the inviscid limit.
-Two codes that share no component with solids4foam reproduce the exact response (Appendix~\ref{app:ring_independent}): a partitioned inviscid SU2~\citep{Economon2016,Economon2020}--CalculiX~\citep{Dhondt2004} calculation converges to within $0.02\%$ of the exact ratio, and FEBio~\citep{Maas2012,Ateshian2018,Shim2019}, a monolithic finite element code with a viscous fluid and a resolved Stokes layer, agrees with the exact finite-viscosity ratio to better than $0.010\%$ and with the viscous decay rate to within $3\%$, so it verifies the viscous shift and decay, which the solids4foam meshes do not resolve.
+Two codes that share no component with solids4foam reproduce the exact response (Appendix~\ref{app:ring_independent}): a partitioned inviscid SU2~\citep{Economon2016,Economon2020}--CalculiX~\citep{Dhondt2004} calculation converges to within $0.02\%$ of the exact ratio, and FEBio~\citep{Maas2012,Ateshian2018,Shim2019}, a monolithic finite element code with a viscous fluid and a resolved Stokes layer, agrees with the exact finite-viscosity ratio to better than $0.010\%$ and with the viscous decay rate to within $3\%$, so it verifies the viscous shift and decay, which our meshes do not resolve.
 
 \paragraph{Verification results.}
 \begin{table}[htbp]
@@ -71,13 +71,6 @@ Table~\ref{tab:ring} gives the frequency and ratio errors.
 	\item \emph{Time.} The temporal orders of the frequency are 1.89--1.90 at every level, and Richardson extrapolation in time brings every frequency within $+0.020\%$ of the exact value, so the residual error of $\approx-0.13\%$ at 100 steps per period is the phase error of BDF2.
 	\item \emph{Space.} With the high-order solid the frequency changes by at most $0.03\%$ between meshes, too little to define an order. The wet/dry ratio, in which the common time error cancels, converges at orders 1.86--1.91 to within $-0.004\%$.
 	This ratio is also insensitive to the solid discretisation: the standard second-order solid is $20.7\%$ too stiff in bending on the coarsest mesh and $1.6\%$ on the finest, yet the wet/dry ratios of the two solids agree to $0.003\%$ on the finest mesh.
-%	\item \emph{Viscous layers.} The Stokes layer,
-%$\delta=\sqrt{2\nu_F/\omega}=2.9\times10^{-4}$ to
-%$5.1\times10^{-4}\,\mathrm{m}$, is unresolved at every refinement
-%($\delta/h=0.009$ to $0.036$), and the computed ratios approach the exact
-%inviscid ratio, not the finite-viscosity ratio up to $0.08\%$ below it, whereas
-%FEBio with nodal no-slip on an unresolved mesh gives a ratio error of $-6.2\%$
-%(Appendix~\ref{app:ring_independent}).
     \item \emph{Viscous layers.} The Stokes layer,
 $\delta = \sqrt{2\nu_F/\omega} = 2.9 \times 10^{-4}$
 to $5.1 \times 10^{-4}$~m, is unresolved on all mesh levels

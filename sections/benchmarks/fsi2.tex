@@ -4,10 +4,10 @@
 
 \paragraph{Problem and purpose.}
 FSI2, the Turek--Hron member with the heaviest and most flexible flag (Section~\ref{sec:fsi23}, Fig.~\ref{fig:hronturek_geom}), flaps at large amplitude, which strongly distorts the fluid mesh and tests the coupling and the mesh motion under large self-excited motion.
-The definition, the Gmsh meshes and the numerical settings are those of Section~\ref{sec:fsi23} (the build, as there, predates the sharp-edge filter, whose effect was not tested on FSI2); the fixed fluid correctors have no residual control, so their iterative error is part of the coupling-tolerance check below.
+The definition, the Gmsh meshes and the numerical settings are those of Section~\ref{sec:fsi23}, where the effect of the fixed number of fluid correctors and of the sharp-edge evaluation of the viscous pressure term is given.
 The QoIs are evaluated over the last five full periods before $t = 16\,\mathrm{s}$ ($t \approx 13.19$--$15.78\,\mathrm{s}$ on L3), which begin more than $5\,\mathrm{s}$ after the amplitude saturates.
 The time step is twice that of FSI3 (about 1\,300 to 2\,600 steps per period; Table~\ref{tab:hronturek_fsi2}), since the mean inflow is half and the flag-tip speed similar, and is reduced with the mesh, so the study is scaled.
-Two further runs of L1 to $t = 12\,\mathrm{s}$ measure the iterative and temporal errors, with the earlier build and the acceleration-only pressure condition on the same L1 fluid mesh (Appendix~\ref{app:provenance}): a coupling tolerance of $10^{-7}$ (at most 100 iterations) and a halved time step (\texttt{paper-data/hronturek\_fsi2\_gmsh/sensitivity\_L1/}).
+Two further runs of L1, each with one change, measure the iterative and temporal errors over the same QoI window: a coupling tolerance of $10^{-7}$ (at most 100 iterations) and a halved time step (\texttt{paper-data/hronturek\_l1\_checks/}).
 
 \paragraph{Reference solution.}
 The reference is the detailed Featflow level-4 table~\citep{FeatflowFSI}, which differs from the summary values of~\citet{Turek2006} by up to $5\%$ (Table~\ref{tab:hronturek_ref}; Section~\ref{sec:fsi23}).
@@ -44,9 +44,8 @@ No independent solution of FSI2 has been computed for this study.
 	\label{fig:fsi2_histories}
 \end{figure}
 
-The changes between levels are small (Table~\ref{tab:hronturek_fsi2}, Fig.~\ref{fig:fsi2_histories}; values from the build of Appendix~\ref{app:provenance}): at most $0.68\%$ from L1 to L2 and $0.63\%$ from L2 to L3.
-Only the frequency, the drag mean and the lift amplitude change monotonically with a smaller second change, at observed orders of $6.2$, $1.4$ and $1.4$; the drag amplitude changes by more on the second refinement ($-0.58$ and $-0.63\%$). The $u_x$ mean and amplitude reverse, and the $u_y$ amplitude changes by at most $0.03\%$; these changes are of the size of effects not separated here, the sharp-edge filter and the mesh realisation (Section~\ref{sec:fsi23}).
-%No QoI converges at an order near the formal value, so no Richardson value is given; the three GCIs are provisional indicators, that of the frequency small only because its order is far above two, and the drag mean and the lift amplitude differ from the reference by more than their GCIs ($0.30$ and $0.90\%$). A mesh family that keeps the flag-tip corner cell at about $0.3\,\mathrm{mm}$ on every level gives orders near two for the $u_x$ mean and the drag amplitude; this family, which refines the corner, gives none, and its L3 drag and lift amplitudes lie $0.47\%$ and $0.32\%$ below those of that family (\texttt{paper-data/hronturek\_fsi2\_gmsh/}).
+The changes between levels are small (Table~\ref{tab:hronturek_fsi2}, Fig.~\ref{fig:fsi2_histories}): at most $0.68\%$ from L1 to L2 and $0.63\%$ from L2 to L3.
+Only the frequency, the drag mean and the lift amplitude change monotonically with a smaller second change, at observed orders of $6.2$, $1.4$ and $1.4$; the drag amplitude changes by more on the second refinement ($-0.58$ and $-0.63\%$). The $u_x$ mean and amplitude reverse, and the $u_y$ amplitude changes by at most $0.03\%$; the displacements thus change by only $0.02$--$0.08\%$ per level, whereas the time step, the coupling tolerance, the fluid correctors and the sharp-edge evaluation change them by up to $0.025\%$ on L1, so these changes are not read as spatial trends.
 None of the QoIs exhibits an observed convergence order close to the 
 formal order of two, and Richardson-extrapolated values are therefore 
 not reported. The three GCIs should be regarded as provisional 
@@ -58,17 +57,15 @@ respective GCIs of $0.30\%$ and $0.90\%$.
 After saturation ($t \approx 7.5\,\mathrm{s}$) the per-period amplitudes are modulated slowly, alike on all levels, and the lift amplitude settles only by $t \approx 12\,\mathrm{s}$ (Fig.~\ref{fig:fsi2_histories}g).
 Within the QoI window the per-period lift amplitude of L3 varies by $0.04\%$, and shorter windows inside it change the L3 values by at most $0.014\%$ and the orders by at most $0.07$; a window ending at $t = 12\,\mathrm{s}$ would place the lift amplitude $0.30$--$0.37\%$ below its settled value (\texttt{paper-data/hronturek\_fsi2\_gmsh\_v2/window\_comparison.csv}).
 
-On L1, the tighter coupling tolerance changes every QoI by at most $0.012\%$, under a thirtieth of the L2-to-L3 change of the lift amplitude, the most tolerance-sensitive QoI.
+On L1, the tighter coupling tolerance changes every QoI of Table~\ref{tab:hronturek_fsi2} by at most $0.013\%$ (drag and lift amplitudes): at most a thirtieth of the L2-to-L3 change of the frequency and the forces, and at most a quarter of the much smaller changes of the displacements.
 The halved time step changes the QoIs by at most $0.07\%$, an upper estimate of the temporal part of a level-to-level change, since the time step falls by only $\sqrt{2}$ per level.
-For every QoI but the $u_x$ amplitude this is at most a fifth of its L2-to-L3 change, which is therefore mainly spatial; for the $u_x$ amplitude it is nine tenths, so that change is not a resolved spatial trend.
+For every QoI but the $u_x$ amplitude this is at most a sixth of its L2-to-L3 change, which is therefore not mainly temporal; for the $u_x$ amplitude it is four fifths, so that change is not a resolved spatial trend.
 The coupling iterations per step grow with refinement ($4.4$, $5.7$ and $7.2$ on L1--L3), more than in FSI3; on L3, $0.19\%$ of the steps, almost all near the extremes of the flag motion, reach the limit of 50 iterations and 124 are accepted above the tolerance (at most $4.4\times10^{-5}$); from a moving average of the lift they add about $0.01\%$ to the L3 lift amplitude, a thirtieth of its L2-to-L3 change.
 
 L3 agrees with the Featflow frequency to within its rounding and differs from the other Featflow values by $1.1$--$2.8\%$, each difference having the sign of the Featflow level-3-to-4 change and $0.9$--$1.5$ times its size: the Featflow levels move towards our values.
 
 \paragraph{Key findings.}
 With a category-C reference the evidence is the self-convergence, not the agreement with the table: differences of $1$--$3\%$ from a published level-4 table, in the direction in which that table converges, are consistent with the error of the table rather than of the code under test.
-The lift amplitude is the QoI most sensitive to the analysis window and to the coupling: its slow modulation after saturation means that the window must be stated, must lie in the settled response and must be the same on every level, and steps accepted at the iteration limit must be counted and their bias estimated, here $0.01\%$.
+The lift amplitude is the QoI most sensitive to the analysis window: its slow modulation after saturation means that the window must be stated, must lie in the settled response and must be the same on every level, and steps accepted at the iteration limit must be counted and their bias estimated, here $0.01\%$.
 In a scaled sequence a separate time-step check is needed before a
 level-to-level change is read as spatial convergence.
-% Do not refer to unpresented meshes/analyses
-%Three levels of a family that refines the flag-tip corners give no order near two for any QoI, and the drag amplitude still changes by $0.6\%$ per level, whereas a family that does not refine them suggests orders near two for two QoIs.

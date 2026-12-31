@@ -13,8 +13,9 @@ TurekHron FSI1,8x,,25 h,64,MeluXina,
 TurekHron FSI3,Gmsh L1 t=0-6.2 s,,9.7 h,24,UCD Sonic,
 TurekHron FSI3,Gmsh L2,,25.4 h,32,UCD Sonic,
 TurekHron FSI3,Gmsh L3,,190 h,128,MeluXina,about 16 s per step late in the coupled phase
-TurekHron FSI3,L1 tolerance 1e-7,,12.7 h,24,UCD Sonic,
-TurekHron FSI3,L1 dt halved,,20.8 h,24,UCD Sonic,
+TurekHron FSI3,L1 tolerance 1e-7,,12.8 h,24,UCD Sonic,job 1500621
+TurekHron FSI3,L1 dt halved from t=4 s,,9.7 h,24,UCD Sonic,job 1503510; run at the original step from the same state 4.8 h (job 1503511); L1 repeated to t=4 s 5.5 h (job 1503482)
+TurekHron FSI3,L1 one-sided viscous term and residual control,,11.8 h,24,UCD Sonic,job 1496556
 TurekHron FSI3,L1 Robin-Neumann,,13.6 h,24,UCD Sonic,coupled phase 13.2 h against 9.3 h for IQN-ILS
 TurekHron FSI2,Gmsh L1 to t=16 s,,14.2 h,24,UCD Sonic,job 1240153 Xeon Gold 6542Y
 TurekHron FSI2,Gmsh L2 to t=12 s,,27.9 h,32,UCD Sonic,job 1191708; continued 15.0 h (job 1270235)
@@ -22,8 +23,9 @@ TurekHron FSI2,Gmsh L3 to t=12 s,,91.0 h,48,UCD Sonic,job 1192236; continued 94.
 TurekHron FSI2,Gmsh total,,1.06e4 core-h,,UCD Sonic,L3 about 8.9e3 core-h
 TurekHron FSI2,L2 restart check,,4.9 h,32,UCD Sonic,job 1270234
 TurekHron FSI2,L1 original to t=12 s,,9.3 h,24,UCD Sonic,job 1191707
-TurekHron FSI2,L1 tolerance 1e-7,,14.3 h + 1.0 h,24,UCD Sonic,restart at t=11.5 s
-TurekHron FSI2,L1 dt halved,,17.1 h,24,UCD Sonic,jobs 1240151 1256477 1240152
+TurekHron FSI2,L1 tolerance 1e-7,,24.1 h,24,UCD Sonic,job 1500619
+TurekHron FSI2,L1 dt halved,,26.8 h,24,UCD Sonic,job 1500620
+TurekHron FSI2,L1 one-sided viscous term and residual control,,17.8 h,24,UCD Sonic,job 1496557
 TurekHron FSI2,uniform 1x tolerance study,,1.1-1.2 h,1,,
 TurekHron FSI2,uniform 2x tolerance study,,4.0-4.1 h,7-8,,
 3dTube StVK,L1,,427 s,4,cluster node,

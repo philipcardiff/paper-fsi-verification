@@ -1,0 +1,3 @@
+name,coupled_steps,iter_mean,iter_max,steps_at_limit,accepted_above_tol,res_median,res_max,window_iter_mean
+reported,21000,5.047,20,0,0,5.64e-07,1e-06,4.865
+new,21000,4.842,19,0,0,5.26e-07,1e-06,4.658

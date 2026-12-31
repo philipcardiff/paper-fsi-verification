@@ -1,5 +1,8 @@
 # Turek–Hron FSI3 on the v2 Gmsh family: final L1–L3 sequence
 
+**L1 checks used in the paper** (coupling tolerance, time step, sharp-edge evaluation and fluid
+correctors, with this build and these settings): `../hronturek_l1_checks/`.
+
 Data behind `tab:hronturek_gmsh`, `fig:fsi3_histories` and `tab:refvals_fsi3`. These results replace
 the earlier FSI3 sequence in `../hronturek_fsi3_gmsh/`, which is kept as history (it holds the L1
 coupling-tolerance, time-step and Robin–Neumann checks of the earlier build).
