@@ -1,0 +1,6 @@
+run,delta_t_s,t_s,ux_m,uy_m
+coupling 1e-6 with floor 1e-8 m,0.015625,1,0.058953574,-0.0086919116
+coupling 1e-6 with floor 1e-8 m,0.0078125,1,0.058960459,-0.0086884502
+at most 100 fluid outer correctors,0.015625,1,0.058953557,-0.0086919068
+at most 100 fluid outer correctors,0.0078125,1,0.058960463,-0.0086884398
+half the time step of the mesh study,0.005,3,0.13280802,-0.013271752

@@ -30,22 +30,22 @@ The limits of the two solutions agree to $0.006\%$ in $u_y$ and $0.0003\%$ in $F
 Further solutions (a same-lineage quasi-monolithic solution, ANSYS and the original code of~\citet{Tukovic2018}) are archived with the data.
 
 \paragraph{Verification results.}
-Both QoIs converge monotonically at observed orders near two ($1.89$ and $1.93$ for $u_y$, $2.01$ and $1.86$ for $F_y$), and the Richardson values from the three finest levels (Tables~\ref{tab:cavity_refs} and~\ref{tab:refvals_other}) carry GCIs of $0.35\%$ and $0.045\%$.
-Tightening the coupling, fluid and solid tolerances on L4 changes both QoIs by less than $10^{-5}$ relative.
-The weak dependence of the steady state on the pseudo-time step, through the pressure--velocity coupling, vanishes rapidly under refinement ($0.18\%$, $0.03\%$ and $0.001\%$ in $F_y$ on L1--L3 when $\Delta t$ is reduced to $0.0625\,\mathrm{s}$) and changes the extrapolated values by at most $0.003\%$.
-Our extrapolated limits differ from those of SU2--CalculiX by $0.013\%$ in $u_y$ and $0.006\%$ in $F_y$, and from those of FEniCSx by $0.006\%$ in both (Table~\ref{tab:cavity_refs}); all four differences are smaller than our GCIs of $0.35\%$ and $0.045\%$.
+Both QoIs converge monotonically at observed orders near two ($1.89$ and $1.94$ for $u_y$, $1.96$ and $1.96$ for $F_y$), and the Richardson values from the three finest levels (Tables~\ref{tab:cavity_refs} and~\ref{tab:refvals_other}) carry GCIs of $0.35\%$ and $0.040\%$.
+Tightening the coupling, fluid and solid tolerances by factors of $10^2$--$10^4$ changes both QoIs by at most $5\times10^{-6}$ relative on L1--L3; the tightened steady state was not computed on L4.
+The weak dependence of the steady state on the pseudo-time step, through the pressure--velocity coupling, falls rapidly under refinement ($0.21\%$, $0.014\%$ and $0.005\%$ in $F_y$ on L1--L3 when $\Delta t$ is reduced to $0.0625\,\mathrm{s}$) and changes the extrapolated values by at most $0.003\%$.
+Our extrapolated limits differ from those of SU2--CalculiX by $0.017\%$ in $u_y$ and $0.0005\%$ in $F_y$, and from those of FEniCSx by $0.011\%$ and $0.0002\%$ (Table~\ref{tab:cavity_refs}); all four differences are much smaller than our GCIs, so the agreement in $F_y$ is closer than our uncertainty can support.
 
 \begin{table}[htbp]
 	\centering
 	\small
 	\setlength{\tabcolsep}{4pt}
-	\caption{Flexible-bottom cavity: limits of $u_y$ at point A and of $F_y$, with observed orders on the finest three levels. Sources: \texttt{paper-data/full\_pressure\_reruns/cavity/}, \texttt{paper-data/cavity\_su2\_calculix/}, \texttt{paper-data/fenicsx\_cavityflexiblebottom/}.}
+	\caption{Flexible-bottom cavity: limits of $u_y$ at point A and of $F_y$, with observed orders on the finest three levels. Sources: \texttt{paper-data/cavity\_blob\_final/}, \texttt{paper-data/cavity\_su2\_calculix/}, \texttt{paper-data/fenicsx\_cavityflexiblebottom/}.}
 	\label{tab:cavity_refs}
 	\begin{tabular}{llrrrr}
 		\toprule
 		Solution & Role & $u_y$ (m) & Order & $F_y$ (N/m) & Order \\
 		\midrule
-		Present, partitioned & -- & $-0.240529$ & 1.93 & $-5.258119$ & 1.86 \\
+		Present, partitioned & -- & $-0.240519$ & 1.94 & $-5.257812$ & 1.96 \\
 		SU2--CalculiX, partitioned & reference & $-0.240559$ & 1.14 & $-5.257784$ & 3.07 \\
 		FEniCSx, monolithic & reference & $-0.240544$ & 1.28 & $-5.257801$ & 2.18 \\
 		\bottomrule
@@ -55,5 +55,5 @@ Our extrapolated limits differ from those of SU2--CalculiX by $0.013\%$ in $u_y$
 \paragraph{Key findings.}
 A small GCI from one code does not establish that its limit is correct: with a plain linear interpolation of the continuity flux on the deformed mesh, four levels give a falsely tight force limit, $0.05\%$ from the independent solutions, which only those solutions expose (Appendix~\ref{app:lessons}).
 The integrated force is insensitive to the constitutive law of the plate, whereas the displacement distinguishes laws that differ by a few per cent at these strains.
-The published values of~\citet{Tukovic2018}, scaled from their $0.05\,\mathrm{m}$ depth (as confirmed by its first author), agree with our $F_y$ to $0.02\%$ but have a $4.3\%$ larger displacement; the independent solutions and the original code run on this case\footnote{The foam-extend-4.0 fluid--solid interaction toolkit, \url{https://openfoamwiki.net/images/d/d6/Fsi_40.tar.gz}; build notes, case generator and results in \texttt{paper-data/cavity\_tukovic\_fsi40/}.} agree closely with the present displacement, and the reason for the difference from the published one has not been identified.
+The published values of~\citet{Tukovic2018}, scaled from their $0.05\,\mathrm{m}$ depth (as confirmed by its first author), agree with our $F_y$ to $0.02\%$ but have a $4.4\%$ larger displacement; the independent solutions and the original code run on this case\footnote{The foam-extend-4.0 fluid--solid interaction toolkit, \url{https://openfoamwiki.net/images/d/d6/Fsi_40.tar.gz}; build notes, case generator and results in \texttt{paper-data/cavity\_tukovic\_fsi40/}.} agree closely with the present displacement, and the reason for the difference from the published one has not been identified.
 Agreement in an integrated interface force therefore does not imply agreement in the displacement, and a comparison should report both.

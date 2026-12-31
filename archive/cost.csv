@@ -38,11 +38,13 @@ TurekHron FSI2,uniform 2x tolerance study,,4.0-4.1 h,7-8,,
 3dTube Hookean,L3,,25060 s,32,desktop workstation,about 220 core-h
 mokLidDrivenCavity,16^2-128^2,,197; 1460; 6584; 18703; 23557 s,1; 2; 4; 6; 8,cluster node,92 core-h
 mokLidDrivenCavity,checks,,132 core-h,,cluster node,"tight tolerances on 128^2 85, others 47"
-cavityFlexibleBottom,L1-L4,dt 0.5/0.25/0.125/0.0625 s,22 s; 128 s; 1019 s; 12383 s,1,Mac Studio (shared; upper bounds),13552 s total
+cavityFlexibleBottom,L1-L4,dt 0.5/0.25/0.125/0.0625 s,56 s; 274 s; 846 s; 20501 s,1,UCD Sonic,6.2 core-h with the added level 1 runs of the driver
 beamInCrossFlow,L4,,31.9 h (coupled) + 4.9 h (rigid),46,cluster node,
 beamInCrossFlow,both inflows,,2.1e3 core-h,,cluster node,
 beamInCrossFlow,"checks on L1, L2",,36 core-h,,cluster node,
-blobInTreacle,full study,,40 min,,,
+cavityFlexibleBottom,"checks (tolerances on L1-L3, pseudo-time step)",,3.3 core-h,1,UCD Sonic,
+blobInTreacle,L1-L4,,254 s; 584 s; 2238 s; 9763 s,1; 1; 4; 4,UCD Sonic,13.8 core-h with the time-step study
+blobInTreacle,"checks (coupling, solid tolerances, time step)",,6.5 core-h,1; 4,UCD Sonic,
 Hessenthaler,L3,,35.9 h,128,MeluXina,4.6e3 core-h
 Hessenthaler,L1 + L2,,23.1 node-h,40; 48,MeluXina,
 Hessenthaler,L2 checks,,20.6; 29.2; 45.8; 46.2 h,12,UCD Sonic,1.7e3 core-h

@@ -33,31 +33,6 @@ def order(a, b, c):
     return math.log2((b - a) / (c - b))
 
 
-def extrapolate(f, name, orders, limit, gci):
-    p1, p2 = order(*f[:3]), order(*f[1:])
-    change = (f[3] - f[2]) / (2**p2 - 1)
-    show(f"{name}: order L1-L3", p1, orders[0])
-    show(f"{name}: order L2-L4", p2, orders[1])
-    show(f"{name}: Richardson limit", f[3] + change, limit)
-    show(f"{name}: GCI (%)", 125 * abs(change / f[3]), gci)
-
-
-print("Flexible-bottom cavity (tab:cavity_refs)")
-levels = [next(r for r in table(HERE / f"cavity/final_L{n}.csv") if int(r["level"]) == n) for n in (1, 2, 3, 4)]
-extrapolate([float(r["uy_m"]) for r in levels], "u_y", ("1.89", "1.93"), "-0.240529", "0.35")
-extrapolate([float(r["fy_n"]) for r in levels], "F_y", ("2.01", "1.86"), "-5.258119", "0.045")
-
-print("Blob in treacle (Section sec:blob)")
-mesh = table(HERE / "blob/mesh.csv")
-extrapolate([float(r["dx_steady_m"]) for r in mesh], "steady u_x", ("1.26", "1.71"), "0.1399", "0.60")
-extrapolate([float(r["dx_t1_m"]) for r in mesh], "u_x at 1 s", ("1.39", "1.80"), "0.0610", "0.35")
-uy = [float(r["dy_steady_m"]) for r in mesh]
-show("steady u_y: order L1-L3", order(*uy[:3]), "1.26")
-show("steady u_y: order L2-L4", order(*uy[1:]), "1.31")
-show("steady u_y: last change (%)", 100 * (uy[3] / uy[2] - 1), "1.2")
-ux = [float(r["dx_t1_m"]) for r in table(HERE / "blob/time.csv")]
-show("time order of u_x on L2, first three steps", order(*ux[:3]), "2.15")
-
 print("Ring added-mass problem (tab:provenance)")
 new = {r["name"]: r for r in table(HERE / "ring/ringAddedMass_results.csv")}
 old = {r["name"]: r for r in table(DATA / "ring_added_mass_mwp/ringAddedMass_results.csv")}

@@ -1,0 +1,35 @@
+run,mesh_solves,one_iteration,mean_its,max_its,at_maxIter,largest_final_residual,zero_residual_solves,coupled_steps,mean_coupling,max_coupling,steps_at_limit,floor_accepted,largest_r_accepted_by_tolerance,largest_mismatch_accepted_by_floor_m,solid_reasons,pimple_not_converged,solid_at_max,fatal_or_nan
+cavity_inverseDistance_L1,4548,4548,1.00,1,0,7.01e-17,76,400,4.78,10,0,18,9.94e-06,9.46e-11,Relative residual tolerance met. 6; Step norm relative tolerance met. 2268,0,0,0
+cavity_inverseDistance_L2,8494,8494,1.00,1,0,4.94e-17,156,800,4.41,12,0,113,9.89e-06,9.97e-11,Relative residual tolerance met. 8; Step norm relative tolerance met. 4239,0,0,0
+cavity_inverseDistance_L3,15810,15810,1.00,1,0,5.38e-17,316,1600,4.04,12,0,370,9.98e-06,9.98e-11,Relative residual tolerance met. 11; Step norm relative tolerance met. 7894,0,0,0
+cavity_inverseDistance_L4,28282,28282,1.00,1,0,7.09e-17,636,3200,3.52,11,0,760,1.00e-05,9.98e-11,Relative residual tolerance met. 16; Step norm relative tolerance met. 14125,0,0,0
+cavity_inverseFaceDistance_L1,4472,0,5.71,9,0,1.00e-06,76,400,4.68,11,0,16,9.86e-06,9.71e-11,Relative residual tolerance met. 6; Step norm relative tolerance met. 2230,0,0,0
+cavity_dt0625_L1,23016,0,5.64,11,0,1.00e-06,636,3200,2.70,7,0,232,9.99e-06,1.00e-10,Relative residual tolerance met. 38; Step norm relative tolerance met. 11470,0,0,0
+cavity_inverseFaceDistance_L2,8544,0,5.88,10,0,1.00e-06,156,800,4.44,14,0,117,9.96e-06,1.00e-10,Relative residual tolerance met. 8; Step norm relative tolerance met. 4264,0,0,0
+cavity_dt0625_L2,25746,0,5.87,12,0,1.00e-06,636,3200,3.12,8,0,150,9.97e-06,9.99e-11,Relative residual tolerance met. 28; Step norm relative tolerance met. 12845,0,0,0
+cavity_inverseFaceDistance_L3,16442,14,5.48,15,0,1.00e-06,316,1600,4.24,12,0,324,1.00e-05,9.99e-11,Relative residual tolerance met. 11; Step norm relative tolerance met. 8210,0,0,0
+cavity_dt0625_L3,28576,50,5.54,15,0,1.00e-06,636,3200,3.56,11,0,415,1.00e-05,1.00e-10,Relative residual tolerance met. 22; Step norm relative tolerance met. 14266,0,0,0
+cavity_inverseFaceDistance_L4,25708,0,13.02,27,0,1.00e-08,636,3200,3.12,11,0,729,9.92e-06,9.96e-11,Relative residual tolerance met. 16; Step norm relative tolerance met. 12838,0,0,0
+cavity_tight_L1,8466,0,12.67,18,0,1.00e-10,76,400,9.68,14,0,144,1.00e-07,9.84e-13,Relative residual tolerance met. 2; Step norm relative tolerance met. 4231,0,0,0
+cavity_tight_L2,18326,0,14.41,22,0,1.00e-10,156,800,10.55,19,0,305,1.00e-07,9.99e-13,Relative residual tolerance met. 2; Step norm relative tolerance met. 9161,0,0,0
+cavity_tight_L3,30902,0,16.49,31,0,1.00e-10,316,1600,8.76,23,0,660,1.00e-07,1.00e-12,Relative residual tolerance met. 3; Step norm relative tolerance met. 15448,0,0,0
+blob_inverseDistance_x0.5,7212,7212,1.00,1,0,5.13e-17,2,300,11.02,13,0,300,0.00e+00,9.96e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 1033; Step norm relative tolerance met. 2573,454,0,0
+blob_inverseDistance_x1,7958,7958,1.00,1,0,4.60e-17,2,300,12.27,14,0,300,0.00e+00,9.91e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 917; Step norm relative tolerance met. 3062,1236,0,0
+blob_inverseDistance_x2,8754,8754,1.00,1,0,2.92e-17,2,300,13.59,16,0,300,0.00e+00,9.99e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 886; Step norm relative tolerance met. 3491,4078,0,0
+blob_inverseDistance_x4,20660,20660,1.00,1,0,2.29e-17,2,600,16.22,20,0,600,0.00e+00,9.99e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 1629; Step norm relative tolerance met. 8701,9731,0,0
+blob_inverseFaceDistance_x0.5,7214,0,13.18,17,0,1.00e-10,2,300,11.03,13,0,300,0.00e+00,9.98e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 1034; Step norm relative tolerance met. 2573,453,0,0
+blob_inverseFaceDistance_x1,7960,0,16.60,21,0,1.00e-10,2,300,12.27,14,0,300,0.00e+00,9.96e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 918; Step norm relative tolerance met. 3062,1245,0,0
+blob_inverseFaceDistance_x2,8654,0,17.03,23,0,1.00e-10,2,300,13.43,15,0,300,0.00e+00,9.91e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 887; Step norm relative tolerance met. 3440,4028,0,0
+blob_inverseFaceDistance_x4,20486,0,17.59,26,0,1.00e-10,2,600,16.07,19,0,600,0.00e+00,9.98e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 1629; Step norm relative tolerance met. 8614,9644,0,0
+blob_time_inverseDistance_0.25,122,122,1.00,1,0,1.06e-17,2,4,14.50,21,0,4,0.00e+00,8.32e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 19; Step norm relative tolerance met. 42,58,0,0
+blob_time_inverseFaceDistance_0.25,76,0,17.09,21,0,1.00e-10,2,4,8.75,10,0,2,5.27e-09,9.31e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 19; Step norm relative tolerance met. 19,35,0,0
+blob_time_inverseDistance_0.125,200,200,1.00,1,0,1.45e-17,2,8,11.62,15,0,7,2.83e-09,9.18e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 39; Step norm relative tolerance met. 61,93,0,0
+blob_time_inverseFaceDistance_0.125,168,0,16.95,21,0,1.00e-10,2,8,9.62,11,0,4,8.09e-09,7.42e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 39; Step norm relative tolerance met. 45,77,0,0
+blob_time_inverseDistance_0.0625,408,408,1.00,1,0,1.65e-17,2,16,11.81,13,0,13,8.68e-09,9.03e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 94; Step norm relative tolerance met. 110,189,0,0
+blob_time_inverseFaceDistance_0.0625,372,0,16.66,20,0,1.00e-10,2,16,10.69,11,0,16,0.00e+00,7.90e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 94; Step norm relative tolerance met. 92,171,0,0
+blob_time_inverseDistance_0.03125,862,862,1.00,1,0,1.96e-17,2,32,12.50,13,0,32,0.00e+00,9.53e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 196; Step norm relative tolerance met. 235,400,0,0
+blob_time_inverseFaceDistance_0.03125,862,0,16.42,19,0,9.99e-11,2,32,12.50,13,0,32,0.00e+00,9.84e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 196; Step norm relative tolerance met. 235,400,0,0
+blob_time_inverseDistance_0.015625,1760,1760,1.00,1,0,1.68e-17,2,64,12.77,14,0,64,0.00e+00,9.90e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 358; Step norm relative tolerance met. 522,768,0,0
+blob_time_inverseFaceDistance_0.015625,1756,0,16.44,20,0,1.00e-10,2,64,12.73,14,0,64,0.00e+00,9.96e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 358; Step norm relative tolerance met. 520,766,0,0
+blob_time_inverseDistance_0.0078125,3820,3820,1.00,1,0,1.84e-17,2,128,13.93,15,0,128,0.00e+00,9.76e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 684; Step norm relative tolerance met. 1226,730,0,0
+blob_time_inverseFaceDistance_0.0078125,3820,0,16.26,19,0,1.00e-10,2,128,13.93,15,0,128,0.00e+00,9.86e-10,Absolute residual tolerance met. 1; Relative residual tolerance met. 684; Step norm relative tolerance met. 1226,730,0,0
