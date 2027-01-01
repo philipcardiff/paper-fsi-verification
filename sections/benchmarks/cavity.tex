@@ -31,7 +31,7 @@ Further solutions (a same-lineage quasi-monolithic solution, ANSYS and the origi
 
 \paragraph{Verification results.}
 Both QoIs converge monotonically at observed orders near two ($1.89$ and $1.94$ for $u_y$, $1.96$ and $1.96$ for $F_y$), and the Richardson values from the three finest levels (Tables~\ref{tab:cavity_refs} and~\ref{tab:refvals_other}) carry GCIs of $0.35\%$ and $0.040\%$.
-Tightening the coupling, fluid and solid tolerances by factors of $10^2$--$10^4$ changes both QoIs by at most $5\times10^{-6}$ relative on L1--L3; the tightened steady state was not computed on L4.
+Tightening the coupling, fluid and solid tolerances by factors of $10^2$--$10^4$ changes both QoIs by less than $10^{-5}$ relative on every level.
 The weak dependence of the steady state on the pseudo-time step, through the pressure--velocity coupling, falls rapidly under refinement ($0.21\%$, $0.014\%$ and $0.005\%$ in $F_y$ on L1--L3 when $\Delta t$ is reduced to $0.0625\,\mathrm{s}$) and changes the extrapolated values by at most $0.003\%$.
 Our extrapolated limits differ from those of SU2--CalculiX by $0.017\%$ in $u_y$ and $0.0005\%$ in $F_y$, and from those of FEniCSx by $0.011\%$ and $0.0002\%$ (Table~\ref{tab:cavity_refs}); all four differences are much smaller than our GCIs, so the agreement in $F_y$ is closer than our uncertainty can support.
 

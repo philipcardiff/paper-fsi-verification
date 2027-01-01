@@ -30,7 +30,7 @@ Data of the solids4foam results of the paper for these two cases (`tab:cavity_re
 | `zero_gradient/blob_mesh.csv` | blob with a zero normal pressure gradient on the interface, `quadratic inverseDistance`, tolerance 1e-8 (`0fcb7307c`); compare with `inverse_distance/blob/mesh.csv` |
 | `statistics.csv` | per run: mesh-solver iterations and largest final residual, coupling iterations, steps at the limit and accepted by the floor, reason of convergence of the solid |
 | `checkmesh.txt`, `point_difference.txt` | mesh quality at the output times; difference of the final fluid points between the two diffusivities |
-| `core_hours.csv` | cost of each job, without the unfinished tight run on L4 |
+| `core_hours.csv` | cost of each job, without the tight run on L4 (17.4 core-hours) |
 | `scripts/` | case generation, job script, statistics; their environment variables are named at the top |
 
     python3 check_values.py
@@ -39,11 +39,12 @@ recomputes the values of the paper and marks with `DIFFERS` any that is not repr
 
 Limits:
 
-- **Cavity L4** was not checked with tight tolerances at the steady state. Over 12 s < t <= 52 s,
-  where u_y is far from steady, F_y differs by at most 1.0e-4 between the two runs.
+- **Cavity L4**, tight tolerances: see `cavity/tight_L4.csv`; `cavity/L4_history.csv` holds its history only to t = 52.4 s.
 - **Blob, `inverseDistance`, tolerance 1e-6 on L4:** this run stopped at t = 2.615 s, when the solid
   diverged. The comparison uses t = 2-2.6 s, over which the difference in u_y stays at 0.18-0.19%.
 - **Blob, zero gradient against the full condition:** the two builds differ in other changes too, and
   both runs use `inverseDistance`.
 - **Blob, time-step study:** the changes at the small time steps are not iterative, and fixing the
   flux coefficient leaves them the same; their cause was not identified.
+
+`cavity/tight_L4.csv`: steady values on L4 with the reported and the tightened tolerances (relative changes 8e-6 in u_y, at the written precision, and 1.3e-6 in F_y; 17.4 core-hours).
