@@ -83,8 +83,3 @@ print("Beam: steps at the coupling iteration limit (corrected inflow)")
 for x in table("beam_coupling_limit.csv"):
     if x["inflow_peak_m_s"] == "0.2":
         print(f"  {x['level']}: {x['steps_at_limit']} of {x['steps_in_log']}, from t = {x['first_time_at_limit_s'] or '-'} s")
-
-print("Blob: coupling tolerance 1e-6 against 1e-8 on L4")
-r = {(x["coupling_tolerance"], x["factor"]): x for x in table("blob_coupling_tolerance.csv")}
-for k in ("ux_t1_m", "ux_steady_m", "uy_steady_m"):
-    print(f"  {k}: {100 * (float(r['1e-6', '4.0'][k]) / float(r['1e-8', '4.0'][k]) - 1):+.3f}%")

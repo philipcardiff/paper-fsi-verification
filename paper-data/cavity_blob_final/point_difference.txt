@@ -1,0 +1,8 @@
+cavity_L1: points 3694, largest difference 5.031e-03 m, rms 2.6e-03 m, largest mesh displacement inverseDistance/inverseFaceDistance 0.20403/0.204 m
+cavity_L2: points 14138, largest difference 2.760e-02 m, rms 1.4e-02 m, largest mesh displacement inverseDistance/inverseFaceDistance 0.23077/0.23074 m
+cavity_L3: points 55282, largest difference 1.057e-02 m, rms 5.0e-03 m, largest mesh displacement inverseDistance/inverseFaceDistance 0.23796/0.23796 m
+cavity_L4: points 218594, largest difference 1.663e-02 m, rms 9.4e-03 m, largest mesh displacement inverseDistance/inverseFaceDistance 0.23985/0.23985 m
+blob_x0.5: points 302, largest difference 6.056e-03 m, rms 1.8e-03 m, largest mesh displacement inverseDistance/inverseFaceDistance 0.12228/0.12225 m
+blob_x1: points 1082, largest difference 3.736e-03 m, rms 1.1e-03 m, largest mesh displacement inverseDistance/inverseFaceDistance 0.13433/0.13432 m
+blob_x2: points 4082, largest difference 1.367e-02 m, rms 3.9e-03 m, largest mesh displacement inverseDistance/inverseFaceDistance 0.13917/0.13917 m
+blob_x4: points 15842, largest difference 3.256e-02 m, rms 8.4e-03 m, largest mesh displacement inverseDistance/inverseFaceDistance 0.14064/0.14069 m

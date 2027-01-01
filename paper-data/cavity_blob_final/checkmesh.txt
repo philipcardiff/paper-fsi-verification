@@ -1,0 +1,270 @@
+== cavity_inverseDistance_L1 t=200
+    Max aspect ratio = 2.41287 OK.
+    Min volume = 0.00682561. Max volume = 0.0154073.  Total volume = 18.4844.  Cell volumes OK.
+    Mesh non-orthogonality Max: 44.4995 average: 6.44152
+    Non-orthogonality check OK.
+    Max skewness = 0.4308 OK.
+    Face volume ratio : minimum: 0.611654 average: 0.986637
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_inverseDistance_L2 t=200
+    Max aspect ratio = 2.86547 OK.
+    Min volume = 0.00154485. Max volume = 0.00413854.  Total volume = 18.5437.  Cell volumes OK.
+    Mesh non-orthogonality Max: 51.5974 average: 6.92653
+    Non-orthogonality check OK.
+    Max skewness = 0.489915 OK.
+    Face volume ratio : minimum: 0.561965 average: 0.991782
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_inverseDistance_L3 t=200
+    Max aspect ratio = 3.14114 OK.
+    Min volume = 0.000367528. Max volume = 0.000975011.  Total volume = 18.5601.  Cell volumes OK.
+    Mesh non-orthogonality Max: 54.826 average: 6.90348
+    Non-orthogonality check OK.
+    Max skewness = 0.520942 OK.
+    Face volume ratio : minimum: 0.54083 average: 0.995549
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_inverseDistance_L4 t=200
+    Max aspect ratio = 3.38093 OK.
+    Min volume = 8.78857e-05. Max volume = 0.000248186.  Total volume = 18.5644.  Cell volumes OK.
+    Mesh non-orthogonality Max: 57.471 average: 6.90551
+    Non-orthogonality check OK.
+    Max skewness = 0.538867 OK.
+    Face volume ratio : minimum: 0.519696 average: 0.997126
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_inverseFaceDistance_L1 t=200
+    Max aspect ratio = 2.41269 OK.
+    Min volume = 0.00684774. Max volume = 0.0153511.  Total volume = 18.4844.  Cell volumes OK.
+    Mesh non-orthogonality Max: 44.4243 average: 6.4106
+    Non-orthogonality check OK.
+    Max skewness = 0.430672 OK.
+    Face volume ratio : minimum: 0.612283 average: 0.986774
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_dt0625_L1 t=200
+    Max aspect ratio = 2.41304 OK.
+    Min volume = 0.00685013. Max volume = 0.0153598.  Total volume = 18.4852.  Cell volumes OK.
+    Mesh non-orthogonality Max: 44.4352 average: 6.4144
+    Non-orthogonality check OK.
+    Max skewness = 0.430664 OK.
+    Face volume ratio : minimum: 0.612133 average: 0.986779
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_inverseFaceDistance_L2 t=200
+    Max aspect ratio = 2.86687 OK.
+    Min volume = 0.00155703. Max volume = 0.00395112.  Total volume = 18.5437.  Cell volumes OK.
+    Mesh non-orthogonality Max: 51.4027 average: 6.80764
+    Non-orthogonality check OK.
+    Max skewness = 0.489904 OK.
+    Face volume ratio : minimum: 0.565685 average: 0.992072
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_dt0625_L2 t=200
+    Max aspect ratio = 2.86687 OK.
+    Min volume = 0.00155751. Max volume = 0.0039519.  Total volume = 18.5436.  Cell volumes OK.
+    Mesh non-orthogonality Max: 51.4112 average: 6.80786
+    Non-orthogonality check OK.
+    Max skewness = 0.48981 OK.
+    Face volume ratio : minimum: 0.565652 average: 0.992077
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_inverseFaceDistance_L3 t=200
+    Max aspect ratio = 3.13254 OK.
+    Min volume = 0.000369436. Max volume = 0.000997744.  Total volume = 18.5601.  Cell volumes OK.
+    Mesh non-orthogonality Max: 54.8577 average: 6.93569
+    Non-orthogonality check OK.
+    Max skewness = 0.521255 OK.
+    Face volume ratio : minimum: 0.538871 average: 0.995521
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_dt0625_L3 t=200
+    Max aspect ratio = 3.13254 OK.
+    Min volume = 0.000369633. Max volume = 0.000998264.  Total volume = 18.5601.  Cell volumes OK.
+    Mesh non-orthogonality Max: 54.869 average: 6.93713
+    Non-orthogonality check OK.
+    Max skewness = 0.520983 OK.
+    Face volume ratio : minimum: 0.53886 average: 0.995508
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_inverseFaceDistance_L4 t=200
+    Max aspect ratio = 3.28395 OK.
+    Min volume = 8.9973e-05. Max volume = 0.000250346.  Total volume = 18.5644.  Cell volumes OK.
+    Mesh non-orthogonality Max: 56.5929 average: 6.98187
+    Non-orthogonality check OK.
+    Max skewness = 0.537537 OK.
+    Face volume ratio : minimum: 0.524595 average: 0.997201
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_tight_L1 t=200
+    Max aspect ratio = 2.41241 OK.
+    Min volume = 0.00684859. Max volume = 0.0153511.  Total volume = 18.4844.  Cell volumes OK.
+    Mesh non-orthogonality Max: 44.4233 average: 6.4106
+    Non-orthogonality check OK.
+    Max skewness = 0.430639 OK.
+    Face volume ratio : minimum: 0.612231 average: 0.986774
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_tight_L2 t=200
+    Max aspect ratio = 2.86764 OK.
+    Min volume = 0.00155734. Max volume = 0.00394981.  Total volume = 18.5437.  Cell volumes OK.
+    Mesh non-orthogonality Max: 51.4125 average: 6.80687
+    Non-orthogonality check OK.
+    Max skewness = 0.489722 OK.
+    Face volume ratio : minimum: 0.56572 average: 0.992074
+    Face volume ratio check OK.
+Mesh OK.
+== cavity_tight_L3 t=200
+    Max aspect ratio = 3.13417 OK.
+    Min volume = 0.000369562. Max volume = 0.000997354.  Total volume = 18.5601.  Cell volumes OK.
+    Mesh non-orthogonality Max: 54.8685 average: 6.93599
+    Non-orthogonality check OK.
+    Max skewness = 0.521084 OK.
+    Face volume ratio : minimum: 0.539303 average: 0.995518
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseDistance_x0.5 t=1
+    Max aspect ratio = 6.6794479 OK.
+    Min volume = 0.01312613. Max volume = 0.50192407.  Total volume = 9.3712105.  Cell volumes OK.
+    Mesh non-orthogonality Max: 34.287894 average: 12.498575
+    Non-orthogonality check OK.
+    Max skewness = 0.59792082 OK.
+    Face volume ratio : minimum: 0.50824471 average: 0.79977716
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseDistance_x0.5 t=3
+    Max aspect ratio = 6.6770732 OK.
+    Min volume = 0.011749628. Max volume = 0.50187952.  Total volume = 9.3760015.  Cell volumes OK.
+    Mesh non-orthogonality Max: 35.732787 average: 13.031042
+    Non-orthogonality check OK.
+    Max skewness = 0.7332415 OK.
+    Face volume ratio : minimum: 0.50621354 average: 0.79569273
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseDistance_x1 t=1
+    Max aspect ratio = 6.8380168 OK.
+    Min volume = 0.0030741297. Max volume = 0.12996767.  Total volume = 9.3685301.  Cell volumes OK.
+    Mesh non-orthogonality Max: 40.006957 average: 12.682596
+    Non-orthogonality check OK.
+    Max skewness = 0.66474398 OK.
+    Face volume ratio : minimum: 0.52619154 average: 0.89717093
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseDistance_x1 t=3
+    Max aspect ratio = 6.8361524 OK.
+    Min volume = 0.0025636657. Max volume = 0.1299629.  Total volume = 9.3737289.  Cell volumes OK.
+    Mesh non-orthogonality Max: 42.948325 average: 13.482647
+    Non-orthogonality check OK.
+    Max skewness = 0.86885829 OK.
+    Face volume ratio : minimum: 0.52500022 average: 0.89467967
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseDistance_x2 t=1
+    Max aspect ratio = 6.9125684 OK.
+    Min volume = 0.00072522108. Max volume = 0.032989304.  Total volume = 9.3678767.  Cell volumes OK.
+    Mesh non-orthogonality Max: 43.427928 average: 12.678446
+    Non-orthogonality check OK.
+    Max skewness = 0.69547436 OK.
+    Face volume ratio : minimum: 0.53390799 average: 0.94810809
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseDistance_x2 t=3
+    Max aspect ratio = 6.9116471 OK.
+    Min volume = 0.00053495857. Max volume = 0.032989154.  Total volume = 9.3731476.  Cell volumes OK.
+    Mesh non-orthogonality Max: 46.650126 average: 13.655083
+    Non-orthogonality check OK.
+    Max skewness = 1.0778604 OK.
+    Face volume ratio : minimum: 0.534396 average: 0.94634325
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseDistance_x4 t=1
+    Max aspect ratio = 6.9486551 OK.
+    Min volume = 0.00017177627. Max volume = 0.0083064307.  Total volume = 9.367714.  Cell volumes OK.
+    Mesh non-orthogonality Max: 44.807215 average: 12.633015
+    Non-orthogonality check OK.
+    Max skewness = 0.66437363 OK.
+    Face volume ratio : minimum: 0.53845882 average: 0.97388491
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseDistance_x4 t=3
+    Max aspect ratio = 6.9475835 OK.
+    Min volume = 0.00010298429. Max volume = 0.0083063953.  Total volume = 9.3729857.  Cell volumes OK.
+    Mesh non-orthogonality Max: 48.595038 average: 13.796913
+    Non-orthogonality check OK.
+    Max skewness = 1.3552455 OK.
+    Face volume ratio : minimum: 0.53761683 average: 0.9729715
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseFaceDistance_x0.5 t=1
+    Max aspect ratio = 6.6792236 OK.
+    Min volume = 0.013114409. Max volume = 0.50192028.  Total volume = 9.3712111.  Cell volumes OK.
+    Mesh non-orthogonality Max: 34.318547 average: 12.498469
+    Non-orthogonality check OK.
+    Max skewness = 0.59821936 OK.
+    Face volume ratio : minimum: 0.5083488 average: 0.79974178
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseFaceDistance_x0.5 t=3
+    Max aspect ratio = 6.6769665 OK.
+    Min volume = 0.011703671. Max volume = 0.50188339.  Total volume = 9.3760056.  Cell volumes OK.
+    Mesh non-orthogonality Max: 35.708368 average: 13.064728
+    Non-orthogonality check OK.
+    Max skewness = 0.73000264 OK.
+    Face volume ratio : minimum: 0.50630276 average: 0.79541227
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseFaceDistance_x1 t=1
+    Max aspect ratio = 6.837607 OK.
+    Min volume = 0.0030689078. Max volume = 0.12996607.  Total volume = 9.3685303.  Cell volumes OK.
+    Mesh non-orthogonality Max: 40.00863 average: 12.665767
+    Non-orthogonality check OK.
+    Max skewness = 0.66352756 OK.
+    Face volume ratio : minimum: 0.5261161 average: 0.89717574
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseFaceDistance_x1 t=3
+    Max aspect ratio = 6.8363173 OK.
+    Min volume = 0.0025381934. Max volume = 0.1299636.  Total volume = 9.3737305.  Cell volumes OK.
+    Mesh non-orthogonality Max: 42.975012 average: 13.497417
+    Non-orthogonality check OK.
+    Max skewness = 0.86694302 OK.
+    Face volume ratio : minimum: 0.52502738 average: 0.89454525
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseFaceDistance_x2 t=1
+    Max aspect ratio = 6.9126169 OK.
+    Min volume = 0.00072305021. Max volume = 0.032989341.  Total volume = 9.3678768.  Cell volumes OK.
+    Mesh non-orthogonality Max: 43.42352 average: 12.72387
+    Non-orthogonality check OK.
+    Max skewness = 0.69688331 OK.
+    Face volume ratio : minimum: 0.53419603 average: 0.94806052
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseFaceDistance_x2 t=3
+    Max aspect ratio = 6.911538 OK.
+    Min volume = 0.00052429462. Max volume = 0.032989093.  Total volume = 9.3731488.  Cell volumes OK.
+    Mesh non-orthogonality Max: 46.386473 average: 13.719938
+    Non-orthogonality check OK.
+    Max skewness = 1.0782619 OK.
+    Face volume ratio : minimum: 0.53367026 average: 0.94648268
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseFaceDistance_x4 t=1
+    Max aspect ratio = 6.94914 OK.
+    Min volume = 0.00017096096. Max volume = 0.0083064662.  Total volume = 9.3677132.  Cell volumes OK.
+    Mesh non-orthogonality Max: 45.149185 average: 12.744687
+    Non-orthogonality check OK.
+    Max skewness = 0.71384142 OK.
+    Face volume ratio : minimum: 0.53798065 average: 0.97389245
+    Face volume ratio check OK.
+Mesh OK.
+== blob_inverseFaceDistance_x4 t=3
+    Max aspect ratio = 6.9481072 OK.
+    Min volume = 9.8343637e-05. Max volume = 0.008306438.  Total volume = 9.3729836.  Cell volumes OK.
+    Mesh non-orthogonality Max: 48.063637 average: 13.825869
+    Non-orthogonality check OK.
+    Max skewness = 1.3572978 OK.
+    Face volume ratio : minimum: 0.53763981 average: 0.97298635
+    Face volume ratio check OK.
+Mesh OK.

@@ -50,9 +50,8 @@ frequency, drag mean and lift amplitude are provisional (`../hronturek_fsi2_gmsh
 The partitioned manufactured-solution errors are those of the sin^4 variant at n = 128
 (Table `tab:mms_fsi`): Aitken from `../mms_fsi/study_2026-12/results/errors.csv`, and
 Robin-Neumann with the full interface pressure condition, its viscous term evaluated at the
-interface faces (solids4foam PR #860). The cavity, blob, Womersley and Robin-Neumann
-manufactured-solution values come from reruns with that build; their raw data are still to be
-added to paper-data.
+interface faces (solids4foam PR #860). The cavity and blob values are in
+`../cavity_blob_final/`.
 
 The Mok reference is category C: the Kratos solution on 128^2 (openings fixed, zero gradient of both
 velocity components at the outlet, dt = 0.0125 s). Its sequence is not asymptotic, so nothing is

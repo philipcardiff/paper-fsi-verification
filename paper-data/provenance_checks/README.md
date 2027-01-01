@@ -17,7 +17,6 @@ acceleration-only condition.
 | `rn_dn_acceleration.csv` | relative difference of the solid displacement between Dirichlet-Neumann and Robin-Neumann coupling, both with the full interface pressure condition | manufactured solution, sin^4 variant; solids4foam `dd2c53ae3`, OpenFOAM v2512, macOS, serial |
 | `beam_viscous_term.csv` | streamwise tip displacement with zero gradient and with the full condition | 14 592 cells (`x1`) and the same mesh refined by 2 (`x2`, 116 736 cells); dt = 0.05 s, t = 1 s; `62860e03f` |
 | `beam_coupling_limit.csv` | steps at the coupling iteration limit in the logs of the runs of `../beam_richter/`, with the relative (r1) and total (r2) residual measures at those steps | the solver message "FSI coupling did not converge after N outer corrections" was counted; MeluXina, GCC 13.3, OpenFOAM v2412 |
-| `blob_coupling_tolerance.csv` | QoIs of L1-L4 with coupling tolerances 1e-8 and 1e-6 | full condition, wall-cell form; `0fcb7307c` |
 
 Limits of these checks:
 

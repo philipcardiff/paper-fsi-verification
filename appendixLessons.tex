@@ -105,10 +105,10 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		four levels with GCI $0.02\%$, limit $0.05\%$ from three other solutions &
 		continuity flux without skew correction in the skewed cells near the clamped ends &
 		comparison with two independent codes and a QM solution &
-		error converges so slowly that the sequence looks converged; corrected: within $0.013\%$ &
+		error converges so slowly that the sequence looks converged; corrected: within $0.017\%$ &
 		check every interpolated flux for skew correction; a small GCI is not evidence of a correct limit \\
 		Pseudo-time step (cavity) &
-		steady force changes with $\Delta t$: $0.18\%$ on L1, $0.001\%$ on L3 &
+		steady force changes with $\Delta t$: $0.21\%$ on L1, $0.005\%$ on L3 &
 		momentum-interpolation coefficient depends on $\Delta t$ &
 		repeat one level at a second $\Delta t$ &
 		with $\Delta t\propto h$, mixed into the mesh convergence &
@@ -120,10 +120,10 @@ The mathematical content that the tables cannot carry follows them; the evidence
 		the discretisation changes from period to period, so periodic statistics are taken on a changing mesh &
 		mesh motion a function of the current interface position \\
 		Unconverged mesh motion (all cases with a distance-based diffusivity) &
-		mesh solver stops after one iteration at any tolerance; more coupling iterations; IQN-ILS stagnates (MMS) &
+		mesh solver stops after one iteration at any tolerance; more coupling iterations; IQN-ILS stagnates (MMS); steady $u_y$ depends on the coupling tolerance (blob, $0.19\%$) &
 		a diffusivity singular on the interface faces dominates the residual normalisation &
 		log the iterations of the mesh solver; move the interface and return it &
-		the mesh depends on the iteration history; QoIs change by up to $0.16\%$ on coarse meshes and by $\le0.003\%$ on the finest (FSI1) &
+		the mesh depends on the iteration history; QoIs change by up to $0.17\%$ (FSI1 on 1x, blob on L4) &
 		evaluate the distance at the first cell; check that every linear solver converges \\
 		Geometry fidelity (3-D tube, Hessenthaler) &
 		$1\,\mu\mathrm{m}$ interface gap; flap area $2.8\%$ short, local load changed by $5$--$150\%$ &

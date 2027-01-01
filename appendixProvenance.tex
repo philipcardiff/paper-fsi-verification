@@ -27,10 +27,10 @@ Residual control of the fluid outer loop refers to the initial residuals of the 
 		Collapsible channel & linear & Gauss & BDF2 & velocity Laplacian, $d^{-2}$ & 1, no control & 3 / 1 & $10^{-8}$ \\
 		Turek--Hron FSI1 & linear-upwind & LS & BDF2 (pseudo) & velocity Laplacian, $d^{-2}$, $d$ to flag and cylinder & 3, no control & 3 / 1 & $10^{-9}$ \\
 		Turek--Hron FSI2, FSI3 & linear-upwind & LS & BDF2 & linear elastic pseudo-solid, stiffness $d^{-1}$$^{\,a}$, $d$ to flag and cylinder & 3, no control & 3 / 1 & $10^{-9}$ \\
-		Flexible-bottom cavity & linear-upwind & LS & BDF1 (pseudo) & velocity Laplacian, $d^{-2}$$^{\,a}$ & 1, no control & 3 / 1 & $10^{-6}$ (L4: $10^{-8}$) \\
+		Flexible-bottom cavity & linear-upwind & LS & BDF1 (pseudo) & velocity Laplacian, $d^{-2}$ & 1, no control & 3 / 1 & $10^{-6}$ (L4: $10^{-8}$) \\
 		Mok cavity & linear-upwind & LS & BDF2 & displacement Laplacian, $d^{-2}$, $d$ to membrane, inlet and outlet; no non-orthogonal correction & $\le200$, relaxed ($p$ 0.3, $\mathbf{U}$ 0.7); $p$ $10^{-5}$, $\mathbf{U}$ $10^{-7}$ & 3 / 1 & $10^{-9}$ \\
 		Beam in cross-flow & linear-upwind & LS & BDF2 (pseudo) & velocity Laplacian, $d^{-2}$ & $\le50$; $p$, $\mathbf{U}$ $10^{-6}$ & 3 / 1 & $10^{-10}$ \\
-		Blob in treacle & linear-upwind & LS & BDF2 & velocity Laplacian, $d^{-2}$$^{\,a}$ & $\le20$, relaxed ($\mathbf{U}$ 0.9)$^{\,b}$; $p$, $\mathbf{U}$ $10^{-9}$ & 3 / 1 & $10^{-10}$ \\
+		Blob in treacle & linear-upwind & LS & BDF2 & velocity Laplacian, $d^{-2}$ & $\le20$, relaxed ($\mathbf{U}$ 0.9)$^{\,b}$; $p$, $\mathbf{U}$ $10^{-9}$ & 3 / 1 & $10^{-10}$ \\
 		3-D tube & linear-upwind & LS & BDF2 & velocity Laplacian, $d^{-2}$ & $\le20$; $\mathbf{U}$ $10^{-5}$ (wedge: $\le50$; $p$ $10^{-8}$) & 3 / 1 & $10^{-3}$, relative \\
 		Hessenthaler flap & linear 75\%, linear-upwind 25\% & LS & BDF2 & velocity Laplacian, $d^{-2}$ & $\le20$; $p$, $\mathbf{U}$ $10^{-5}$ & 3 / 1 & $p$ $10^{-7}$ or $10^{-2}$ relative, $\mathbf{U}$ $10^{-8}$ \\
 		\bottomrule
@@ -54,14 +54,15 @@ Residual control of the fluid outer loop refers to the initial residuals of the 
 		Collapsible channel & high-order; finite & quadrature points & $10^{-9}$ & RN ($p$ $10^{-4}$, flux $5\times10^{-3}$); IQN-ILS & $10^{-4}$; $10^{-5}$ (IQN-ILS) & -- & 200 & 3 \\
 		Turek--Hron FSI1 & high-order; finite & quadrature points & $10^{-6}$ & IQN-ILS; RN ($p$, flux $10^{-5}$) for comparison & $10^{-5}$ & $10^{-10}$ & 30; 300 (RN) & 5 \\
 		Turek--Hron FSI2, FSI3 & standard; finite & face & $10^{-9}$ & IQN-ILS & $10^{-6}$ & -- & 50, accept & 5 \\
-		Flexible-bottom cavity & standard, segregated; finite & face & $10^{-6}$ & Aitken & $10^{-5}$ & $10^{-10}$ & 20 (L4: 40) & -- \\
+		Flexible-bottom cavity & standard, segregated; finite & face & $10^{-6}$$^{\,b}$ & Aitken & $10^{-5}$ & $10^{-10}$ & 20 (L4: 40) & -- \\
 		Mok cavity & high-order (standard for comparison); finite & quadrature points & $10^{-10}$ & IQN-ILS; Aitken for comparison & $10^{-5}$ & -- & 100 & 5 \\
 		Beam in cross-flow & standard; finite & face & $10^{-6}$ & IQN-ILS & $10^{-5}$ & $10^{-12}$ & 100, accept & 0 \\
-		Blob in treacle & standard, segregated; finite & face & $10^{-11}$ & IQN-ILS & $10^{-8}$ & $10^{-9}$ & 100 & 0 \\
+		Blob in treacle & standard, segregated; finite & face & $10^{-6}$$^{\,b}$ & IQN-ILS & $10^{-8}$ & $10^{-9}$ & 100 & 0 \\
 		3-D tube & standard; finite & face & $10^{-6}$ & RN ($p$, flux $10^{-5}$); IQN-ILS & $10^{-6}$ & -- & 100 & 2 \\
 		Hessenthaler flap & standard; finite & adjacent cell & $10^{-6}$ & IQN-ILS & $10^{-4}$ & -- & 60, accept & 2 \\
 		\bottomrule
-		\multicolumn{9}{@{}l}{$^{a}$ $10^{-10}$ in the Aitken calculations with $n \ge 64$ at $\Delta t = 6.25\times10^{-4}$.}
+		\multicolumn{9}{@{}l}{$^{a}$ $10^{-10}$ in the Aitken calculations with $n \ge 64$ at $\Delta t = 6.25\times10^{-4}$.} \\
+		\multicolumn{9}{@{}l}{$^{b}$ Residual relative to the first iteration; the iterations also stop when the displacement changes by less than $10^{-10}$ relative.}
 	\end{tabular}
 \end{sidewaystable}
 
@@ -74,7 +75,7 @@ The interface pressure condition (Section~\ref{sec:coupling_algorithms}) is a ze
 ``Fixes absent'' lists the default-on solids4foam changes not in the build: \#760, the boundary non-orthogonal correction; \#777, the viscous term of the full interface pressure condition; \#860, its evaluation at the interface faces (before, the wall-cell operator gave about $0.36$ of the exact term).
 The interface-transfer and aliasing corrections (\#546) are in every build where they are relevant, and the evaluation of the deformed traction area at the face (\#756) is an option, used as stated in Table~\ref{tab:settings_solid}.
 The build \texttt{482fa4623} contains every correction listed here, but not the restriction of the fits of the wall-face viscous term to one side of a sharp edge, which \texttt{2134edf0d} contains; the restriction changes $u_x$ of FSI1 by $+0.21\%$ on 4x, and together with residual control of the fluid outer correctors it changes the QoIs on L1 by at most $0.06\%$ (FSI3) and $0.022\%$ (FSI2).
-The derived data of these results are in \texttt{paper-data/ring\_added\_mass\_final/}, \texttt{womersley\_final/}, \texttt{mms\_fsi/study\_standard/}, \texttt{collapsible\_strict/}, \texttt{fsi1\_cubic/}, \texttt{fsi1\_checks/}, \texttt{hronturek\_fsi2\_gmsh\_v2/}, \texttt{hronturek\_fsi3\_gmsh\_v2/}, \texttt{hronturek\_l1\_checks/}, \texttt{full\_pressure\_reruns/} (flexible-bottom cavity and blob in treacle), \texttt{3dtube\_final/}, \texttt{mok\_valid\_mesh/}, \texttt{beam\_final/}, \texttt{beam\_checks/} and \texttt{hessenthaler\_final/}, and those of the covering checks in \texttt{provenance\_checks/}.
+The derived data of these results are in \texttt{paper-data/ring\_added\_mass\_final/}, \texttt{womersley\_final/}, \texttt{mms\_fsi/study\_standard/}, \texttt{collapsible\_strict/}, \texttt{fsi1\_cubic/}, \texttt{fsi1\_checks/}, \texttt{hronturek\_fsi2\_gmsh\_v2/}, \texttt{hronturek\_fsi3\_gmsh\_v2/}, \texttt{hronturek\_l1\_checks/}, \texttt{cavity\_blob\_final/}, \texttt{3dtube\_final/}, \texttt{mok\_valid\_mesh/}, \texttt{beam\_final/}, \texttt{beam\_checks/} and \texttt{hessenthaler\_final/}, and those of the covering checks in \texttt{provenance\_checks/}.
 The builds are G11.5 (GCC 11.5 \texttt{-O3}, Linux, UCD Sonic), G11.4 (GCC 11.4 \texttt{-O3}, Linux), G13.3 (GCC 13.3 \texttt{-O2 -fno-tree-vectorize -march=znver2}, MeluXina) and C (Apple Clang \texttt{-O3}, macOS), with OpenFOAM v2512 unless stated; $^a$ marks a commit that first recorded the values, an upper bound on that of the run, and $^\ell$ the local commit \texttt{64896b0a5}.
 No result is yet in class F \hl{[rerun pending: regression of the cheap cases on the release tag]}.
 The per-run provenance (commits, compilers, platforms, jobs), the recorded costs and the reproducibility properties of the verification drivers are archived in machine-readable form (\texttt{provenance.csv}, \texttt{cost.csv} and \texttt{driver\_properties.csv} in the archive record).
@@ -105,8 +106,8 @@ For the results whose commit is marked as an upper bound the working tree of the
 		3-D tube, quarter and axisymmetric & H & \texttt{5456df797}; G11.5 & full & none; all tolerances tightened (L1, L2): $\le3\times10^{-6}$; axisymmetric L2, L4, L5: 1, 3 and 1 steps accepted at up to twice a tolerance \\
 		3-D tube, BDF1 comparison & D & \texttt{206437983}; C, GCC 13.3 \texttt{-O3} & acc. & either-measure test; \#760, \#860; Hookean wall \\
 		Mok cavity & H & \texttt{5456df797}; G11.5 & full & none; all tolerances tightened ($128^2$): $<10^{-6}\,$m \\
-		Flexible-bottom cavity & H & \texttt{482fa4623}; G11.5 & full & none \\
-		Blob in treacle & H & \texttt{482fa4623}; G11.5 & full & none; $\epsilon = 10^{-6}$ against $10^{-8}$: $u_y$ $0.35\%$ \\
+		Flexible-bottom cavity & H & \texttt{62860e03f}; G11.5 & full & none; all tolerances tightened (L1--L3): $\le5\times10^{-6}$; limit: 0 \\
+		Blob in treacle & H & \texttt{62860e03f}; G11.5 & full & none; $\epsilon = 10^{-6}$ against $10^{-8}$ (L4): $\le2\times10^{-7}$; solid tolerances tightened (L1, L2): no change in eight digits; limit: 0 \\
 		Beam in cross-flow & H & \texttt{5456df797}; G11.5 & full & none; $\epsilon = 10^{-4}$, $10^{-7}$ (L1, L2): $\le7\times10^{-8}$; limit: corrected L4 1 \\
 		Hessenthaler flap & H & \texttt{ab0d18ba9} (bit-identical to \texttt{62860e03f}); G13.3 & full & none; limit: L3 37 \\
 		Hessenthaler, L2 checks & H & \texttt{62860e03f}; G11.5 & full & none; coupling-test comparison with the either-measure test; repeat of L2: $-0.086\,$mm; limit: solid $6\times4\times33$ 65 \\
@@ -137,9 +138,9 @@ Table~\ref{tab:cost} summarises the cost of the studies (Section~\ref{sec:cost})
 		Turek--Hron FSI2 & L3: 221\,h on 46 ranks & $\approx1.2\times10^{4}$ core-hours; checks on L1 $\approx1.6\times10^{3}$ \\
 		3-D pressure-pulse tube & L4: 63.4\,h on 46 ranks & $\approx4.1\times10^{3}$ core-hours, with the axisymmetric runs and the checks \\
 		Mok lid-driven cavity & $128^2$: 6.5\,h on 8 ranks & $\approx92$ core-hours; checks $\approx130$ \\
-		Flexible-bottom cavity & L4: 5.5\,h serial & $\approx6$ core-hours \\
+		Flexible-bottom cavity & L4: 5.7\,h serial & $\approx6$ core-hours; checks $\approx3$ \\
 		Beam in cross-flow & L4: 36.8\,h on 46 ranks & $\approx2.1\times10^{3}$ core-hours \\
-		Blob in treacle & L4: 1.4\,h on 4 ranks (all levels) & $\approx12$ core-hours \\
+		Blob in treacle & L4: 2.7\,h on 4 ranks & $\approx14$ core-hours; checks $\approx7$ \\
 		Hessenthaler flap & L3: 36\,h on 128 ranks & $\approx4.6\times10^{3}$ core-hours (L3); checks on L2 $\approx1.7\times10^{3}$ \\
 		\bottomrule
 	\end{tabular}
