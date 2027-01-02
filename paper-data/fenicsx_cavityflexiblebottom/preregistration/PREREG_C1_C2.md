@@ -38,4 +38,4 @@ Gates:
 Decision rule: all F gates pass -> the fluid solver and its traction extraction are cleared for coupling; a failed gate is reported and no parameter is touched.
 
 ## Execution
-Slurm only via `slurm/submit_run.sh` of the worktree (absolute paths), >= 2 cores per job, <= 12 cores concurrently, `squeue -u sairam` and `sinfo` checked before each submission; exit status from the driver's EXIT file; central ledger rows appended by the job template (the worktree ledger path is a symlink to the central file); CPU-h from `sacct` reported in `PREFLIGHT_C1_C2.md`.
+Slurm only via `slurm/submit_run.sh` of the worktree (absolute paths), >= 2 cores per job, <= 12 cores concurrently, `squeue -u USER` and `sinfo` checked before each submission; exit status from the driver's EXIT file; central ledger rows appended by the job template (the worktree ledger path is a symlink to the central file); CPU-h from `sacct` reported in `PREFLIGHT_C1_C2.md`.

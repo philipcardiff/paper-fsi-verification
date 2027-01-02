@@ -92,10 +92,10 @@ runs (`window_sensitivity.py` with its defaults).
 | Level | Segment | Job | Node (CPU) | Ranks | Wall | Coupled steps |
 |---|---|---|---|---|---|---|
 | L1 | t = 0–16 s | 1240153 | Xeon Gold 6542Y | 24 | 14.2 h | 35 000 |
-| L2 | t = 0–12 s | 1191708 | sonic79 (Xeon Gold 6542Y) | 32 | 27.91 h | 35 355 |
-| L2 | t = 11.7516–16 s | 1270235 | sonic78 (Xeon Gold 6542Y) | 32 | 15.05 h | 15 020 |
-| L3 | t = 0–12 s | 1192236 | sonic86 (Xeon Gold 6542Y) | 48 | 90.96 h | 50 000 |
-| L3 | t = 12–16 s | 1270236 | sonic74 (Xeon Gold 6252) | 48 | 94.03 h | 20 000 |
+| L2 | t = 0–12 s | 1191708 | NODE (Xeon Gold 6542Y) | 32 | 27.91 h | 35 355 |
+| L2 | t = 11.7516–16 s | 1270235 | NODE (Xeon Gold 6542Y) | 32 | 15.05 h | 15 020 |
+| L3 | t = 0–12 s | 1192236 | NODE (Xeon Gold 6542Y) | 48 | 90.96 h | 50 000 |
+| L3 | t = 12–16 s | 1270236 | NODE (Xeon Gold 6252) | 48 | 94.03 h | 20 000 |
 
 The L1 run to 16 s is a fresh run, bit-identical to the original L1 run (job 1191707) up to t = 12 s
 (`sensitivity_L1/repeatability_check.txt`). L2 and L3 were continued from their last checkpoints

@@ -1,6 +1,6 @@
 # Ring added-mass problem: rerun with `movingWallPressure` on the IQN-ILS interface
 
-Build: solids4foam development 7a2f0a63e + #721 fix (branch fix/movingWallPressure-721), OpenFOAM v2512, UCD Sonic (Linux, GCC), `./Allverify --cores 16`; tutorial `ringAddedMass` with `0/fluid/p.dirichletNeumann` interface `movingWallPressure` (viscousTerm default yes). Old values: zeroGradient interface, solids4foam README (v2412, xenosim), as in the paper.
+Build: solids4foam development 7a2f0a63e + #721 fix (branch fix/movingWallPressure-721), OpenFOAM v2512, UCD Sonic (Linux, GCC), `./Allverify --cores 16`; tutorial `ringAddedMass` with `0/fluid/p.dirichletNeumann` interface `movingWallPressure` (viscousTerm default yes). Old values: zeroGradient interface, solids4foam README (v2412, LINUX_SERVER), as in the paper.
 
 ## Table tab:ring (high-order solid, IQN-ILS)
 

@@ -222,7 +222,7 @@ directories, as does `./Allclean all` in the case directory; the plain case
 
 ## Reference results
 
-Recorded with OpenFOAM v2412 on xenosim with `./Allverify --cores 32`; all
+Recorded with OpenFOAM v2412 on LINUX_SERVER with `./Allverify --cores 32`; all
 checks pass. The 35 serial runs took about 30 minutes; the longest run, the
 strong level on the finest mesh, about 25 minutes. Mesh is the refinement
 factor, Steps the time-steps per period, Error the frequency error against the

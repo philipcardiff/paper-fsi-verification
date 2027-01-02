@@ -1,5 +1,5 @@
 {
-  "question": "Are the HronTurek FSI3/CFD3/ALE/replay results on xenosim exposed to the two defects fixed by solids4foam PR #546 (28751407c): (1) GCC -O3 tmp aliasing in nf() & (-devReff().boundaryField()) in the fluid patchViscousForce; (2) scale-dependent barycentric weights (triangle::pointToBarycentric) in the AMI point transfer? Also the further aliasing sites of the audit commit c8efdd390 (newMovingWallVelocity::snGrad, fvcGradf, mechanicalEnergies, ...).",
+  "question": "Are the HronTurek FSI3/CFD3/ALE/replay results on LINUX_SERVER exposed to the two defects fixed by solids4foam PR #546 (28751407c): (1) GCC -O3 tmp aliasing in nf() & (-devReff().boundaryField()) in the fluid patchViscousForce; (2) scale-dependent barycentric weights (triangle::pointToBarycentric) in the AMI point transfer? Also the further aliasing sites of the audit commit c8efdd390 (newMovingWallVelocity::snGrad, fvcGradf, mechanicalEnergies, ...).",
   "verdict": "Not exposed. The aliasing miscompilation manifests with the study toolchain (GCC 11.4 -O3) in standalone tests, but in the FSI3/CFD3/replay runs it changes nothing: A/B restarts with the fixed tree (27c9bfdf7 + 28751407c + c8efdd390) are identical to all written digits (coupled FSI3 2x 600 steps incl. the FSI residual file; replay 2x 600 steps, which uses newMovingWallVelocity; CFD3 2x 500 steps with 28751407c). The barycentric defect cannot trigger (smallest interface fan triangle 1e4 above threshold).",
   "study_build": {
     "binary": "$TMPDIR/ht_build/bin/solids4Foam (FOAM_USER_LIBBIN .../ht_build/lib)",
@@ -8,7 +8,7 @@
     "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
     "flags": "-std=c++17 -m64 -pthread -O3 (wmake rules linux64Gcc c++OPT = -O3; WM_OPTIONS linux64GccDPInt32Opt), -DUSE_PETSC (PETSc 3.24.1)",
     "openfoam": "OpenCFD v2512 Ubuntu package openfoam2512 2512.0-1, build _87ed40d2-20251219 (all 26 study logs)",
-    "platform": "xenosim: AMD EPYC 9684X, Ubuntu 22.04.5 LTS, Open MPI 4.1.2",
+    "platform": "LINUX_SERVER: AMD EPYC 9684X, Ubuntu 22.04.5 LTS, Open MPI 4.1.2",
     "studies_using_it": [
       "FSI3 IQN-ILS 1x/2x/4x and the dt/tolerance variants",
       "FSI3 solid-only refinement (solid 4x, 8x)",
@@ -19,7 +19,7 @@
     ]
   },
   "defect1_tmp_alias": {
-    "reproducer": "Test-tmpDotAlias.C / buildAliasTest.sh from origin/verification/3dtube-level3, run on xenosim with the system toolchain",
+    "reproducer": "Test-tmpDotAlias.C / buildAliasTest.sh from origin/verification/3dtube-level3, run on LINUX_SERVER with the system toolchain",
     "results_max_abs_error_vs_hand_loop": {
       "O3": 0.00070014,
       "O2": 0,
@@ -79,7 +79,7 @@
   "defect1b_audit_sites": {
     "commit": "c8efdd390 (origin/fix/fsi-tmp-alias-and-barycentric-weights)",
     "fsi3_relevance": "newMovingWallVelocity is the U condition on the flag in the coupled FSI3, ALE and replay cases (CFD3: fixedValue); its snGrad() computes (I - sqr(nf)) & tmp<vector>",
-    "Test-tmpAliasProducts_xenosim": {
+    "Test-tmpAliasProducts_linux_server": {
       "O3_failed": [
         "tmp vector & -tmp symmTensor (9.9e-5)",
         "tmp vector & const symmTensor (9.9e-5)"

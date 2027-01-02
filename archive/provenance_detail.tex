@@ -10,7 +10,7 @@
 
 Table~\ref{tab:provenance} records, for each result, the solids4foam commit, the OpenFOAM release, the compiler and the platform, and whether the build contains the corrections of the aliasing and interpolation-weight defects (Appendix~\ref{app:lessons}).
 Results computed without these corrections are affected only where an interface is three-dimensional and transferred non-conformally, or where the aliasing defect can occur (\texttt{-O3} builds); this is checked case by case in Section~\ref{sec:benchmark_suite}.
-The GCC~11.5 builds are those of UCD Sonic (GCC 11.5.0, Red Hat 11.5.0-14) and the GCC~11.4 builds those of xenosim (GCC 11.4.0, Ubuntu 11.4.0-1ubuntu1\textasciitilde22.04.3); both compile with the OpenFOAM \texttt{Opt} flags, \texttt{-O3} without \texttt{-march}.
+The GCC~11.5 builds are those of UCD Sonic (GCC 11.5.0, Red Hat 11.5.0-14) and the GCC~11.4 builds those of linux_server (GCC 11.4.0, Ubuntu 11.4.0-1ubuntu1\textasciitilde22.04.3); both compile with the OpenFOAM \texttt{Opt} flags, \texttt{-O3} without \texttt{-march}.
 
 \begin{table}[htbp]
 	\centering
@@ -38,7 +38,7 @@ The GCC~11.5 builds are those of UCD Sonic (GCC 11.5.0, Red Hat 11.5.0-14) and t
 		3dTube, Hookean wall L1--L3 & \texttt{206437983} with the meshes of \texttt{9b52c2303} & v2512 & Clang \texttt{-O3}, 8 ranks (L1--L2); GCC 13.3 \texttt{-O3} (L3) & macOS; Linux (desktop) & after \\
 		mokLidDrivenCavity & \texttt{6e69ddb6c}$^a$; coupling-test study \texttt{a421f063d}$^\dagger$ & v2412; v2512 & Clang \texttt{-O3}; GCC 13.3 \texttt{-O2}$^\ddagger$ & macOS; MeluXina & before; after \\
 		cavityFlexibleBottom & \texttt{206437983} & v2512 & Clang \texttt{-O3} & macOS & after \\
-		blobInTreacle & \texttt{206437983} with PR \#694 (merged as \texttt{1b5ab0963}) & v2512 & GCC 11.4 \texttt{-O3} & Linux (xenosim) & after \\
+		blobInTreacle & \texttt{206437983} with PR \#694 (merged as \texttt{1b5ab0963}) & v2512 & GCC 11.4 \texttt{-O3} & Linux (linux_server) & after \\
 		Hessenthaler & \texttt{206437983} with PR \#676 (\texttt{64896b0a5}) & v2512 & GCC 11.5 \texttt{-O3} & Linux (UCD Sonic) & after \\
 		beamInCrossFlow (Appendix~\ref{app:beam}) & \texttt{aee0c8e35} & v2412 & GCC 13.3 \texttt{-O2}$^\ddagger$ & MeluXina & before \\
 		Tolerance sweep of the collapsible channel & \texttt{a421f063d} & v2512 & GCC 13.3 \texttt{-O2}$^\ddagger$ & MeluXina & after \\
@@ -56,7 +56,7 @@ The GCC~11.5 builds are those of UCD Sonic (GCC 11.5.0, Red Hat 11.5.0-14) and t
 % Recovered read-only on 29 November 2026 (paper-data/provenance_audit_2026-11-03.md,
 % section "Addendum, 29 November 2026"): every solids4foam and OpenFOAM v2512 library
 % on UCD Sonic was compiled by GCC 11.5.0 (Red Hat 11.5.0-14) with -O3 and no -march;
-% the blobInTreacle runs (Nov 10 2026, 4 ranks) used a xenosim build of 206437983 with
+% the blobInTreacle runs (Nov 10 2026, 4 ranks) used a linux_server build of 206437983 with
 % GCC 11.4.0 (Ubuntu) and -O3; the MeluXina build of 9e6d1bfb2 for FSI3 L3 used GCC
 % 13.3.0 with -O2 -fno-tree-vectorize -march=znver2.
 Two items of provenance are not recoverable. For the results marked $^a$ the working tree of the run is not recorded, so the commits given are upper bounds, and no run logs survive for the ring with the zero-gradient interface condition and for the collapsible channel. The exact Apple Clang build of the macOS runs is not stored in the binaries; it is inferred to be that of Xcode~27.0.

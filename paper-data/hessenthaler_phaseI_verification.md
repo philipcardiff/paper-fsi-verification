@@ -76,8 +76,8 @@ They are generated from the tip histories of the runs listed in Section 2.
   solids4foam `development` at `aee0c8e35`. Every compile line uses
   `-O2 -fno-tree-vectorize`.
 - **Runs.** The strict runs are in `$PROJECT2-hv/hv_S`
-  and the restart tests in `.../philip-hv/RT`. The default-test runs are
-  archived (tars) in `.../philip-hv/archive-p201287`.
+  and the restart tests in `.../hv/RT`. The default-test runs are
+  archived (tars) in `.../hv/archive-ACCOUNT`.
 
 ## 3. The mathematical model
 

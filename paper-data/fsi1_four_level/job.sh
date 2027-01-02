@@ -1,5 +1,5 @@
 #!/bin/bash -l
-#SBATCH --account=p201287
+#SBATCH --account=ACCOUNT
 #SBATCH --partition=cpu
 #SBATCH --qos=default
 #SBATCH --nodes=1

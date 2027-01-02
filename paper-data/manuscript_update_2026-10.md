@@ -148,9 +148,9 @@ evidence files. The sources are:
   of ~3.1 iterations per step after 1 s; r2 can fall below the tolerance
   after a single relaxed iteration. The manuscript says "after about three
   iterations".
-- **3dTube "now v2512".** Corrected L1/L2 are v2512 on xenosim, reproduced
+- **3dTube "now v2512".** Corrected L1/L2 are v2512 on linux_server, reproduced
   exactly on v2412/MeluXina. Corrected L3 ran on **v2412 (MeluXina, −O2,
-  128 ranks)** only. The 6.25 h on 32 ranks figure is the xenosim L3 run
+  128 ranks)** only. The 6.25 h on 32 ranks figure is the linux_server L3 run
   from before the fixes. The cost is representative but is not the corrected
   run.
 - **Hron–Turek 2x cost.** 5.5 h ran on **8** ranks, not 32. Only 4x

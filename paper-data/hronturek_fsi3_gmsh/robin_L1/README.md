@@ -31,9 +31,9 @@ everything else is the shared set-up.
   couplings therefore start from the same t = 2 s state.
 - **Jobs** (`settings/sonic_run.slurm`, restart-safe; 24 ranks on one Xeon Gold 6542Y node, the
   CPU type of the baseline):
-  - 1199727: rigid phase to t = 2 s (node sonic81) and a coupled test to t = 2.1 s (500 steps,
+  - 1199727: rigid phase to t = 2 s (node NODE) and a coupled test to t = 2.1 s (500 steps,
     14.2 iterations per step, all converged);
-  - 1202503: coupled phase t = 2 → 6.2 s (node sonic84), ClockTime 47 416 s, exit 0.
+  - 1202503: coupled phase t = 2 → 6.2 s (node NODE), ClockTime 47 416 s, exit 0.
   - Slurm output: `settings/slurm-g1_robin-test-1199727.out`, `settings/slurm-g1_robin-1202503.out`.
 - Logs and postProcessing on the Mac: `~/claude-runs/fsi3gmsh/results/g1_robin/`
   (`log.solids4Foam.rigid`, `log.solids4Foam.robin.from2`, 1.0 GB, not copied here).
@@ -94,7 +94,7 @@ QoI window: the last five full u_y periods before t = 6 s, 4.926–5.840 s for b
   (Robin–Neumann); the two counts agree for the Robin–Neumann log.
 - Iteration ratio 1.75, wall-time ratio 1.42: a Robin–Neumann iteration costs about 20 % less
   than an IQN-ILS iteration in this build (not profiled). The two jobs ran on different nodes of
-  the same type (sonic90 and sonic84) and are single runs, so the wall times carry node-to-node
+  the same type (NODE and NODE) and are single runs, so the wall times carry node-to-node
   noise of a few per cent.
 - `elasticWallPressure` reports a best contraction factor of 0.29 for the squeeze modes of the
   flag, which is wetted on both sides (`l = c_p Δt ≈ 2.2 cm` against a half-thickness of 1 cm).

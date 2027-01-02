@@ -9,7 +9,7 @@ manuscript is changed. No `.tex` file is modified by this report.
 > `u_z,min` discrepancy (Section 12) found two defects in solids4foam that
 > affected the runs behind Sections 1-11: an aliasing miscompilation of the
 > fluid wall viscous force (wrong axial wall shear on `-O3` builds, i.e. every
-> xenosim run) and degenerate barycentric weights in the FSI point transfer
+> LINUX_SERVER run) and degenerate barycentric weights in the FSI point transfer
 > (a smeared displacement transfer on mesh levels 2 and 3 on every
 > platform, but not on level 1). Both are fixed. The corrected three-level
 > results, convergence verdicts and consequences are in Sections 12.6-12.7
@@ -68,7 +68,7 @@ implies, and it should not be described as converged.
   evaluation and the README).
 - **Main platform:** OpenFOAM v2512 (Ubuntu package, build
   `_87ed40d2-20251219`), PETSc 3.24 development build with Hypre, Open MPI,
-  GCC; 192-core AMD node `xenosim` through Slurm; solids4foam built into a
+  GCC; 192-core AMD node `LINUX_SERVER` through Slurm; solids4foam built into a
   private library directory.
 - **Replicate platform:** MeluXina (LuxProvide), AMD EPYC 7H12, OpenFOAM
   v2412 (EasyBuild `foss-2024a`), PETSc 3.22.0 with Hypre 2.31.0, Open MPI
@@ -275,7 +275,7 @@ published FE values are time-discretisation-limited.
 
 1. **Platform dependence of `u_z,min` (unresolved).** MeluXina (v2412
    EasyBuild) and the earlier Apple M1 runs give a 1.5% (L1) to 3.0% (L3)
-   shallower axial trough than v2412 and v2512 on xenosim. `u_r,max`, `t_arr`,
+   shallower axial trough than v2412 and v2512 on LINUX_SERVER. `u_r,max`, `t_arr`,
    `c_p` agree to 0.1-0.2%. Each platform is invariant to ranks (1-8), solid
    preconditioner, tolerances and NaN-initialised memory; meshes are
    identical; the platforms differ already in the axial wall force of the
@@ -413,7 +413,7 @@ Optional:
 
 The question: on two platforms the benchmark was deterministic but
 `u_z,min(A)` differed by 1.5% (level 1) to 3% (level 3), while `u_r,max`,
-arrival time and pulse speed agreed to 0.1-0.2%. Platforms: **xenosim**
+arrival time and pulse speed agreed to 0.1-0.2%. Platforms: **LINUX_SERVER**
 (AMD EPYC 9684X; OpenFOAM v2512 and v2412 Ubuntu packages, GCC 11.4; the
 solids4foam library compiled with the wmake default `-O3`; PETSc 3.24
 development build) and **MeluXina** (AMD EPYC 7H12; OpenFOAM v2412 EasyBuild
@@ -430,7 +430,7 @@ standalone reproducer and the diagnostics are on the solids4foam branch in
 - **Defect 1** is visible on level 1, first time step, first FSI iteration,
   first PIMPLE corrector (`nOuterCorr 1`, `allowUnconvergedCoupling yes`,
   `nOuterCorrectors 1`): the axial component of the fluid force on the wall
-  is -2.597e-6 N (xenosim) against -6.519e-6 N (MeluXina), the radial
+  is -2.597e-6 N (LINUX_SERVER) against -6.519e-6 N (MeluXina), the radial
   components equal to 16 digits.
 - **Defect 2** is visible on level 2, first time step, second FSI
   iteration: the first solid solve is identical on both platforms (SNES
@@ -441,7 +441,7 @@ standalone reproducer and the diagnostics are on the solids4foam branch in
 
 ### 12.2 First-divergence evidence
 
-| Stage (level, step, iteration) | Quantity | xenosim vs MeluXina |
+| Stage (level, step, iteration) | Quantity | LINUX_SERVER vs MeluXina |
 |---|---|---|
 | L1, plain OpenFOAM `pimpleFoam`, rigid wall, 1 step | all fields, wall force | equal to 1e-15 (axial viscous force 5.4626698912391e-06 N on both) |
 | L1, solids4foam, step 1, it. 1, after the fluid solve | U, p, phi, Uf, meshPhi, motion fields (every cell and face) | max relative difference 2e-15 |
@@ -461,28 +461,28 @@ identical on both platforms: the wall normal (axial component < 3e-15), the
 wall `snGrad(U)` (the wall cells are orthogonal, `|k| < 1e-19`, so the
 non-orthogonal correction and the registered `grad(U)` that
 `elasticWallVelocity::snGrad` looks up do not contribute), the boundary
-gradient and the wall `devReff`. On xenosim, the same expression evaluated
+gradient and the wall `devReff`. On LINUX_SERVER, the same expression evaluated
 on a *named* copy of the operands, or by a hand-written loop, gives
 MeluXina's value; only the one-line expression on tmp operands is wrong. The
 x and y components are right and the z component is wrong:
 
 `z = (n&(-D))_x (-D_xz) + (n&(-D))_y (-D_yz)`, i.e. the z component is formed
 from the already overwritten x and y of the result, which reproduces the
-xenosim face values exactly.
+LINUX_SERVER face values exactly.
 
 ### 12.4 Version/toolchain tests
 
 | Test | Result | Rules in / out |
 |---|---|---|
-| OpenFOAM v2412 vs v2512 on xenosim (solids4foam, level 1) | identical | OpenFOAM release out |
+| OpenFOAM v2412 vs v2512 on LINUX_SERVER (solids4foam, level 1) | identical | OpenFOAM release out |
 | old solids4foam commit (`d35d59e11`) vs current | identical | solids4foam history out |
-| MPI ranks 1, 2, 4, 8 (xenosim, level 1); serial on both | identical per platform | decomposition and reductions out (defect 1) |
+| MPI ranks 1, 2, 4, 8 (LINUX_SERVER, level 1); serial on both | identical per platform | decomposition and reductions out (defect 1) |
 | solid preconditioner hypre vs LU; tight tolerances; IQN-ILS vs Robin | identical per platform | linear solvers, iterative error, coupling scheme out |
 | `FOAM_SETNAN`, `FOAM_SIGFPE` on both | unchanged | uninitialised memory out |
 | convection limiter off; Gauss instead of least-squares gradients | split persists | operator/scheme choice out |
 | plain `pimpleFoam` (no solids4foam code) | platforms agree to 1e-15 | OpenFOAM's own operators out |
 | **standalone OpenFOAM program: `tmp<vectorField> & (-tmp<symmTensorField>)`** | wrong at `-O3` with GCC 11.4 and GCC 13.3 (error 7e-4 on values of 7e-4); exact at `-O2`, `-O1`, `-O0`, `-O3 -march=native` and `-O3 -D__restrict__=`; FMA contraction irrelevant | **defect 1 = aliasing undefined behaviour exposed by `-O3`** |
-| solids4foam built `-O2` vs `-O3` on xenosim, level 2 | identical (after fix 1) | defect 2 not compiler-dependent |
+| solids4foam built `-O2` vs `-O3` on LINUX_SERVER, level 2 | identical (after fix 1) | defect 2 not compiler-dependent |
 | dump of the point-transfer weights, level 2 | all 6601 points have weights (1/3, 1/3, 1/3) | **defect 2 = degenerate barycentric fallback** |
 
 ### 12.5 Root cause
@@ -500,7 +500,7 @@ and both fixed.**
    stores x and y, then forms z from the overwritten normal. Builds at `-O2`
    (the EasyBuild OpenFOAM rules) are correct. Effect: the axial wall shear
    was wrong (by up to 2.5x on the first step; 1.5-3% in `u_z,min`) on
-   xenosim at every level. Fix: named normal field in every fluid model, and
+   LINUX_SERVER at every level. Fix: named normal field in every fluid model, and
    the same pattern removed from `newtonIcoFluid` and the `solidTractions`
    function object (solids4foam commit `635ff464f`). The hazard is in
    OpenFOAM's field algebra itself and should be reported to OpenCFD.
@@ -515,7 +515,7 @@ and both fixed.**
    The smeared transfer broke the x-y symmetry of the quarter tube (solid
    wall force x and y 0.3% apart) and, because the average depends on which
    triangle the addressing search picks, results depended on decomposition
-   (xenosim level 2: 0.16000 mm on 8 ranks, 0.16029 on 32) and build. Fix: a
+   (LINUX_SERVER level 2: 0.16000 mm on 8 ranks, 0.16029 on 32) and build. Fix: a
    scale-invariant weight computation (`triangleWeights.H`, solids4foam
    commit `0ff7f462b`).
 
@@ -530,19 +530,19 @@ After both fixes:
 
 | | u_r,max (mm) | u_z,min (mm) | t_arr (ms) | c_p (m/s) |
 |---|---:|---:|---:|---:|
-| L1 xenosim (4 ranks) / MeluXina (8) | 0.15978 / 0.15978 | -0.08819 / -0.08819 | 5.873 / 5.873 | 4.654 / 4.654 |
-| L2 xenosim (8) / MeluXina (32) | 0.15946 / 0.15946 | -0.08659 / -0.08659 | 5.843 / 5.843 | 4.635 / 4.634 |
+| L1 LINUX_SERVER (4 ranks) / MeluXina (8) | 0.15978 / 0.15978 | -0.08819 / -0.08819 | 5.873 / 5.873 | 4.654 / 4.654 |
+| L2 LINUX_SERVER (8) / MeluXina (32) | 0.15946 / 0.15946 | -0.08659 / -0.08659 | 5.843 / 5.843 | 4.635 / 4.634 |
 
 **Platform uncertainty in `u_z,min(A)`: below 0.01% (no difference at the
 resolution of the reported digits on levels 1 and 2; on the level-1 and
 level-2 first-step reproducers the wall forces agree to 12 significant
 digits).** It is two orders of magnitude below
 the level-2-to-3 change. Level 3 was computed once (MeluXina, 128 ranks); a
-second level-3 run on xenosim was not possible within the queue (estimated
+second level-3 run on LINUX_SERVER was not possible within the queue (estimated
 start a week later), so the level-3 platform agreement is inferred from
 levels 1 and 2 and from the now rank-independent formulation.
 
-Corrected three-level study (both fixes; L1-L2 xenosim, L3 MeluXina; Δt
+Corrected three-level study (both fixes; L1-L2 LINUX_SERVER, L3 MeluXina; Δt
 halved with the mesh; `c_p` with probes off the cell faces):
 
 | Quantity | L1 | L2 | L3 | Δ1→2 | Δ2→3 | Order | Verdict |
@@ -589,7 +589,7 @@ accuracy); Robin-Neumann and IQN-ILS agree to 0.07% (history 0.26%).
   manuscript (recorded on an Apple M1 with the defective point transfer on
   level 2): use the table in 12.6. The FE/FV time-integration conclusion and
   its numbers are confirmed (Euler L1 `u_r,max` 0.12241 mm, against 0.12233 mm
-  on xenosim before the fixes).
+  on LINUX_SERVER before the fixes).
 - **`u_r,max` and the time-integration conclusion are not affected by the
   platform question** (u_r,max agreed to 0.1% even before the fixes; the
   Euler damping is 0.036-0.038 mm in every variant).

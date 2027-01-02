@@ -164,7 +164,7 @@ Every step met the tolerance except the first step of level 2 (below).
 
 The solids4foam values are those of the backward mesh study on the corrected meshes (Philip on #92, and
 `../3dtube_level3_corrected_ecore/` for level 3). The peak times at levels 1 and 2 were not given for the
-corrected meshes and are old-mesh values (`../3dtube_level3_ecore/`).
+corrected meshes and are old-mesh values (`../3dtube_level3_linux_server_2/`).
 
 - **u_z,min.** The 7% gap at level 1 is consistent with a mesh effect. The two codes approach from
   opposite sides, and Kratos level 2 is within 0.2% of solids4foam's level 3.
@@ -377,7 +377,7 @@ are the same):
 ```bash
 D=<solids4foam>/tutorials/fluidSolidInteraction/3dTube/verification/scripts/tube_3d_verification.py
 python scripts/tube_qoi.py $D runs/f2_dt1.25e-5_bdf2_amg runs/f1_dt2.5e-5_bdf2_amg --out results/step2_bdf2/summary_levels12.md
-python scripts/arrival_time.py $D ../3dtube_level3_ecore/mesh_robin_backward_pz7.8125e-05.csv \
+python scripts/arrival_time.py $D ../3dtube_level3_linux_server_2/mesh_robin_backward_pz7.8125e-05.csv \
     results/arrival_time/solids4foam_level1_rerun runs/f1_dt2.5e-5_bdf2_amg runs/f2_dt1.25e-5_bdf2_amg \
     --corrected ../3dtube_level3_corrected_ecore/mesh_robin_backward.csv \
     --out results/arrival_time/arrival_time.md --csv results/arrival_time/pointA_level1.csv

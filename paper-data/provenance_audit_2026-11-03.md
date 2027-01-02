@@ -32,17 +32,17 @@ lower bound is the first commit of the case's `verification/` driver.
   fixedRelaxation arm with RF 1.0, so the #492 default change does not affect the results. #492's
   own commit message lists RF 1 cases as unchanged.
 - README text on platform:
-  - ring: "Recorded with OpenFOAM v2412 on xenosim with `./Allverify --cores 32`".
+  - ring: "Recorded with OpenFOAM v2412 on linux_server with `./Allverify --cores 32`".
   - collapsible: "OpenFOAM v2412 and PETSc 3.24 on Linux, one case per core on a Slurm node (the
-    static study also on macOS with PETSc 3.22)". PETSc 3.24 exists only on xenosim (MeluXina has
-    3.22.0), so "Linux" here is xenosim.
+    static study also on macOS with PETSc 3.22)". PETSc 3.24 exists only on linux_server (MeluXina has
+    3.22.0), so "Linux" here is linux_server.
   - FSI1/FSI2: "OpenFOAM v2412 on an Apple M1 Ultra".
   - Mok: "OpenFOAM v2412 on an Apple Silicon Mac Studio".
   - blob: "OpenFOAM v2512 on Linux, with `--cores 4`".
 - No README states a commit hash or a date for its own results.
-- On xenosim I found no surviving run directories for the September ring, collapsible or blob
+- On linux_server I found no surviving run directories for the September ring, collapsible or blob
   runs (only the 2026-10-09 PR #546 A/B copies under `~/scratch/pr546`).
-- A xenosim build `~/OpenFOAM/philipc-v2412-verif` exists: system v2412, solids4foam
+- A linux_server build `~/OpenFOAM/philipc-v2412-verif` exists: system v2412, solids4foam
   `fc4304f0` (2026-09-25), built 2026-09-27 19:04. It is an ancestor of the ring and collapsible
   commits and probably served those runs, but no log ties it to them.
 
@@ -75,15 +75,15 @@ WM_COMPILER=Clang  WM_COMPILE_OPTION=Opt  WM_OPTIONS=darwin64ClangDPInt32Opt  WM
 
 ### (b) womersleyTube (`a507bfd41`, PR #533)
 
-Platform is xenosim (Linux), confirmed:
+Platform is linux_server (Linux), confirmed:
 
-- `paper-data/r1_audit/r1_audit_cases.csv` rows 5-9 say "xenosim".
-- The run directory exists on xenosim at
+- `paper-data/r1_audit/r1_audit_cases.csv` rows 5-9 say "linux_server".
+- The run directory exists on linux_server at
   `~/OpenFOAM/philipc-v2512/solids4foam.development/.claude/worktrees/bridge-cse_01AqCKp8LYUDtr4rN1ZcgPAw/tutorials/fluidSolidInteraction/womersleyTube/verification/work/`.
-- Its logs give `Build : _87ed40d2-20251219 OPENFOAM=2512`, `Host : xenosim`, Date Oct 03 2026,
+- Its logs give `Build : _87ed40d2-20251219 OPENFOAM=2512`, `Host : linux_server`, Date Oct 03 2026,
   start times 23:19:36-42.
 
-Timing against the commits (xenosim reflog):
+Timing against the commits (linux_server reflog):
 
 - The runs started after `e76f9cffc` (2026-10-03 22:58) and before `a507bfd41`
   (2026-10-04 07:53), which recorded them.
@@ -92,12 +92,12 @@ Timing against the commits (xenosim reflog):
 
 Compiler and libraries:
 
-- xenosim has gcc 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04.3).
+- linux_server has gcc 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04.3).
 - `/usr/lib/openfoam/openfoam2512/wmake/rules/linux64Gcc/c++Opt` has `c++OPT = -O3`, and
   `General/common/c++Opt` has `-O3`.
 - PETSc is 3.24.1 (see 3).
 
-Answer: **GCC 11.4, -O3, xenosim.** Confidence: high.
+Answer: **GCC 11.4, -O3, linux_server.** Confidence: high.
 
 ### (c) v2512 on MeluXina (qm-a421 env: a421f063d tolerance sweeps, Mok and collapsible reruns; also FSI3 8x')
 
@@ -151,30 +151,30 @@ Confidence: high.
   **3.22.0.** High.
 - **MeluXina s4f-verif-v2412:** `module load OpenFOAM/v2412-foss-2024a PETSc/3.22.0-foss-2024a`;
   lib NEEDED `libpetsc.so.3.22`. **3.22.0.** High.
-- **xenosim:**
+- **linux_server:**
   - `/opt/petsc/current -> 3.24` (link dated 2025-11-06 11:59).
   - In `/opt/petsc/3.24/lib`, `libpetsc.so -> libpetsc.so.3.024.1`, file dated 2025-11-06 11:50.
   - `libpetsc.so.3.023.5` (2025-08-25) is still present, reachable only via the
     `libpetsc.so.3.023` soname link.
-  - Every solids4foam build found on xenosim (2025-12 to 2026-11, including
+  - Every solids4foam build found on linux_server (2025-12 to 2026-11, including
     philipc-v2412-verif, ht_prod, philipc-v2512*) has NEEDED `libpetsc.so.3.024`.
-  - So every xenosim run in this campaign (2026) used **PETSc 3.24.1**. 3.23.5 was current only
+  - So every linux_server run in this campaign (2026) used **PETSc 3.24.1**. 3.23.5 was current only
     from 2025-08-25 to 2025-11-06, before the campaign. High.
 - ht_prod uses `source /etc/profile.d/petsc.sh`, which points to /opt/petsc, so 3.24.1.
 
 ## 4. OpenFOAM release of the FSI3 corrected 1x'-4x' runs
 
 - `paper-data/hronturek_fsi3_4x_findings.md` §20 does not name the platform of the 1x'-4x'
-  coupled runs. §21.1 implies xenosim ("platform (MeluXina against xenosim, coupled 1x' and 2x'
+  coupled runs. §21.1 implies linux_server ("platform (MeluXina against linux_server, coupled 1x' and 2x'
   to 6 s)").
-- On xenosim, `~/ht_prod/work/c_{1x,2x,4x}_*` (exactly the case names in
+- On linux_server, `~/ht_prod/work/c_{1x,2x,4x}_*` (exactly the case names in
   `hronturek_production_coupled_runs.csv`) have:
   - `log.solids4Foam` headers `Build : _87ed40d2-20251219 OPENFOAM=2512 version=2512`,
-    `Host : xenosim`;
+    `Host : linux_server`;
   - dates 2026-10-11 to 2026-10-13;
   - nProcs 4-24.
 - `~/ht_prod/env_prod.sh` reads "Production build: solids4foam verification/hronturek-production
-  (incl. PR #554), v2512, GCC 11.4 -O3, xenosim". Its `FOAM_USER_LIBBIN=~/ht_prod/build/lib`
+  (incl. PR #554), v2512, GCC 11.4 -O3, linux_server". Its `FOAM_USER_LIBBIN=~/ht_prod/build/lib`
   holds a lib built 2026-10-11 09:25 with GCC 11.4.0.
 - The source tree `~/ht_prod/s4f` is at `30d6e22f3` (2026-10-11 09:19, "Merge PR #554
   branch ... into the HronTurek second-order study").
@@ -185,7 +185,7 @@ Confidence: high.
   runs are cold starts, so #555 is irrelevant to them.
 - Neither commit contains #546. Both contain #492.
 - Answer: **OpenFOAM v2512 (Ubuntu package 2512, build _87ed40d2-20251219), GCC 11.4 -O3,
-  PETSc 3.24.1, xenosim, solids4foam 30d6e22f3.** High.
+  PETSc 3.24.1, linux_server, solids4foam 30d6e22f3.** High.
 - The 8x' row: env-ht8.sh says "30d6e22f3 + PR #562 / 541f5b008"; README recorded at
   `636d567c6`.
 
@@ -251,15 +251,15 @@ Top-surface u_y (point A) from `f356c3242:.../four_level_partitioned_monolithic.
 
 | Row | solids4foam | OpenFOAM | Compiler | Platform | #546 |
 |---|---|---|---|---|---|
-| ringAddedMass | `0a3719424` (README; pre-#492, explicit predictor) | v2412 | GCC 11.4 `-O3` | Linux (xenosim) | before |
-| womersleyTube | `a507bfd41` (PR #533) | v2512 | GCC 11.4 `-O3` | Linux (xenosim) | before |
-| collapsibleChannel | `8a7a13942`, `c59dbf84a` (README); mesh-study figure `a421f063d`† | v2412; v2512 | GCC 11.4 `-O3`; Apple Clang `-O3` (static); GCC 13.3 `-O2`‡ | Linux (xenosim); macOS (static); MeluXina | before; after |
+| ringAddedMass | `0a3719424` (README; pre-#492, explicit predictor) | v2412 | GCC 11.4 `-O3` | Linux (linux_server) | before |
+| womersleyTube | `a507bfd41` (PR #533) | v2512 | GCC 11.4 `-O3` | Linux (linux_server) | before |
+| collapsibleChannel | `8a7a13942`, `c59dbf84a` (README); mesh-study figure `a421f063d`† | v2412; v2512 | GCC 11.4 `-O3`; Apple Clang `-O3` (static); GCC 13.3 `-O2`‡ | Linux (linux_server); macOS (static); MeluXina | before; after |
 | Hron–Turek FSI1, FSI2 | `223adae07`, `18a052637` (README) | v2412 | Apple Clang `-O3` | macOS | before |
-| FSI3 corrected 1x'–4x' | `30d6e22f3` (cold starts; `636d567c6` adds only the restart fix #555) | v2512 | GCC 11.4 `-O3` | Linux (xenosim) | before; 2-D argument |
+| FSI3 corrected 1x'–4x' | `30d6e22f3` (cold starts; `636d567c6` adds only the restart fix #555) | v2512 | GCC 11.4 `-O3` | Linux (linux_server) | before; 2-D argument |
 | FSI3 corrected 8x' | `30d6e22f3` + #562, recorded at `636d567c6` | v2512 | GCC 13.3 `-O2`‡ | MeluXina | before; 2-D argument |
 | mokLidDrivenCavity | `ba5decc67`, `6e69ddb6c` (README); coupling test `a421f063d`† | v2412; v2512 | Apple Clang `-O3`; GCC 13.3 `-O2`‡ | macOS; MeluXina | before; after |
 | cavityFlexibleBottom* | `0698d55cd` (results `5f6f7a6da`) | v2512 | Apple Clang `-O3` | macOS | after |
-| blobInTreacle* | `14672e1d6` (README; pre-#492, explicit predictor) | v2512 | n.r. (GCC 11.4 `-O3` if xenosim) | Linux | before |
+| blobInTreacle* | `14672e1d6` (README; pre-#492, explicit predictor) | v2512 | n.r. (GCC 11.4 `-O3` if linux_server) | Linux | before |
 | Tolerance sweeps | `a421f063d` | v2512 | GCC 13.3 `-O2`‡ | MeluXina | after |
 
 ‡ For v2512 on MeluXina the full flags are `-O2 -fno-tree-vectorize -march=znver2`
@@ -271,22 +271,22 @@ Suggested caption and footnote text:
 - Replace "README: values recorded ... by commit 7c928c55" with "README: commit that recorded
   the values in the case's verification README (all precede PRs #492 and #546; every recorded
   run sets `predictor yes` explicitly or uses RF 1)".
-- Add a PETSc line: "PETSc 3.24.1 (xenosim), 3.22.0 (MeluXina), 3.22.2 (macOS)".
+- Add a PETSc line: "PETSc 3.24.1 (linux_server), 3.22.0 (MeluXina), 3.22.2 (macOS)".
 
 ## Genuinely unrecoverable (or only inferable)
 
 - The exact working-tree state at run time for any README result. Commits are upper bounds;
-  no logs survive on xenosim for ring, collapsible or blob, and the Mac runs were not checked
+  no logs survive on linux_server for ring, collapsible or blob, and the Mac runs were not checked
   for surviving logs.
-- blobInTreacle platform host and compiler: the README says only "Linux". xenosim (GCC 11.4
+- blobInTreacle platform host and compiler: the README says only "Linux". linux_server (GCC 11.4
   -O3, PETSc 3.24.1) is the likely host but is not confirmed by any log.
 - Exact Apple clang build string for the macOS runs. Binaries record only SDK 27.0 / ld 27037.1;
   the current 21.0.0 (clang-2100.4.1.1) comes from Xcode 27.2, updated 2026-10-31, after those
   builds.
-- Whether the ring and collapsible xenosim runs used the `philipc-v2412-verif` build
+- Whether the ring and collapsible linux_server runs used the `philipc-v2412-verif` build
   (`fc4304f0`) or a build of the branch commit. Code identity between the two is not
   established.
-- FEBio-ring row, solids4foam side: the s4f numbers are the README values (v2412, xenosim,
+- FEBio-ring row, solids4foam side: the s4f numbers are the README values (v2412, linux_server,
   `0a3719424`) per `febio_ring_added_mass/tools/phaseD_results.py:191`, so its OpenFOAM
   "n.r." can become v2412. `1576edcc` is the tutorial definition the FEBio model was built
   from, not the s4f run commit.
@@ -308,10 +308,10 @@ Commands were read-only (file listings, `readelf -p .comment`, `git log`, build 
   Applies to: ring (Table tab:ring, tolerance sweep), FSI3 Gmsh L1-L2 and L1 checks, FSI3
   block-structured 4x, 3dTube time-step/StVK/axisymmetric runs, Hessenthaler, FEBio-ring
   solids4foam side.
-- **xenosim, blobInTreacle.** The values of the paper (steady u_x 0.124852, 0.135581,
+- **linux_server, blobInTreacle.** The values of the paper (steady u_x 0.124852, 0.135581,
   0.139075, 0.139948 m; order 2.002; extrapolated 0.140238 m) are those of
   `~/OpenFOAM/philipc-v2512/mok128/s4f/runs/blob_fs_r0/verification/postProcessing/
-  verification_summary.md` (run Nov 10 2026, `Host : xenosim`, `Build : _87ed40d2-20251219`,
+  verification_summary.md` (run Nov 10 2026, `Host : linux_server`, `Build : _87ed40d2-20251219`,
   4 ranks). The build is `~/OpenFOAM/philipc-v2512/mok128` (`env.sh`: system OpenFOAM v2512,
   solids4foam 206437983, clean tree; tutorial files of PR #694 in the run directory);
   `build.log` has 359 compile lines, all `-O3`, none with `-march`; the library's

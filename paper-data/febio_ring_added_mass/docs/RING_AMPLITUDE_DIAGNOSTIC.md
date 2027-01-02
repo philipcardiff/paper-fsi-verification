@@ -45,7 +45,7 @@ Part 1 found a wet-only third-harmonic content h3/A = 3.4e-5 in the strong M2 ba
 ## 2. Run record (read from the log, `time.txt`, `report.json`; not from the exit code)
 | | baseline D3 (V0 = 1.5e-3) | half amplitude (V0 = 0.75e-3) |
 |---|---|---|
-| Slurm job / cores / partition | 13720 / 1 / main | **14084 / 4 / main** (host xenosim) |
+| Slurm job / cores / partition | 13720 / 1 / main | **14084 / 4 / main** (host LINUX_SERVER) |
 | input sha256 | df4b891a...fcef | **97f49261...6d40** |
 | termination | normal | **`N O R M A L   T E R M I N A T I O N` in the log; exit code 0 only recorded** |
 | steps converged | 400 / 400 | **400 / 400 (400 `converged at time` lines)** |

@@ -10,9 +10,9 @@ import sys
 
 C = sys.argv[1]
 err = list(csv.DictReader(open(os.path.join(C, "errors.csv"))))
-CHK = os.path.join(C, "errors_xenosim_check.csv")
-# xenosim reruns of the final configuration, the baseline of the series run on xenosim
-err += [dict(r, series=r["series"] + "@xenosim") for r in csv.DictReader(open(CHK))] if os.path.exists(CHK) else []
+CHK = os.path.join(C, "errors_linux_server_check.csv")
+# LINUX_SERVER reruns of the final configuration, the baseline of the series run on LINUX_SERVER
+err += [dict(r, series=r["series"] + "@LINUX_SERVER") for r in csv.DictReader(open(CHK))] if os.path.exists(CHK) else []
 cpl = list(csv.DictReader(open(os.path.join(C, "coupling.csv"))))
 td = list(csv.DictReader(open(os.path.join(C, "tdiff.csv"))))
 se = list(csv.DictReader(open(os.path.join(C, "sextrap.csv"))))
@@ -71,7 +71,7 @@ print("\n### Relative change of the combined errors against the final configurat
 print("| series | n | " + " | ".join(Q) + " | U_Linf | p_Linf |\n|---|---|" + "---|" * (len(Q) + 2))
 for s in ("c-A-sin4-leg6", "c-R-sin4-leg6", "c-A-sin4-all7", "c-R-sin4-all7", "c-A-sin4-ddtc", "c-A-sin4-nO1",
           "c-A-sin4-noFC", "c-A-sin4-noSSG"):
-    base = ("c-A-sin4" if "-A-" in s else "c-R-sin4") + "@xenosim"
+    base = ("c-A-sin4" if "-A-" in s else "c-R-sin4") + "@LINUX_SERVER"
     for n in NS:
         a = [e(s, n, q) for q in Q] + [e(s, n, q, norm="Linf") for q in QI]
         b = [e(base, n, q) for q in Q] + [e(base, n, q, norm="Linf") for q in QI]
@@ -84,10 +84,10 @@ for base in ("c-A-sin4", "c-R-sin4"):
         print("- %s %d->%d: %s" % (base, n, 2 * n, ", ".join("%s %.0f%%" % (q, 100 * abs(e(base, n, q) / e(base, 2 * n, q) - 1))
                                                          for q in Q[:-1])))
 
-print("\n### Final configuration repeated on xenosim, relative to Sonic\n")
+print("\n### Final configuration repeated on LINUX_SERVER, relative to Sonic\n")
 for base in ("c-A-sin4", "c-R-sin4"):
     for n in NS:
-        print("- %s %d: %s" % (base, n, ", ".join("%s %+.1e" % (q, e(base + "@xenosim", n, q) / e(base, n, q) - 1) for q in Q)))
+        print("- %s %d: %s" % (base, n, ", ".join("%s %+.1e" % (q, e(base + "@LINUX_SERVER", n, q) / e(base, n, q) - 1) for q in Q)))
 
 print("\n### Coupling statistics\n")
 print("| series | n | dt | mean it | max it | at max | max r1 | max r2 | wall s | ranks | machine |\n|---|---|---|---|---|---|---|---|---|---|---|")

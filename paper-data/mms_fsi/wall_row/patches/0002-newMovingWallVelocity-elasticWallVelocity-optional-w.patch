@@ -1,5 +1,5 @@
 From f4560865c0ce40d5991aa620bbf94e87785b539f Mon Sep 17 00:00:00 2001
-From: Philip Cardiff <philip.cardiff@ucd.ie>
+From: Philip Cardiff <EMAIL>
 Date: Thu, 24 Dec 2026 11:24:45 +0000
 Subject: [PATCH 2/2] newMovingWallVelocity, elasticWallVelocity: optional
  wall-face velocity gradient

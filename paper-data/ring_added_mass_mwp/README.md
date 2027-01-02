@@ -17,7 +17,7 @@ sweep (`../tolerance_sweeps/ring_strong_m2_n100_strict_iqn_mwp.csv`).
   enclosed fluid) instead of `zeroGradient`. The Robin-Neumann runs use
   `elasticWallPressure` with the viscous term (`viscousTerm yes`, the default).
 - **Earlier values:** the zero-gradient results (solids4foam
-  `ringAddedMass/verification/README.md`, v2412, xenosim) are listed next to the
+  `ringAddedMass/verification/README.md`, v2412, LINUX_SERVER) are listed next to the
   new ones in `tables.md`.
 
 ## Files

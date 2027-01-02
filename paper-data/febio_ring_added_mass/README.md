@@ -19,7 +19,7 @@ New runs in `runs/ringNext/` (all inputs regenerated and hash-checked by `reprod
 - **FEBio initial-condition defect**: in v4.13, a `math`-expression `initial fluid velocity` IC crashes (segmentation fault). Workaround used for every wet run: one constant-vector IC per fluid node (`--ic-mode pernode`), with the compatible potential-flow field. The pristine v4.13 binary is used throughout; a source patch exists locally and was never used for results. A report for FEBio is being drafted separately.
 
 ## Build and solver provenance
-FEBio v4.13 built in user space from the tagged source with Intel MKL (Pardiso, non-symmetric); binary sha256 is in each `run_meta_start.json`. Fluid-FSI module, generalized-alpha rhoi = 1, full Newton, `reform_each_time_step`, tolerances dtol = vtol = ftol = 1e-6, etol = 1e-8, rtol = 1e-10, 1-8 cores per run (see update above), Slurm partition `main`, host xenosim (shared node).
+FEBio v4.13 built in user space from the tagged source with Intel MKL (Pardiso, non-symmetric); binary sha256 is in each `run_meta_start.json`. Fluid-FSI module, generalized-alpha rhoi = 1, full Newton, `reform_each_time_step`, tolerances dtol = vtol = ftol = 1e-6, etol = 1e-8, rtol = 1e-10, 1-8 cores per run (see update above), Slurm partition `main`, host LINUX_SERVER (shared node).
 
 ## Reproduce
 1. `./reproduce.sh` regenerates the final inputs from the generator and compares them with the shipped inputs (hash), then rebuilds all CSVs and figures D1-D5 from the stored run outputs. This needs only Python 3 with numpy/matplotlib.

@@ -4,10 +4,10 @@ This is an independent-code solution of the steady cavityFlexibleBottom problem 
 
 ## Blind provenance
 
-These results were computed **blind** and posted to #36 before any comparison (comment of 16 November 2026, https://github.com/philipcardiff/paper-fsi-verification/issues/36#issuecomment-6928621052).
+These results were computed **blind** and posted to #36 before any comparison (comment of 16 November 2026, https://PAPER_REPOSITORY/issues/36#issuecomment-6928621052).
 - The case definition comes only from the solids4foam tutorial `tutorials/fluidSolidInteraction/cavityFlexibleBottom` at `development` commit `1b5ab09` (`1b5ab0963c847cd9a6d64937f0397434d7b054ef`): the description and geometry in its README, and its case files (`system/`, `constant/`, `0/`).
 - Not consulted before the numbers were posted: the tutorial's `verification/` directory, its result plots and gnuplot scripts, the README's results/literature/verification sections, the paper's cavity section, the cavity folders in `paper-data/`, `simulationData/`, and the ANSYS/COMSOL results.
-- The references were opened only after the solids4foam sequence was shared on #36 (19 November 2026, https://github.com/philipcardiff/paper-fsi-verification/issues/36#issuecomment-7015729752). No run, setting or value in this package was changed afterwards; the comparison section and `scripts/compare_references.py` are the only additions.
+- The references were opened only after the solids4foam sequence was shared on #36 (19 November 2026, https://PAPER_REPOSITORY/issues/36#issuecomment-7015729752). No run, setting or value in this package was changed afterwards; the comparison section and `scripts/compare_references.py` are the only additions.
 
 ## Platform
 

@@ -1,4 +1,4 @@
-# PHASE D COMPUTATIONAL COST (FEBio v4.13, 1 core each, shared node xenosim)
+# PHASE D COMPUTATIONAL COST (FEBio v4.13, 1 core each, shared node LINUX_SERVER)
 Source: `results/phaseD_febio_summary.csv` (time.txt via `/usr/bin/time -v`). All FEBio runs: Slurm `main`, 1 core, MKL Pardiso (Phase A measured poor thread scaling, hence 1 core; no new scaling test was run), 400 steps.
 
 | case | nodes | wall | CPU-h | peak RSS |

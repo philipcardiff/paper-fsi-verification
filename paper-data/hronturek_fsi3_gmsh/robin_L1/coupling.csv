@@ -1,3 +1,3 @@
 run,coupling,outerCorrTolerance,nOuterCorr,coupled_steps_t2_6,iter_mean_t2_6,iter_max_t2_6,iter_mean_qoi_window,iter_max_qoi_window,steps_at_nOuterCorr,r1_accept_median,r1_accept_max,clocktime_coupled_t2_6.2_s,clocktime_total_t0_6.2_s,node,slurm_job,source_of_iteration_counts
-g1 (baseline),IQN-ILS,1e-6,50,20000,5.05,20,4.87,,0,5.68e-07,9.99993e-07,33509,34959,sonic90,,log.solids4Foam (residual1 lines per step minus 1; as ../coupling.csv)
-g1_robin,Robin-Neumann (fixedRelaxation 1),1e-6,300,20000,8.85,18,8.24,11,0,3.28e-07,9.99856e-07,47416,48879,sonic84,1202503 (t = 2-6.2; test 1199727 to t = 2.1),fsiResiduals.dat (last outerCorrector per step = residual1 lines in the log minus 1)
+g1 (baseline),IQN-ILS,1e-6,50,20000,5.05,20,4.87,,0,5.68e-07,9.99993e-07,33509,34959,NODE,,log.solids4Foam (residual1 lines per step minus 1; as ../coupling.csv)
+g1_robin,Robin-Neumann (fixedRelaxation 1),1e-6,300,20000,8.85,18,8.24,11,0,3.28e-07,9.99856e-07,47416,48879,NODE,1202503 (t = 2-6.2; test 1199727 to t = 2.1),fsiResiduals.dat (last outerCorrector per step = residual1 lines in the log minus 1)

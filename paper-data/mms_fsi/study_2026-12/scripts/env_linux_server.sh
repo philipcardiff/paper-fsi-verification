@@ -1,4 +1,4 @@
-# xenosim: OpenFOAM v2512 (system package) + PETSc 3.24 + solids4foam development 0fcb7307c (MMS revision study, second batch)
+# LINUX_SERVER: OpenFOAM v2512 (system package) + PETSc 3.24 + solids4foam development 0fcb7307c (MMS revision study, second batch)
 source /usr/lib/openfoam/openfoam2512/etc/bashrc
 export WM_PROJECT_USER_DIR=${WM_PROJECT_USER_DIR_MMS:?set to the user directory of the build}
 export FOAM_USER_APPBIN=$WM_PROJECT_USER_DIR/platforms/$WM_OPTIONS/bin

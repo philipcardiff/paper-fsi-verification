@@ -6,14 +6,14 @@ Source of Table `tab:mms_fsi`, Fig. `fig:mms_fsi_convergence` and Table `tab:ref
 
 - solids4foam `development` 0fcb7307c (with #756, #776 and #777), OpenFOAM v2512, PETSc 3.24, no local changes.
 - **Sonic** (UCD, Xeon Gold 6542Y, GCC 11.5, OpenMPI 5.0.5, PETSc 3.24.1): every series of the first batch, including `c-A-sin4`, `c-R-sin4`, `s-A-sin4`, `t-A-sin4`. Environment `scripts/env.sh`.
-- **xenosim** (UCD, Linux, system OpenFOAM v2512 package, PETSc 3.24): the second batch, i.e. `c-{A,R}-sin4-leg6`, `c-{A,R}-sin4-all7`, `s-R-sin4`, `t-R-sin4`, `c-A-sin4-{ddtc,nO1,noFC,noSSG}`, `t-A-sin4-ddtc`. Environment `scripts/env_xenosim.sh`. The column `machine` of the CSV files says where each run was made.
-- **Cross-machine check:** `c-A-sin4` and `c-R-sin4` were repeated on xenosim (`results/errors_xenosim_check.csv`). Robin–Neumann agrees to 2e-9 on every level and Aitken to 1e-8 on n ≤ 32. On n64 and n128 the Aitken runs differ by up to 5.6e-4 and 1.6e-2 (pressure, n128); this is the sensitivity of the Aitken iteration at tolerance 1e-6 to round-off. The settings and tolerance comparisons below are made against the xenosim rerun (same machine).
+- **LINUX_SERVER** (UCD, Linux, system OpenFOAM v2512 package, PETSc 3.24): the second batch, i.e. `c-{A,R}-sin4-leg6`, `c-{A,R}-sin4-all7`, `s-R-sin4`, `t-R-sin4`, `c-A-sin4-{ddtc,nO1,noFC,noSSG}`, `t-A-sin4-ddtc`. Environment `scripts/env_linux_server.sh`. The column `machine` of the CSV files says where each run was made.
+- **Cross-machine check:** `c-A-sin4` and `c-R-sin4` were repeated on LINUX_SERVER (`results/errors_linux_server_check.csv`). Robin–Neumann agrees to 2e-9 on every level and Aitken to 1e-8 on n ≤ 32. On n64 and n128 the Aitken runs differ by up to 5.6e-4 and 1.6e-2 (pressure, n128); this is the sensitivity of the Aitken iteration at tolerance 1e-6 to round-off. The settings and tolerance comparisons below are made against the LINUX_SERVER rerun (same machine).
 
 ## Final configuration
 
 `fluxConsistentPatches (outlet)`; `nOuterCorrectors 2`; `ddtCorr no`; `tractionPatchSurfaceGradient yes`; `requireAllResidualMeasures yes`, outer tolerance 1e-6, `nOuterCorr 1000`; solid `snes_atol 1e-13` (the round-off floor of the Newton residual). Robin–Neumann: `elasticWallPressure` with the viscous term, Robin pressure and flux tolerances 1e-6 and 1e-5 (scaled by 0.1 with the outer tolerance). The sin⁴ runs start from zero fields (no `--exactOldTime`).
 
-`scripts/series.py list` prints every case and its `makeCase.py` arguments (paths of Sonic; on xenosim `$HOME/mmsverif`). Each run directory also has an `ARGS` file.
+`scripts/series.py list` prints every case and its `makeCase.py` arguments (paths of Sonic; on LINUX_SERVER `$HOME/mmsverif`). Each run directory also has an `ARGS` file.
 
 **Manual edits after case generation.** Half-step cases at Δt = 6.25e-4 that stopped at the solid Newton round-off floor were rerun with `snes_stol "1e-12"` (`scripts/resub_stol.sh`): `s-{A,R}` n16, n32; `s-A-sin4` n16, n32, n64; `s-R-sin4` n16, n32. `s-A-sin4` n64 at Δt = 6.25e-4 also used `outerCorrAbsoluteTolerance 1e-10`, as the relative residual of the first, nearly motionless step cannot fall below the tolerance.
 
@@ -34,7 +34,7 @@ Coupling: `A` Aitken, `R` Robin–Neumann. Suffixes: `leg6` either-measure test 
 | file | content |
 |---|---|
 | `errors.csv` | L1, L2, L∞ errors at t = 0.1, 0.2, 0.3, 0.4 of every run (columns of `postProcessing/mmsFsiErrors/errors.dat`) |
-| `errors_xenosim_check.csv` | the xenosim repeats of `c-A-sin4`, `c-R-sin4` |
+| `errors_linux_server_check.csv` | the LINUX_SERVER repeats of `c-A-sin4`, `c-R-sin4` |
 | `history.tar.xz` | per-step error history of every run (`history/<series>__<case>.dat`) |
 | `coupling.csv` | coupling iterations per step (mean, max, including the predictor pass), steps at `nOuterCorr`, largest final residual1 and residual2, wall time, ranks |
 | `tdiff.csv` | temporal differences on fixed meshes, ‖e(Δt) − e(Δt/2)‖ (L2, L∞) and their orders (`scripts/tdiff.py`, sequences in `scripts/tdiff_all.py`); fluid errors at each run's own cell centres, solid on the reference mesh |
@@ -45,7 +45,7 @@ Coupling: `A` Aitken, `R` Robin–Neumann. Suffixes: `leg6` either-measure test 
 
 ## scripts/
 
-`series.py` (run matrix: list, make, submit), `run_one.slurm`, `buildlibs.slurm`, `collect.py` (runs → CSV), `merge_results.py` (Sonic + xenosim → `results/`), `tdiff.py`, `tdiff_all.py`, `fdiff.py`, `sextrap.py`, `sextrap_all.sh`, `tables_sin4.py`, `figure_sin4.py` (Fig. `fig:mms_fsi_convergence`: `figure_sin4.py results ../../../figures/mms_convergence.pdf`), `figure_nonrest_diagnostics.py` (the multi-panel diagnostic figure of the non-rest reruns), `resub_stol.sh`, `env.sh`, `env_xenosim.sh`. The scripts take the case generator from `../../case` (override: `MMS_CASE`), write to and read from `runs/` and `collected/` under `MMS_ROOT` (default: the current directory) and load the build with `env.sh` (override: `MMS_ENV`).
+`series.py` (run matrix: list, make, submit), `run_one.slurm`, `buildlibs.slurm`, `collect.py` (runs → CSV), `merge_results.py` (Sonic + LINUX_SERVER → `results/`), `tdiff.py`, `tdiff_all.py`, `fdiff.py`, `sextrap.py`, `sextrap_all.sh`, `tables_sin4.py`, `figure_sin4.py` (Fig. `fig:mms_fsi_convergence`: `figure_sin4.py results ../../../figures/mms_convergence.pdf`), `figure_nonrest_diagnostics.py` (the multi-panel diagnostic figure of the non-rest reruns), `resub_stol.sh`, `env.sh`, `env_linux_server.sh`. The scripts take the case generator from `../../case` (override: `MMS_CASE`), write to and read from `runs/` and `collected/` under `MMS_ROOT` (default: the current directory) and load the build with `env.sh` (override: `MMS_ENV`).
 
 ## Cost
 

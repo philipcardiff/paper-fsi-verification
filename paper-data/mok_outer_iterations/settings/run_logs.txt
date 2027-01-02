@@ -1,5 +1,5 @@
 == base30-dt0.1.out
-Mac-Studio.local
+NODE
 Wed  2 Dec 2026 01:15:14 GMT
 $HOME/OpenFOAM/mokouter-v2512/platforms/darwin64ClangDPInt32Opt/bin/solids4Foam
 3eefd2bb84e8c9bb59ba4a132c5ea407798e3431
@@ -9,7 +9,7 @@ rc=0
 Wed  2 Dec 2026 01:34:56 GMT
 parsed
 == base30-mesh64.out
-Mac-Studio.local
+NODE
 Wed  2 Dec 2026 01:15:14 GMT
 $HOME/OpenFOAM/mokouter-v2512/platforms/darwin64ClangDPInt32Opt/bin/solids4Foam
 3eefd2bb84e8c9bb59ba4a132c5ea407798e3431
@@ -19,7 +19,7 @@ rc=0
 Wed  2 Dec 2026 01:51:11 GMT
 parsed
 == base30-mesh96.out
-Mac-Studio.local
+NODE
 Wed  2 Dec 2026 02:40:29 GMT
 $HOME/OpenFOAM/mokouter-v2512/platforms/darwin64ClangDPInt32Opt/bin/solids4Foam
 3eefd2bb84e8c9bb59ba4a132c5ea407798e3431
@@ -29,7 +29,7 @@ rc=0
 Wed  2 Dec 2026 04:56:40 GMT
 parsed
 == it100-dt0.1.out
-Mac-Studio.local
+NODE
 Wed  2 Dec 2026 01:34:59 GMT
 $HOME/OpenFOAM/mokouter-v2512/platforms/darwin64ClangDPInt32Opt/bin/solids4Foam
 3eefd2bb84e8c9bb59ba4a132c5ea407798e3431
@@ -39,7 +39,7 @@ rc=0
 Wed  2 Dec 2026 02:06:13 GMT
 parsed
 == it100-mesh64.out
-Mac-Studio.local
+NODE
 Wed  2 Dec 2026 01:51:14 GMT
 $HOME/OpenFOAM/mokouter-v2512/platforms/darwin64ClangDPInt32Opt/bin/solids4Foam
 3eefd2bb84e8c9bb59ba4a132c5ea407798e3431
@@ -49,7 +49,7 @@ rc=0
 Wed  2 Dec 2026 02:23:55 GMT
 parsed
 == it100-mesh96.out
-Mac-Studio.local
+NODE
 Wed  2 Dec 2026 03:08:41 GMT
 $HOME/OpenFOAM/mokouter-v2512/platforms/darwin64ClangDPInt32Opt/bin/solids4Foam
 3eefd2bb84e8c9bb59ba4a132c5ea407798e3431
@@ -59,7 +59,7 @@ rc=0
 Wed  2 Dec 2026 05:31:52 GMT
 parsed
 == tight100-dt0.1.out
-Mac-Studio.local
+NODE
 Wed  2 Dec 2026 02:06:16 GMT
 $HOME/OpenFOAM/mokouter-v2512/platforms/darwin64ClangDPInt32Opt/bin/solids4Foam
 3eefd2bb84e8c9bb59ba4a132c5ea407798e3431
@@ -69,7 +69,7 @@ rc=0
 Wed  2 Dec 2026 02:40:25 GMT
 parsed
 == tight100-mesh64.out
-Mac-Studio.local
+NODE
 Wed  2 Dec 2026 02:23:58 GMT
 $HOME/OpenFOAM/mokouter-v2512/platforms/darwin64ClangDPInt32Opt/bin/solids4Foam
 3eefd2bb84e8c9bb59ba4a132c5ea407798e3431
@@ -79,7 +79,7 @@ rc=0
 Wed  2 Dec 2026 03:08:37 GMT
 parsed
 == tight100-mesh96.out
-Mac-Studio.local
+NODE
 Wed  2 Dec 2026 04:56:44 GMT
 $HOME/OpenFOAM/mokouter-v2512/platforms/darwin64ClangDPInt32Opt/bin/solids4Foam
 3eefd2bb84e8c9bb59ba4a132c5ea407798e3431

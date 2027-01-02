@@ -1,4 +1,4 @@
-# Transcribed verbatim from solids4foam ringAddedMass/verification/README.md (commit 1576edcc420b4d858ef12995b5e0620a6b90eea3), section "Reference results", recorded by the s4f authors with OpenFOAM v2412 on xenosim. The raw ringAddedMass_results.csv is not in the repository (ignored output), so these printed values (omega to 6 digits, percentages to 3 decimals) are the original data available; nothing here is reconstructed.
+# Transcribed verbatim from solids4foam ringAddedMass/verification/README.md (commit 1576edcc420b4d858ef12995b5e0620a6b90eea3), section "Reference results", recorded by the s4f authors with OpenFOAM v2412 on LINUX_SERVER. The raw ringAddedMass_results.csv is not in the repository (ignored output), so these printed values (omega to 6 digits, percentages to 3 decimals) are the original data available; nothing here is reconstructed.
 table,level,mesh_factor,steps_per_period,omega_rad_s,error_pct,ratio_error_pct,thin_ring_error_pct,loss_pct,coupling,iter_per_step,time_s
 high-order IQN-ILS,dry,1,100,2.55254,-0.098,,,0.04,,,
 high-order IQN-ILS,dry,2,100,2.55222,-0.110,,,0.04,,,
