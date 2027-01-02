@@ -26,7 +26,7 @@ Residual control of the fluid outer loop refers to the initial residuals of the 
 		Manufactured FSI & linear & Gauss & BDF2 & displacement Laplacian, $d^{-2}$ & $\le100$; $p$, $\mathbf{U}$ $10^{-5}$ & 2 / 1 & $10^{-12}$ \\
 		Collapsible channel & linear & Gauss & BDF2 & velocity Laplacian, $d^{-2}$ & 1, no control & 3 / 1 & $10^{-8}$ \\
 		Turek--Hron FSI1 & linear-upwind & LS & BDF2 (pseudo) & velocity Laplacian, $d^{-2}$, $d$ to flag and cylinder & 3, no control & 3 / 1 & $10^{-9}$ \\
-		Turek--Hron FSI2, FSI3 & linear-upwind & LS & BDF2 & linear elastic pseudo-solid, stiffness $d^{-1}$$^{\,a}$, $d$ to flag and cylinder & 3, no control & 3 / 1 & $10^{-9}$ \\
+		Turek--Hron FSI2, FSI3 & linear-upwind & LS & BDF2 & linear elastic pseudo-solid, stiffness $d^{-1}$$^{\,a,c}$, $d$ to flag and cylinder & 3, no control & 3 / 1 & $10^{-9}$; $p$ also $10^{-2}$ relative$^{\,d}$ \\
 		Flexible-bottom cavity & linear-upwind & LS & BDF1 (pseudo) & velocity Laplacian, $d^{-2}$ & 1, no control & 3 / 1 & $10^{-6}$ (L4: $10^{-8}$) \\
 		Mok cavity & linear-upwind & LS & BDF2 & displacement Laplacian, $d^{-2}$, $d$ to membrane, inlet and outlet; no non-orthogonal correction & $\le200$, relaxed ($p$ 0.3, $\mathbf{U}$ 0.7); $p$ $10^{-5}$, $\mathbf{U}$ $10^{-7}$ & 3 / 1 & $10^{-9}$ \\
 		Beam in cross-flow & linear-upwind & LS & BDF2 (pseudo) & velocity Laplacian, $d^{-2}$ & $\le50$; $p$, $\mathbf{U}$ $10^{-6}$ & 3 / 1 & $10^{-10}$ \\
@@ -34,7 +34,9 @@ Residual control of the fluid outer loop refers to the initial residuals of the 
 		3-D tube & linear-upwind & LS & BDF2 & velocity Laplacian, $d^{-2}$ & $\le20$; $\mathbf{U}$ $10^{-5}$ (wedge: $\le50$; $p$ $10^{-8}$) & 3 / 1 & $10^{-3}$, relative \\
 		Hessenthaler flap & linear 75\%, linear-upwind 25\% & LS & BDF2 & velocity Laplacian, $d^{-2}$ & $\le20$; $p$, $\mathbf{U}$ $10^{-5}$ & 3 / 1 & $p$ $10^{-7}$ or $10^{-2}$ relative, $\mathbf{U}$ $10^{-8}$ \\
 		\bottomrule
-		\multicolumn{8}{@{}l}{$^{a}$ $d$ evaluated at the interface faces, where it vanishes (Appendix~\ref{app:lessons}). \quad $^{b}$ With the consistent (SIMPLEC-type) pressure equation.}
+		\multicolumn{8}{@{}l}{$^{a}$ $d$ evaluated at the interface faces, where it vanishes (Appendix~\ref{app:lessons}). \quad $^{b}$ With the consistent (SIMPLEC-type) pressure equation.} \\
+		\multicolumn{8}{@{}l}{$^{c}$ The Newton iterations stop at a relative residual or a relative step of $10^{-3}$, mostly the latter; the median residual ratio is $0.006$--$0.017$ (FSI2 L1--L3, FSI3 L1, L2).} \\
+		\multicolumn{8}{@{}l}{$^{d}$ Except the last pressure solve of each outer corrector.}
 	\end{tabular}
 \end{sidewaystable}
 
@@ -51,11 +53,11 @@ Residual control of the fluid outer loop refers to the initial residuals of the 
 		Ring & high-order (standard for comparison); small & -- & $10^{-8}$ & IQN-ILS; RN ($p$, flux $10^{-5}$) & $10^{-6}$ & -- & 100; 200 (RN) & 5 \\
 		Womersley tube & standard; small & -- & $10^{-8}$ & RN ($p$, flux $10^{-5}$); IQN-ILS & $10^{-6}$ & -- & 200 (RN); 100 & 5 \\
 		Manufactured FSI & standard; finite & face & $10^{-13}$ absolute & Aitken; IQN-ILS; RN ($p$ $10^{-6}$, flux $10^{-5}$) & $10^{-6}$ & --$^{\,a}$ & 1000 & 0 or 5 \\
-		Collapsible channel & high-order; finite & quadrature points & $10^{-9}$ & RN ($p$ $10^{-4}$, flux $5\times10^{-3}$); IQN-ILS & $10^{-4}$; $10^{-5}$ (IQN-ILS) & -- & 200 & 3 \\
+		Collapsible channel & high-order; finite & quadrature points & $10^{-9}$; $10^{-6}$ absolute & RN ($p$ $10^{-4}$, flux $5\times10^{-3}$); IQN-ILS & $10^{-4}$; $10^{-5}$ (IQN-ILS) & -- & 200 & 3 \\
 		Turek--Hron FSI1 & high-order; finite & quadrature points & $10^{-6}$ & IQN-ILS; RN ($p$, flux $10^{-5}$) for comparison & $10^{-5}$ & $10^{-10}$ & 30; 300 (RN) & 5 \\
-		Turek--Hron FSI2, FSI3 & standard; finite & face & $10^{-9}$ & IQN-ILS & $10^{-6}$ & -- & 50, accept & 5 \\
+		Turek--Hron FSI2, FSI3 & standard; finite & face & $10^{-9}$ (FSI2 also $10^{-11}$ absolute) & IQN-ILS & $10^{-6}$ & -- & 50, accept & 5 \\
 		Flexible-bottom cavity & standard, segregated; finite & face & $10^{-6}$$^{\,b}$ & Aitken & $10^{-5}$ & $10^{-10}$ & 20 (L4: 40) & -- \\
-		Mok cavity & high-order (standard for comparison); finite & quadrature points & $10^{-10}$ & IQN-ILS; Aitken for comparison & $10^{-5}$ & -- & 100 & 5 \\
+		Mok cavity & high-order (standard for comparison); finite & quadrature points & $10^{-10}$ & IQN-ILS; Aitken for comparison & $10^{-5}$ & -- & 100; 200 (Aitken) & 5 \\
 		Beam in cross-flow & standard; finite & face & $10^{-6}$ & IQN-ILS & $10^{-5}$ & $10^{-12}$ & 100, accept & 0 \\
 		Blob in treacle & standard, segregated; finite & face & $10^{-6}$$^{\,b}$ & IQN-ILS & $10^{-8}$ & $10^{-9}$ & 100 & 0 \\
 		3-D tube & standard; finite & face & $10^{-6}$ & RN ($p$, flux $10^{-5}$); IQN-ILS & $10^{-6}$ & -- & 100 & 2 \\
@@ -91,7 +93,7 @@ For the results whose commit is marked as an upper bound the working tree of the
 		\toprule
 		Case / sequence & Cl. & solids4foam commit; build & Interface $p$ & Fixes absent; covering check; limit \\
 		\midrule
-		Ring, Table~\ref{tab:ring} & H & \texttt{5456df797}; G11.5 & full & none; sweep, Table~\ref{tab:tol_sweeps} \\
+		Ring, Table~\ref{tab:ring} & H & \texttt{5456df797}; G11.5 & full & none; sweep, Table~\ref{tab:tol_sweeps} (RN at $10^{-8}$: 1 step accepted at twice the tolerance) \\
 		Ring, zero gradient & D & \texttt{0a3719424}$^a$; v2412; G11.4 & zero & either-measure test; shows the $O(h)$ wall-pressure error \\
 		Womersley tube & H & \texttt{5456df797}; G11.5 & full & none \\
 		MMS & H & \texttt{dd2c53ae3}; IQN-ILS: \texttt{0f36ec601} (merged in \texttt{6f30e4f5f}); G11.5 & full & none; $\epsilon = 10^{-8}$ changes the $n = 64$ errors by $\le0.06\%$ \\
@@ -102,9 +104,8 @@ For the results whose commit is marked as an upper bound the working tree of the
 		FSI2, L1 checks & H & \texttt{482fa4623}; G11.5 & full & as the row above; limit (100): 2 at $\epsilon = 10^{-7}$ \\
 		FSI3, Gmsh L1--L3 & H & \texttt{482fa4623}; G11.5 (L3: G13.3) & full & one-sided viscous term at sharp edges; with it and residual control (\texttt{5456df797}, $10^{-7}$) L1 changes by $\le0.06\%$; limit: 0 \\
 		FSI3, L1 checks & H & \texttt{482fa4623}; G11.5 & full & as the row above; half step restarted from $t = 4\,\mathrm{s}$; limit (100): 1 at $\epsilon = 10^{-7}$ \\
-		FSI3, RN check on L1 & H & \texttt{9e6d1bfb2}; G11.5 & acc. & \#760 ($\le0.37\%$ on another mesh), \#777 (L1 $\le0.22\%$; lift mean $0.03\%$ of the lift amplitude); limit: 0 \\
 		3-D tube, quarter and axisymmetric & H & \texttt{5456df797}; G11.5 & full & none; all tolerances tightened (L1, L2): $\le3\times10^{-6}$; axisymmetric L2, L4, L5: 1, 3 and 1 steps accepted at up to twice a tolerance \\
-		3-D tube, BDF1 comparison & D & \texttt{206437983}; C, GCC 13.3 \texttt{-O3} & acc. & either-measure test; \#760, \#860; Hookean wall \\
+		3-D tube, BDF1 comparison & D & \texttt{5456df797}; G11.5 & full & none; Hookean wall only for the comparison with Kratos (L1); axisymmetric L4 with BDF2 at $10^{-4}\,\mathrm{s}$: 1 step accepted at $1.3$ times the flux tolerance; limit: 0 \\
 		Mok cavity & H & \texttt{5456df797}; G11.5 & full & none; all tolerances tightened ($128^2$): $<10^{-6}\,$m \\
 		Flexible-bottom cavity & H & \texttt{62860e03f}; G11.5 & full & none; all tolerances tightened (L1--L4): $<10^{-5}$; limit: 0 \\
 		Blob in treacle & H & \texttt{62860e03f}; G11.5 & full & none; $\epsilon = 10^{-6}$ against $10^{-8}$ (L4): $\le2\times10^{-7}$; solid tolerances tightened (L1, L2): no change in eight digits; limit: 0 \\
@@ -152,18 +153,18 @@ Table~\ref{tab:tol_sweeps} gives the two coupling-tolerance sweeps with the all-
 \begin{table}[htbp]
 	\centering
 	\small
-	\caption{Coupling-tolerance sweeps with the all-measure test (RN: Robin--Neumann) at fixed discretisation. Ring added-mass problem: strong level, L2, 100 steps per period, standard solid; wet/dry frequency-ratio error against the exact value; both couplings with the full interface pressure condition~\eqref{eq:interface_pressure} (Section~\ref{sec:coupling_algorithms}) and the same dry-ring reference. Collapsible channel: fluid level L3, solid $160\times8$ (high order), $\Delta t = 1/160\,\mathrm{s}$; maximum wall-midpoint difference from the extrapolated oomph-lib reference (percent of the peak); $^\ast$ with the solid and fluid solver tolerances also tightened, without which the step does not converge. Robin--Neumann pressure and flux tolerances scale with the displacement tolerance. Source: \texttt{paper-data/tolerance\_sweeps/}.}
+	\caption{Coupling-tolerance sweeps with the all-measure test (RN: Robin--Neumann) at fixed discretisation. Ring added-mass problem: strong level, L2, 100 steps per period, high-order solid; wet/dry frequency-ratio error against the exact value; both couplings with the full interface pressure condition~\eqref{eq:interface_pressure} (Section~\ref{sec:coupling_algorithms}) and the same dry-ring reference. Collapsible channel: fluid level L3, solid $160\times8$ (high order), $\Delta t = 1/160\,\mathrm{s}$; maximum wall-midpoint difference from the extrapolated oomph-lib reference (percent of the peak); $^\ast$ with the solid and fluid solver tolerances also tightened, without which the step does not converge. The Robin--Neumann pressure and flux tolerances scale with the displacement tolerance (ring: both ten times it). The iteration counts leave out the first iteration of each step. Source: \texttt{paper-data/tolerance\_sweeps/} (ring) and \texttt{paper-data/collapsible\_strict/}.}
 	\label{tab:tol_sweeps}
 	\setlength{\tabcolsep}{4pt}
 	\begin{tabular}{llrrr}
 		\toprule
 		Quantity & Tol. & IQN-ILS & RN & Iter./step (IQN-ILS / RN) \\
 		\midrule
-		ring: ratio error (\%) & $10^{-4}$ & $-0.00884$ & $-0.00947$ & 4.7 / 2.3 \\
-		 & $10^{-5}$ & $-0.00886$ & $-0.00852$ & 5.0 / 3.8 \\
-		 & $10^{-6}$ & $-0.00886$ & $-0.00849$ & 5.3 / 11.9 \\
-		 & $10^{-7}$ & $-0.00886$ & $-0.00849$ & 6.0 / 17.8 \\
-		 & $10^{-8}$ & $-0.00886$ & $-0.00849$ & 7.1 / 23.5 \\
+		ring: ratio error (\%) & $10^{-4}$ & $-0.01754$ & $-0.01734$ & 2.6 / 2.2 \\
+		 & $10^{-5}$ & $-0.01756$ & $-0.01721$ & 2.7 / 4.7 \\
+		 & $10^{-6}$ & $-0.01756$ & $-0.01720$ & 3.0 / 11.7 \\
+		 & $10^{-7}$ & $-0.01756$ & $-0.01720$ & 3.5 / 18.1 \\
+		 & $10^{-8}$ & $-0.01756$ & $-0.01720$ & 3.9 / 23.4 \\
 		\midrule
 		collapsible: max error (\%) & $10^{-3}$ & -- & $0.666$ & -- / 16.3 \\
 		 & $10^{-4}$ & $0.758$ & $0.677$ & 8.4 / 27.9 \\

@@ -28,10 +28,9 @@ as the vertex of the parabola through the three stored values nearest each extre
 the method of the tutorial driver (it reproduces the driver's first trough,
 `troughValue` in `mesh_study.csv`, to all digits).
 
-The computed ring values are those of the IQN-ILS rerun with the full interface
-pressure condition (acceleration, viscous and body-force terms, mean removed in the
-enclosed fluid), `../ring_added_mass_mwp/ringAddedMass_results.csv` (L3 = mesh
-factor 4, 100 steps per period, high-order solid).
+The computed ring values are the IQN-ILS values of
+`../ring_added_mass_final/ringAddedMass_results.csv` (L3 = mesh factor 4, 100 steps
+per period, high-order solid).
 
 The Turek-Hron FSI1 values are those of the cubic-solid study with solids4foam 2134edf0d
 (1x, 2x, 4x; Table `tab:fsi1_ho`); the four-level standard-solid rows come from an earlier

@@ -1,0 +1,41 @@
+L1 BDF2 2.5e-5           ur 0.15777 uz -0.09092 tarr 5.824 tpk 7.136 late -0.10048
+L1 BDF2 1.25e-5          ur 0.15743 uz -0.09098 tarr 5.814 tpk 7.169 late -0.09934
+L2 BDF2 1.25e-5          ur 0.15840 uz -0.08939 tarr 5.806 tpk 7.175 late -0.09380
+L4 BDF2                  ur 0.15764 uz -0.08851 tarr 5.790 tpk 7.209 late -0.09631
+W3 paper                 ur 0.15754 uz -0.08868 tarr 5.786 tpk 7.197 late -0.09586
+W3euler paper            ur 0.15335 uz -0.08699 tarr 5.696 tpk 7.184 late nan
+W4 paper                 ur 0.15761 uz -0.08850 tarr 5.788 tpk 7.209 late -0.09629
+L1_bdf1_1.25e-5          ur 0.15130 uz -0.08776 tarr 5.688 tpk 7.093 late -0.09417
+L1_bdf1_1e-4             ur 0.12165 uz -0.07680 tarr 5.199 tpk 6.946 late -0.07777
+L1_bdf1_2.5e-5           ur 0.14540 uz -0.08544 tarr 5.571 tpk 7.058 late -0.09078
+L1_bdf1_5e-5             ur 0.13559 uz -0.08194 tarr 5.403 tpk 7.015 late -0.08602
+L1_bdf2_1e-4             ur 0.15511 uz -0.08817 tarr 5.711 tpk 7.137 late -0.09341
+L1_bdf2_5e-5             ur 0.15681 uz -0.09057 tarr 5.801 tpk 7.121 late -0.09877
+L1_hooke_bdf1_1e-4       ur 0.12225 uz -0.07479 tarr 5.224 tpk 7.005 late -0.07756
+L1_hooke_bdf2_2.5e-5     ur 0.15957 uz -0.08817 tarr 5.871 tpk 7.202 late -0.09994
+L2_bdf1_1e-4             ur 0.12032 uz -0.07528 tarr 5.189 tpk 6.976 late -0.07636
+L2_bdf2_1e-4             ur 0.15258 uz -0.08705 tarr 5.591 tpk 7.229 late -0.09589
+W3_bdf1_1.25e-5          ur 0.14960 uz -0.08560 tarr 5.618 tpk 7.171 late -0.09047
+W3_bdf1_1e-4             ur 0.11992 uz -0.07454 tarr 5.193 tpk 6.992 late -0.07622
+W3_bdf1_2.5e-5           ur 0.14320 uz -0.08329 tarr 5.506 tpk 7.144 late -0.08860
+W3_bdf1_5e-5             ur 0.13335 uz -0.07973 tarr 5.369 tpk 7.088 late -0.08421
+W3_bdf2_1e-4             ur 0.15181 uz -0.08631 tarr 5.563 tpk 7.263 late -0.09663
+W4_bdf1_1e-4             ur 0.11998 uz -0.07441 tarr 5.199 tpk 7.001 late -0.07641
+W4_bdf2_1e-4             ur 0.15184 uz -0.08617 tarr 5.564 tpk 7.277 late -0.09706
+published peaks below Tukovic: 23.9 20.9 %; below L4: 24.3 21.2 %; L4 above Tukovic 0.45 %
+== L1: BDF1 1e-4 peak 0.12165: vs Lozovskiy +1.89%, vs Eken -2.05%; trough vs L +3.8%, vs E -3.3%
+   drop from BDF2 same step: 0.03346 mm (21.6%); share of gap to L4: L 87%, E 100%; to Tukovic: L 89%, E 102%
+   drop from BDF2 reported: 0.03612 mm (22.9%); share of gap to L4: L 94%, E 108%; to Tukovic: L 96%, E 110%
+== L2: BDF1 1e-4 peak 0.12032: vs Lozovskiy +0.77%, vs Eken -3.13%; trough vs L +1.7%, vs E -5.2%
+   drop from BDF2 same step: 0.03226 mm (21.1%); share of gap to L4: L 84%, E 96%; to Tukovic: L 86%, E 99%
+   drop from BDF2 reported: 0.03808 mm (24.0%); share of gap to L4: L 100%, E 114%; to Tukovic: L 101%, E 116%
+== W3: BDF1 1e-4 peak 0.11992: vs Lozovskiy +0.44%, vs Eken -3.44%; trough vs L +0.7%, vs E -6.1%
+   drop from BDF2 same step: 0.03189 mm (21.0%); share of gap to L4: L 83%, E 95%; to Tukovic: L 85%, E 97%
+   drop from BDF2 reported: 0.03762 mm (23.9%); share of gap to L4: L 98%, E 112%; to Tukovic: L 100%, E 115%
+== W4: BDF1 1e-4 peak 0.11998: vs Lozovskiy +0.49%, vs Eken -3.40%; trough vs L +0.6%, vs E -6.3%
+   drop from BDF2 same step: 0.03186 mm (21.0%); share of gap to L4: L 83%, E 95%; to Tukovic: L 85%, E 97%
+   drop from BDF2 reported: 0.03763 mm (23.9%); share of gap to L4: L 98%, E 113%; to Tukovic: L 100%, E 115%
+L1 BDF1 peaks [0.12165, 0.13559, 0.1454, 0.1513] vs L1 BDF2 1.25e-5 ['-22.73%', '-13.87%', '-7.64%', '-3.89%'] orders [0.51, 0.73]
+L1 BDF1 peaks [0.12165, 0.13559, 0.1454, 0.1513] vs L1 BDF2 2.5e-5 ['-22.89%', '-14.06%', '-7.84%', '-4.10%'] orders [0.51, 0.73]
+W3 BDF1 peaks [0.11992, 0.13335, 0.1432, 0.1496] vs W3 paper ['-23.88%', '-15.35%', '-9.11%', '-5.04%'] orders [0.45, 0.62]
+BDF2 (reported step) over BDF1 1e-4 on L1: Hookean +30.5%, StVK +29.7%

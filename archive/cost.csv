@@ -1,11 +1,13 @@
 case,study,run,cost,ranks,platform,notes
 ringAddedMass,baseline,1 run,75 s,1,,
 ringAddedMass,full study,35 runs,30 min,32 concurrent serial,,
+ringAddedMass,tolerance sweep L2,10 runs,4.1 core-h,1,UCD Sonic,
 womersleyTube,runs,each,2.5-25 min,1,,
 womersleyTube,full study,,30 min,5,,
 collapsibleChannel,baseline,,10 min,1,,
 collapsibleChannel,finest fluid mesh,,70 min,1,,
 collapsibleChannel,full sweep,,2.5 h,one case per core,,
+collapsibleChannel,solid meshes on L1,10 runs,8.1 core-h,1,UCD Sonic,640x8 cubic 2.5 h; static wall 37 s
 TurekHron FSI1,1x to t=30 s,dt 0.00625 s,1754 s,1,,
 TurekHron FSI1,2x,,1.2 h,4,,
 TurekHron FSI1,4x,,5.5 h,16,,
@@ -16,7 +18,6 @@ TurekHron FSI3,Gmsh L3,,190 h,128,MeluXina,about 16 s per step late in the coupl
 TurekHron FSI3,L1 tolerance 1e-7,,12.8 h,24,UCD Sonic,job 1500621
 TurekHron FSI3,L1 dt halved from t=4 s,,9.7 h,24,UCD Sonic,job 1503510; run at the original step from the same state 4.8 h (job 1503511); L1 repeated to t=4 s 5.5 h (job 1503482)
 TurekHron FSI3,L1 one-sided viscous term and residual control,,11.8 h,24,UCD Sonic,job 1496556
-TurekHron FSI3,L1 Robin-Neumann,,13.6 h,24,UCD Sonic,coupled phase 13.2 h against 9.3 h for IQN-ILS
 TurekHron FSI2,Gmsh L1 to t=16 s,,14.2 h,24,UCD Sonic,job 1240153 Xeon Gold 6542Y
 TurekHron FSI2,Gmsh L2 to t=12 s,,27.9 h,32,UCD Sonic,job 1191708; continued 15.0 h (job 1270235)
 TurekHron FSI2,Gmsh L3 to t=12 s,,91.0 h,48,UCD Sonic,job 1192236; continued 94.0 h (job 1270236 Xeon Gold 6252)
@@ -33,6 +34,7 @@ TurekHron FSI2,uniform 2x tolerance study,,4.0-4.1 h,7-8,,
 3dTube StVK,L3,,16762 s,46,cluster node,
 3dTube StVK,L4,,228098 s,46,cluster node,2.9e3 core-h
 3dTube StVK,"checks (coupling, time step) and axisymmetric runs",,966 core-h,,cluster node,
+3dTube StVK,BDF1 comparison,17 runs,39 core-h,4; 16; 6; 12,UCD Sonic,"L1, L2, axisymmetric L3, L4"
 3dTube Hookean,L1,,2511 s,8,macOS workstation,
 3dTube Hookean,L2,,2921 s,8,macOS workstation,
 3dTube Hookean,L3,,25060 s,32,desktop workstation,about 220 core-h
@@ -51,3 +53,4 @@ Hessenthaler,L2 checks,,20.6; 29.2; 45.8; 46.2 h,12,UCD Sonic,1.7e3 core-h
 manufacturedSolutionFSI,Aitken n128,dt 6.25e-4 s,3000 s,4,UCD Sonic,mms_fsi/study_standard/results/coupled_runs.txt (V-A)
 manufacturedSolutionFSI,Robin-Neumann n128,dt 6.25e-4 s,606 s,4,UCD Sonic,V-R
 manufacturedSolutionFSI,"space, time and combined studies",30 runs,11.8 core-h,,UCD Sonic,V-A and V-R
+manufacturedSolutionFSI,fluid outer loop n64,12 runs,0.8 core-h,1,UCD Sonic,
