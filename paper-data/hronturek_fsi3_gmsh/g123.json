@@ -145,7 +145,7 @@
  },
  {
   "name": "gmsh3",
-  "case": "$OPENFOAM/philipc-v2512/claude-runs/fsi3-l3-shared",
+  "case": "$OPENFOAM/USER-v2512/claude-runs/fsi3-l3-shared",
   "t_end": 6.0,
   "window": [
    4.919138145625685,

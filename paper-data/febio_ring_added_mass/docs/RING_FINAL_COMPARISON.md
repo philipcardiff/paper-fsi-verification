@@ -1,6 +1,6 @@
 # RING FINAL COMPARISON: independent FEBio v4.13 evidence for ringAddedMass (final bounded campaign)
 
-Status: independent evidence, **draft; NOT fully verified, not a Category A claim.** All FEBio numbers are read from `runs/**/report.json` and the CSVs `RING_SPATIAL_STUDY.csv`, `RING_TEMPORAL_STUDY.csv`, `RING_COMPRESSIBILITY_STUDY.csv`, `RING_COMPUTATIONAL_COST.csv` (built by `tools/ring_build_csvs.py`); exact references from the official solids4foam JSON (commit 1576edcc). Pristine FEBio v4.13 (sha256 f5ae1ed6...) for every run, Slurm, host xenosim (shared).
+Status: independent evidence, **draft; NOT fully verified, not a Category A claim.** All FEBio numbers are read from `runs/**/report.json` and the CSVs `RING_SPATIAL_STUDY.csv`, `RING_TEMPORAL_STUDY.csv`, `RING_COMPRESSIBILITY_STUDY.csv`, `RING_COMPUTATIONAL_COST.csv` (built by `tools/ring_build_csvs.py`); exact references from the official solids4foam JSON (commit 1576edcc). Pristine FEBio v4.13 (sha256 f5ae1ed6...) for every run, Slurm, host LINUX_SERVER (shared).
 
 ## 0. Three different things are compared; do not conflate them
 1. **Exact mathematical reference**: incompressible, inviscid added-mass solution (official JSON). 

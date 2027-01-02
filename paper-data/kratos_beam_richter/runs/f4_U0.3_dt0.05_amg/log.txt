@@ -54,7 +54,7 @@ PartitionedFSIBaseSolver: Partitioned FSI base solver construction finished.
 NavierStokesMonolithicSolver: Fluid solver variables added correctly. 
 ::[MeshSolverBase]:: Variables ADDED.: 
 ::[PythonSolver]::: Reading model part. 
-SingleImportModelPart: Reading model part from file: "/media/raidStorage/cloner0110/kratos/cases/beamInCrossFlow/runs/f4_U0.3_dt0.05_amg/beam_fluid".mdpa
+SingleImportModelPart: Reading model part from file: "$RAID/cloner0110/kratos/cases/beamInCrossFlow/runs/f4_U0.3_dt0.05_amg/beam_fluid".mdpa
 ModelPartIO:   [Reading Nodes    : 543329 nodes read]
 ModelPartIO:   [Reading Elements : 3115008 elements read] [Type: Element3D4N]
 ModelPartIO:   [Reading Conditions : 6272 conditions read] [Type: SurfaceCondition3D3N]
@@ -157,7 +157,7 @@ ModelPart: -FluidModelPart- model part
  
 ::[PythonSolver]:: : Finished reading model part. 
 ::[PythonSolver]::: Reading model part. 
-SingleImportModelPart: Reading model part from file: "/media/raidStorage/cloner0110/kratos/cases/beamInCrossFlow/runs/f4_U0.3_dt0.05_amg/beam_structure".mdpa
+SingleImportModelPart: Reading model part from file: "$RAID/cloner0110/kratos/cases/beamInCrossFlow/runs/f4_U0.3_dt0.05_amg/beam_structure".mdpa
 ModelPartIO:   [Reading Nodes    : 35937 nodes read]
 ModelPartIO:   [Reading Elements : 32768 elements read] [Type: TotalLagrangianElement3D8N]
 ModelPartIO:   [Reading Conditions : 8192 conditions read] [Type: SurfaceCondition3D3N]

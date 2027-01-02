@@ -32,7 +32,7 @@ The job script is `settings/run_restartable.sh` (`mpirun -n 46 solids4Foam -para
 
 **Audit** (`scripts/audit_L4.sh`, driver checks in `scripts/extract_L4.py`):
 
-- **Completion:** Slurm `COMPLETED`, exit 0. The job started on sonic79 on 28 Nov 2026 at 04:24 and ended on 30 Nov at 15:00 GMT.
+- **Completion:** Slurm `COMPLETED`, exit 0. The job started on NODE on 28 Nov 2026 at 04:24 and ended on 30 Nov at 15:00 GMT.
 - **One segment, no restart:** `settings/log.environment` shows one start and one end, with rc 0. There are no `.segN` logs, and `postProcessing/0` is the only function-object time directory. The restart defect of solids4foam #782 therefore does not apply.
 - **End time and steps:** 6 400 steps, ending at t = 0.02 s. The solver log ends with `End`.
 - **Solver log:** no FOAM FATAL or abort, and "The momentum equation converged in all time-steps". The one `FOAM Warning` is the PETSc finalisation note ("Find a neat solution to finalise PETSc only once"), printed after `End`. It is benign.

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Merge the collected results of the two machines of the study.
 
-  merge_results.py <sonic_collected> <xenosim_collected> <out_dir>
+  merge_results.py <sonic_collected> <linux_server_collected> <out_dir>
 
-Rows of the Sonic files are kept; rows of the xenosim files are added for every
+Rows of the Sonic files are kept; rows of the LINUX_SERVER files are added for every
 series (errors, coupling, sextrap) or label (tdiff) that Sonic does not have. A column
-'machine' is appended. The xenosim reruns of series that Sonic has (c-A-sin4, c-R-sin4)
-are kept as a separate check in errors_xenosim_check.csv.
+'machine' is appended. The LINUX_SERVER reruns of series that Sonic has (c-A-sin4, c-R-sin4)
+are kept as a separate check in errors_linux_server_check.csv.
 """
 import csv
 import os
@@ -28,11 +28,11 @@ for f, k in KEY.items():
             w.writerow(dict(r, machine="sonic"))
         for r in rows_x:
             if r[k] not in have:
-                w.writerow(dict(r, machine="xenosim"))
+                w.writerow(dict(r, machine="LINUX_SERVER"))
     if f == "errors.csv":
         chk = [r for r in rows_x if r[k] in have]
         if chk:
-            with open(os.path.join(out, "errors_xenosim_check.csv"), "w", newline="") as fh:
+            with open(os.path.join(out, "errors_linux_server_check.csv"), "w", newline="") as fh:
                 w = csv.DictWriter(fh, fieldnames=list(chk[0].keys()))
                 w.writeheader()
                 w.writerows(chk)

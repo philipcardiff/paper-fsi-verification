@@ -1,7 +1,7 @@
 JobID             State ExitCode    Elapsed CPUTimeRAW        NodeList 
 ------------ ---------- -------- ---------- ---------- --------------- 
-1496556       COMPLETED      0:0   11:50:02    1022448         sonic90 
-1496557       COMPLETED      0:0   17:48:55    1539240         sonic81 
+1496556       COMPLETED      0:0   11:50:02    1022448         NODE 
+1496557       COMPLETED      0:0   17:48:55    1539240         NODE 
 run exit=0 Tue 29 Dec 12:26:07 GMT 2026
 rigid fluid solves 5000 outer mean 4.05 max 12 distribution {4: 4809, 5: 153, 6: 21, 7: 8, 8: 4, 9: 3, 10: 1, 12: 1}
 coupled fluid solves 127425 outer mean 5.93 max 11 distribution {2: 10530, 3: 252, 4: 14469, 5: 22431, 6: 34945, 7: 25128, 8: 5522, 9: 8135, 10: 5163, 11: 850}

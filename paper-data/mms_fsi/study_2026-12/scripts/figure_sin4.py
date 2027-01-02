@@ -32,9 +32,9 @@ from matplotlib.ticker import LogLocator, NullFormatter  # noqa: E402
 C, OUT = sys.argv[1], sys.argv[2]
 PNG = sys.argv[sys.argv.index("--png") + 1] if "--png" in sys.argv else None
 err = list(csv.DictReader(open(os.path.join(C, "errors.csv"))))
-# the settings series ran on xenosim; compare them with the xenosim rerun of the final configuration
-CHK = os.path.join(C, "errors_xenosim_check.csv")
-chk = [dict(r, series=r["series"] + "@xenosim") for r in csv.DictReader(open(CHK))] if os.path.exists(CHK) else []
+# the settings series ran on LINUX_SERVER; compare them with the LINUX_SERVER rerun of the final configuration
+CHK = os.path.join(C, "errors_linux_server_check.csv")
+chk = [dict(r, series=r["series"] + "@LINUX_SERVER") for r in csv.DictReader(open(CHK))] if os.path.exists(CHK) else []
 err += chk
 td = list(csv.DictReader(open(os.path.join(C, "tdiff.csv"))))
 se = list(csv.DictReader(open(os.path.join(C, "sextrap.csv"))))
@@ -103,7 +103,7 @@ SET = (("c-A-sin4-noFC", "no flux-consistent outlet", "p", "v"),
        ("c-A-sin4-ddtc", None, "p", "x"),
        ("c-A-sin4-leg6", "either-measure test", "intTrac", "D"))
 for s, name, q, mk in SET:
-    base = "c-A-sin4@xenosim" if chk else "c-A-sin4"
+    base = "c-A-sin4@LINUX_SERVER" if chk else "c-A-sin4"
     ys = [(n, e(s, n, q), e(base, n, q)) for n in NS]
     ys = [(n, x / y) for n, x, y in ys if x and y]
     if ys:

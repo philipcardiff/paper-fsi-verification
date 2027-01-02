@@ -1,6 +1,6 @@
 #!/bin/bash -l
 #SBATCH --job-name=fsi1_L8r
-#SBATCH --account=p201287
+#SBATCH --account=ACCOUNT
 #SBATCH --qos=default
 #SBATCH --partition=cpu
 #SBATCH --nodes=1

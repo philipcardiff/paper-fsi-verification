@@ -1,6 +1,6 @@
 # womersleyTube A/B across PR #546 (2026-11-04)
 
-Rerun of the full verification study (`./Allverify --study all --cores 7`) on xenosim, OpenFOAM v2512, GCC 11.4 `-O3`, solids4foam `b200718f4` (development, after #546 and #598). Total wall time 35 min.
+Rerun of the full verification study (`./Allverify --study all --cores 7`) on LINUX_SERVER, OpenFOAM v2512, GCC 11.4 `-O3`, solids4foam `b200718f4` (development, after #546 and #598). Total wall time 35 min.
 
 All six Robin-Neumann rows reproduce the README-recorded errors (PR #533 build `a507bfd41`, before #546) to every digit given, in all seven QoIs and in the iterations per step. #546 therefore has no visible effect on this case.
 

@@ -1,4 +1,4 @@
-9c753fafc6819b3c6ee014922d5cd93f61e36714956b4279dc4824dd17b9f8df  ./README.md
+da7ac7ceab150839b36ffbfbe9027b2f2f8c816700f8a5b0ca5f33b4a369e06d  ./README.md
 8e1d686a5c2d1182e469cbeb9c353e1427d127bf86e380f28d6986f61a7c4d5c  ./figures/step1_point_A_histories.png
 541cef61f6b6bf699ae2fc2be01ab3a7823c04464631bf5e734d3a690b703c18  ./figures/step1_qoi_comparison.png
 9c44a9d208939731c9f7ebef08c3300d1841a46bf3a7c21d5138996b426d1aa1  ./figures/step2_point_A.png
@@ -50,7 +50,7 @@ b4aa55523827c2cff08bc2c436d4a1136e97f2a417eb841dd6ac1edeec00fd1f  ./runs/_crashe
 53705db4008ccfba1d24d13f5cf4e1a0369be824c12113b56d2b9761d7e3edfb  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk/case.json
 b54b8e5ff9e23931f327989be5498a947d52801402b2ac6a848071cd1135f676  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk/history.csv
 ff590a78a8b7aeadd5610107e6c5ae68333c7b47c18a78e963af12a6afd559c8  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk/inputs.sha256
-3358caea01fb0ab6a45565755a91c7f8f8b5250527e4d82eb473b791ace4702b  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk/log.txt.xz
+61d493f5ed04958d8b9b6506c85b0593f3021ff72682f0defa49b75f71bca3b7  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk/log.txt.xz
 c50547aed1ea27c8ee0cfa9406d0c8af55cac2d14526857481ecf2b0d4d0bac1  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk/run_meta.txt
 9099117dc62a69e46e5abe96917042587ee3bfd4a787e03e54ef31855fd508ec  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk/time.txt
 138e8daac1ac74ab62901ff90e36365588b29fa6daa6475a91b9015738c665cc  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk_rec/FluidMaterials.json
@@ -61,7 +61,7 @@ f644182ffffcaafdf74b9daed3a8e0abc4a1bf5bd3cea0184e23034ae28ff722  ./runs/_crashe
 e6de8a67849da944e17368dbc71d64a41aa95b737d1ae492fbd139c8e206066a  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk_rec/case.json
 d5ea67ac69fafcfe95f5edcc636defc6ae32eeee14dc9d30ecf205c1d5811de3  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk_rec/history.csv
 3342df3720fd024d9159b13f086cde8dc1c6d2967dff55103b64d114d0bf8481  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk_rec/inputs.sha256
-a055d1cde688abe1b906504d61776e836a965fc0af3c8142ec8217183e0eda24  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk_rec/log.txt.xz
+c542f0901bbcc9cfb11b9782feabdd90d8e6f4c29f4d51d5b9c9ddf7ac8169e6  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk_rec/log.txt.xz
 df9a2b200a1dbe19b1f585b813cce0fafbdce38aea5c92f215bb98844aaab52f  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk_rec/run_meta.txt
 326c1edfbe0585ab5b51914a8c7bb241ba7b8d4c25004448e68ee1514dac459e  ./runs/_crashed/f2_dt1.25e-5_bdf2_amg_stvk_rec/time.txt
 138e8daac1ac74ab62901ff90e36365588b29fa6daa6475a91b9015738c665cc  ./runs/_debug/f1_rec_amg_10steps/FluidMaterials.json
@@ -71,7 +71,7 @@ ed89fe3e81f27166bf78aba49d24e76bd201766d27405937de3cbffa460e1ef1  ./runs/_debug/
 6b03373bf98a82f92867a7e3a0fd435147cdbb7d9b32c6b6cb980b12d62a2a63  ./runs/_debug/f1_rec_amg_10steps/case.json
 3f5809e277b29c4059529f33060867899469eb084d19885a648c5913d81641ce  ./runs/_debug/f1_rec_amg_10steps/history.csv
 c0433175faf785feffe32980ab5df79965df80c525f7db8169c7ca53accbadaf  ./runs/_debug/f1_rec_amg_10steps/inputs.sha256
-537a0a45022ed28befd31c1f28ebeb56f3435ca42d7d0d9fe5ddfdc15f5185ef  ./runs/_debug/f1_rec_amg_10steps/log.txt
+071d6b5ea89b6275e98dc5708f00f220d35b6e1882e8b7cf843a33ffd74d5712  ./runs/_debug/f1_rec_amg_10steps/log.txt
 0e4ab7b51013210834b7f96c0e177162a9f7fc1da16a5f73e96287539d21db64  ./runs/_debug/f1_rec_amg_10steps/run_info.json
 f31b88bd522e41fd552495b6da6f9f870a3c473ad708a1fe8063468a3d961c91  ./runs/_debug/f1_rec_amg_10steps/run_meta.txt
 edc2ca2ea8d50173ad98afc8addb139e43eade0f563fd00166e6314d6743fb9e  ./runs/_debug/f1_rec_amg_10steps/time.txt
@@ -83,7 +83,7 @@ b1861ce0281d4042b77eb566a1da5e91daa2b99e486c6b014d425b269760faab  ./runs/_debug/
 9c192cf6db9c0f736eade679b663fbbb96a5888b0c67134c82ad3b9a3aee5389  ./runs/_debug/f2_amg_tight_4steps/case.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./runs/_debug/f2_amg_tight_4steps/history.csv
 d1d09c277e9291d53ad282914e7ba0021beaa75fe5e672fe9d4bc6d2f521f356  ./runs/_debug/f2_amg_tight_4steps/inputs.sha256
-b6304001cea5fdd3648e6238d72af2afaef97407bb3661baddcc6b3719f5ee56  ./runs/_debug/f2_amg_tight_4steps/log.txt
+8b56139407ccdc5d46f52149604b684eb6f33e89357101a61654cc9f82da036b  ./runs/_debug/f2_amg_tight_4steps/log.txt
 e9f9a6c0381f322eb0bad08231db72aa4aea007662589d2dc16db0d46b8e72a0  ./runs/_debug/f2_amg_tight_4steps/run_meta.txt
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./runs/_debug/f2_amg_tight_4steps/time.txt
 138e8daac1ac74ab62901ff90e36365588b29fa6daa6475a91b9015738c665cc  ./runs/_debug/f2_full_amg_3steps/FluidMaterials.json
@@ -93,7 +93,7 @@ b4aa55523827c2cff08bc2c436d4a1136e97f2a417eb841dd6ac1edeec00fd1f  ./runs/_debug/
 26539cc895af9167112e4af536955dc8871c886e4ba778779148f230dedabf62  ./runs/_debug/f2_full_amg_3steps/case.json
 b234293304920cce3956718fb3cffa8cf33f5037c96eed5e219bcbebda7fca45  ./runs/_debug/f2_full_amg_3steps/history.csv
 5cee70a26886651963dad5777833c1150086b5cd4f50537fa9ed1b9922ea6636  ./runs/_debug/f2_full_amg_3steps/inputs.sha256
-967c5ecfa4327165c83574407a1d618e196a399e00b8d3df2055c1bb9b629db3  ./runs/_debug/f2_full_amg_3steps/log.txt
+e51df5ee76e4f621779a1b7e2c3b96ae8accccc0e1d4d359eaf91906859220e0  ./runs/_debug/f2_full_amg_3steps/log.txt
 1bf0f81bada76088a558257f8f63d357ca869fc6d717e5a92830b370cb1ea6fb  ./runs/_debug/f2_full_amg_3steps/run_info.json
 8524b517a9883aeea5813e12e489f947d23c34b00716901ca53852a2bb921ba5  ./runs/_debug/f2_full_amg_3steps/run_meta.txt
 ae6226033b558883aa5a27630798851c75393d95852befb0713bea98410532e7  ./runs/_debug/f2_full_amg_3steps/time.txt
@@ -104,7 +104,7 @@ b4aa55523827c2cff08bc2c436d4a1136e97f2a417eb841dd6ac1edeec00fd1f  ./runs/_debug/
 2dea43aacccd162baee39bfb398571996d0bff5d159c1a2611d0463b02cbfcf7  ./runs/_debug/f2_lin_rec_vtk13/case.json
 92ee309276e7d3428d2af439a368d9797748a6251473e82597e4d82437d51278  ./runs/_debug/f2_lin_rec_vtk13/history.csv
 2b6c7f2dff3ea83747b9c13601a16d8c6572652f3ac71175e5ef4ecb6d5676c4  ./runs/_debug/f2_lin_rec_vtk13/inputs.sha256
-6d021c682f2f8e96edcbc1d15e92e0b34178dc193b8ac5739a88ad8dc63458a8  ./runs/_debug/f2_lin_rec_vtk13/log.txt.xz
+2d4cbb653b89821326b75f80ab0cf08bd438213c18a69836a0ce059d994da01f  ./runs/_debug/f2_lin_rec_vtk13/log.txt.xz
 1b34fb34d0f665e7687f12d172e68e4be835163dfe9cb3637c8dab967d3c5c7f  ./runs/_debug/f2_lin_rec_vtk13/run_info.json
 017fb9fde0f534436be49db2b931916eb541050dc447c71579414bc27e072ea8  ./runs/_debug/f2_lin_rec_vtk13/run_meta.txt
 c12e70fbf24d2f786a26b24e7c7f83aba91f1074ed3ca0b2232e9c46feb5fd84  ./runs/_debug/f2_lin_rec_vtk13/time.txt
@@ -115,7 +115,7 @@ b4aa55523827c2cff08bc2c436d4a1136e97f2a417eb841dd6ac1edeec00fd1f  ./runs/_debug/
 8d2f64351fe88d2a5d4c21c719191f68e8240b858b2058caf869e73955803f7e  ./runs/_debug/f2_rec_amg_3steps/case.json
 97a2bfc8f12f4edd3f510d373b699971821c1a4ae420b06c9bfafcbacf6b5edb  ./runs/_debug/f2_rec_amg_3steps/history.csv
 05cea1afa2fafee8d0539c6299def115ec0eb3f87a8074c828df90de60d9c707  ./runs/_debug/f2_rec_amg_3steps/inputs.sha256
-961859ef10a1d4277af74633fb63c462da0788991f123318cf7654dddbbf600e  ./runs/_debug/f2_rec_amg_3steps/log.txt
+f56b34f27fb8d45b7f2d3443bc6231e9c193252c193f26b0aaae60d28481366a  ./runs/_debug/f2_rec_amg_3steps/log.txt
 fb3ed7ebfe9e8f35b05a49709a2ba40d3320aa08dc89605c0c14c9d37231d5a0  ./runs/_debug/f2_rec_amg_3steps/run_info.json
 7eb28e16e5e5ea825faa240143a31902852e0b8391d844ea6a0a6b9e563d18a6  ./runs/_debug/f2_rec_amg_3steps/run_meta.txt
 3c72b44be1b92c9e33f10f70a41136b46567ec24031e8b5ba24051ed91bef202  ./runs/_debug/f2_rec_amg_3steps/time.txt
@@ -126,7 +126,7 @@ b4aa55523827c2cff08bc2c436d4a1136e97f2a417eb841dd6ac1edeec00fd1f  ./runs/_debug/
 43b5d4fbcae08a68ba3defce3b5f1f96149cc2c2fc67a8dd3cc3209328c5df61  ./runs/_debug/f2_stvk_aitken_15steps/case.json
 f35d9a6e40deecb4fe68197df2c07efbcd2f3b88cabe40cad763fd93639bb08d  ./runs/_debug/f2_stvk_aitken_15steps/history.csv
 6abab8b498b5046c28794eb7dd7323327c2b419c0a79ed3d5ac5c8a0462370ee  ./runs/_debug/f2_stvk_aitken_15steps/inputs.sha256
-484088de9235907748ada29fa982333c354f17b20f881075542ac8e0b7c7d154  ./runs/_debug/f2_stvk_aitken_15steps/log.txt.xz
+3898ac51517a154ef0fb9c3318632f5bf088acd82fe88e1a6bb2884ed8b779de  ./runs/_debug/f2_stvk_aitken_15steps/log.txt.xz
 0644af06a5ea1b1ec41c46813405b2af110449618cc6a366c7f078859a732b21  ./runs/_debug/f2_stvk_aitken_15steps/run_meta.txt
 5cf872242f94412ee5f6c92150fd00416ce0ea97800a320fa7487b2d11bdaad1  ./runs/_debug/f2_stvk_aitken_15steps/time.txt
 138e8daac1ac74ab62901ff90e36365588b29fa6daa6475a91b9015738c665cc  ./runs/_debug/f2_stvk_full_4thr_10steps/FluidMaterials.json
@@ -137,7 +137,7 @@ af9afb9459f69f58bb91d1c673e2742507e0b521258ca9829c2b8d1c92279ed0  ./runs/_debug/
 e6b3258b9835c5492e590ebfbe458b59324ff295d902090712947a5a3ae96e53  ./runs/_debug/f2_stvk_full_4thr_10steps/case.json
 957204709fdf3138d082472e198df4690e210217aa71963ed9c10b44e4230bc0  ./runs/_debug/f2_stvk_full_4thr_10steps/history.csv
 149e9e7d6897c28ddb0b8e72b7b652bc018b8a46fff0d292750fcf582fd3cf31  ./runs/_debug/f2_stvk_full_4thr_10steps/inputs.sha256
-8d1c9207d56b2a6d0b1662f8c7e5bcb16ba55ad5b2762e7b7949f33f27c55ccc  ./runs/_debug/f2_stvk_full_4thr_10steps/log.txt.xz
+07d3e5148f67eaba5180908bab6fc57632bc3ae488c9327a55b2ac77bd2a5f32  ./runs/_debug/f2_stvk_full_4thr_10steps/log.txt.xz
 4b97b8f5d1874d1cbcfb07584235bbe2b4e38d0bf3997fb8de316dc490c4bcd1  ./runs/_debug/f2_stvk_full_4thr_10steps/run_meta.txt
 83c16fa82af20fced6200dbb25e3a75a7b50cf9cc45cd6990d430dfded317aa8  ./runs/_debug/f2_stvk_full_4thr_10steps/time.txt
 138e8daac1ac74ab62901ff90e36365588b29fa6daa6475a91b9015738c665cc  ./runs/_debug/f2_stvk_rec_bicgstab_15steps/FluidMaterials.json
@@ -147,7 +147,7 @@ c2af52fe4ace5b00a7b1a9711f29c8bd2b2e8e6cf41b6bde13767c13289f6f40  ./runs/_debug/
 33129c168fb21275ea9c6f4f64af3a467382bacbfe2f59291fa755b776bc5484  ./runs/_debug/f2_stvk_rec_bicgstab_15steps/case.json
 4f847ab554e091d9085637a2e2836c2d0abdb3eb85c3a365b6853e6c84888202  ./runs/_debug/f2_stvk_rec_bicgstab_15steps/history.csv
 5aae8c481744a1cb7361c341104e75a369b421ea132468f4209779299a36c32f  ./runs/_debug/f2_stvk_rec_bicgstab_15steps/inputs.sha256
-13c5eb7a2be658f7d1c8dccf9cf34fb5345168ebd93e540b56034319ec085863  ./runs/_debug/f2_stvk_rec_bicgstab_15steps/log.txt.xz
+b9f96a8c670a072f05b2bc56943bf194d95ca776a44027885db7b705202e970b  ./runs/_debug/f2_stvk_rec_bicgstab_15steps/log.txt.xz
 c6fe52d97d90beff4e0d6e9f04fab0b0aa99e95dc891ae44090e3e5d0b9dc80c  ./runs/_debug/f2_stvk_rec_bicgstab_15steps/run_info.json
 50e7d410e805d7ac7c19a6625993892454077260be38831fe3105a533c25551b  ./runs/_debug/f2_stvk_rec_bicgstab_15steps/run_meta.txt
 92168012c70639be8d102e739a202b1deac4385ca9bc11997b1fef054dd9032f  ./runs/_debug/f2_stvk_rec_bicgstab_15steps/time.txt
@@ -158,7 +158,7 @@ e310fbd48670bcd0ee4b9ba2b40f565e53ca1bb12ee13f4fdc138048033a178b  ./runs/_debug/
 e51054c0b38022090162c36fbb690f61afa20bdbc2c5c2fdb017671f7a514f28  ./runs/_debug/f2_stvk_rec_gmres_sa_15steps/case.json
 545d62a449ce9b07960102b3b8d610af142cf53aa00cbf6e7cdb89a33dec8558  ./runs/_debug/f2_stvk_rec_gmres_sa_15steps/history.csv
 d6e2c51b18ced1a1bc8d2acc25be19e52c927b5a90f1f63925c79e0d8c3e1af8  ./runs/_debug/f2_stvk_rec_gmres_sa_15steps/inputs.sha256
-23a3f5a61d224a76db79f8712597ec7d7834def9d8d8170376b4d17feaef8699  ./runs/_debug/f2_stvk_rec_gmres_sa_15steps/log.txt.xz
+a189773abd5e8c10c63ee1e49a81a0d402cf594041144a3484aa8943e96303d1  ./runs/_debug/f2_stvk_rec_gmres_sa_15steps/log.txt.xz
 bfe5e96865e2b941470ef39d937a4c7402f9e6fe5dec43389e0921d0df9205aa  ./runs/_debug/f2_stvk_rec_gmres_sa_15steps/run_info.json
 dd37284dfa0af5f75f9febd4c75f0851f8f7cf8e30976824bd7b42f6522ab34d  ./runs/_debug/f2_stvk_rec_gmres_sa_15steps/run_meta.txt
 9b3087af4cc30594deeabd307878bd4b81b99589b0547360f541db3f05fb0724  ./runs/_debug/f2_stvk_rec_gmres_sa_15steps/time.txt
@@ -169,7 +169,7 @@ d36cb6d8cb1d500af0dddff6c0ff47c20cb9491f91c77c54601d649ef56eae68  ./runs/_debug/
 ba58bacaa2d5306650942a265ebde3721e2e7aad06b82956397465d5e648e013  ./runs/_debug/f2_stvk_rec_vtk13/case.json
 f9316375c027f4925ebb35ebf6968ccbfa1f3fa5f5d374f19cdcdf6f780a9dd2  ./runs/_debug/f2_stvk_rec_vtk13/history.csv
 8dfd30943e894f9e0d50a2b1a1f2cdbd2744781104a2dff2ab9f3ee9cc24baa5  ./runs/_debug/f2_stvk_rec_vtk13/inputs.sha256
-8e29b894a42a68de06e81fd9a192826d03ebf1bb77f8347b5807455817cd62f3  ./runs/_debug/f2_stvk_rec_vtk13/log.txt.xz
+23d0385e94f95965cdad39dc76b2c857bd685a6b1fa92ebc2960bc33c4cef002  ./runs/_debug/f2_stvk_rec_vtk13/log.txt.xz
 939f0881b3949b4159f07a8e00ea30e56c4b292344e809424054c9fe167a0464  ./runs/_debug/f2_stvk_rec_vtk13/run_info.json
 cabc711491f8d289c4fd4956181f9bae0214457c7ad13febd772a711b2965adc  ./runs/_debug/f2_stvk_rec_vtk13/run_meta.txt
 908fa04e4db966e198a96c5787551d0e50803654cc95296a988a8f1761ead88b  ./runs/_debug/f2_stvk_rec_vtk13/time.txt
@@ -180,7 +180,7 @@ b5915e45bf319eabe891a199c11f94671eae2c7ac85a0c1cab699050dd58faeb  ./runs/_supers
 9fcb66e67b886ed3da9a28d11672bb396da57d30536fb81b69884920b7aed723  ./runs/_superseded/f1_dt2.5e-5_bdf2_rec/case.json
 6ac2a2b7f2fe8b6a94bcd6cfe95f57273dfc4d0b4f83fb19e658609eb39504f9  ./runs/_superseded/f1_dt2.5e-5_bdf2_rec/history.csv
 3d777a240c3e44cb53c31278064d70b0f59ac3844e2893cefab4c9ecab9b5f84  ./runs/_superseded/f1_dt2.5e-5_bdf2_rec/inputs.sha256
-ce329a8966b32a3defbbe6dbe33040394f1f15b6f6ad7ff71ebe180f3c637670  ./runs/_superseded/f1_dt2.5e-5_bdf2_rec/log.txt
+90ac06e7149d641092d8b876f200ec1881a19e3089f86ae65fb0ea61c20d21f9  ./runs/_superseded/f1_dt2.5e-5_bdf2_rec/log.txt
 9213e7e14fa86a3032544935f90b5fda945203f86c0feddf4793cfc4a5a47d68  ./runs/_superseded/f1_dt2.5e-5_bdf2_rec/run_meta.txt
 60d210f9e83af664de34069f8e5f6768f43c6b6c5996b0ffb820e6df83ce6ee2  ./runs/_superseded/f1_dt2.5e-5_bdf2_rec/time.txt
 138e8daac1ac74ab62901ff90e36365588b29fa6daa6475a91b9015738c665cc  ./runs/f1_dt1e-4_euler_bfs/FluidMaterials.json

@@ -64,7 +64,7 @@ were needed; none touches the solid or coupling physics:
   from `pointD`; F_y from the last-iteration "Total force (fluid)", per 1 m
   depth; its printed sign is opposite to ours).
 
-Runs were serial on xenosim (4–45 min each).
+Runs were serial on LINUX_SERVER (4–45 min each).
 
 ## Results
 

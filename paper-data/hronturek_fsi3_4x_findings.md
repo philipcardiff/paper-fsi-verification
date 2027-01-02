@@ -58,7 +58,7 @@ the interface tolerance.
   `tutorials/fluidSolidInteraction/HronTurek/verification/reference/fsi3_refinement/`.
   The histories of every run from t = 4.5 s at 1 ms are committed, so all
   numbers can be re-extracted without the run directories.
-- **Platform.** OpenFOAM v2512 on xenosim, a shared 192-core Linux node,
+- **Platform.** OpenFOAM v2512 on LINUX_SERVER, a shared 192-core Linux node,
   with a private solids4foam build. A 1x replicate with OpenFOAM v2412 on
   MeluXina agrees within 1.6% for all primary QoIs. The v2512 1x/2x runs
   reproduce the earlier v2412/M1 record (README) to within 0.5% on 2x and
@@ -316,7 +316,7 @@ solids4foam branch `verification/hronturek-csm3` (commit `9a1c5e8ee`,
 directory `tutorials/fluidSolidInteraction/HronTurek/verification/csm3`);
 machine-readable tables: `hronturek_csm3_levels.csv`,
 `hronturek_csm3_observed_order.csv`, `hronturek_csm2_static_levels.csv`.
-OpenFOAM v2512 on xenosim, PETSc SNES, the FSI3 solid settings unchanged
+OpenFOAM v2512 on LINUX_SERVER, PETSc SNES, the FSI3 solid settings unchanged
 (`nonLinearGeometryTotalLagrangianTotalDisplacement`, `leastSquaresS4f`
 gradient, `diffStencilLaplacian` stabilisation with `scaleFactor 0.5`).
 
@@ -548,7 +548,7 @@ and compact results: solids4foam branch
 `verification/hronturek-fsi3-solid-refinement` (commit `7c15e5bcd`, driver
 option `--solid-refinement`, `scripts/fsi3_solid_refinement_analysis.py`,
 `reference/fsi3_solid_refinement/`). Machine-readable:
-`hronturek_fsi3_solid_refinement.csv`, `.json`. OpenFOAM v2512 on xenosim.
+`hronturek_fsi3_solid_refinement.csv`, `.json`. OpenFOAM v2512 on LINUX_SERVER.
 No `.tex` change. **This is not a spatial-order study (the fluid is fixed);
 no order is derived.**
 
@@ -712,7 +712,7 @@ compact results: solids4foam branch `verification/hronturek-cfd3` (commit
 `00065a6fb`; `scripts/hron_turek_cfd3.py`, `scripts/cfd3_analysis.py`,
 `reference/cfd3/`). Machine-readable: `hronturek_cfd3_paths.csv`,
 `hronturek_cfd3_runs.csv`, `hronturek_cfd3_study.json`. OpenFOAM v2512,
-xenosim. No `.tex` change, no FSI or solid run.
+LINUX_SERVER. No `.tex` change, no FSI or solid run.
 
 ### CFD3 definition
 
@@ -929,7 +929,7 @@ Task recommended in section 14. Code and compact results: solids4foam branch
 `verification/hronturek-cfd3`; `scripts/hron_turek_ale.py`,
 `scripts/ale_analysis.py`, `reference/ale/`). Machine-readable:
 `hronturek_ale_paths.csv`, `hronturek_ale_runs.csv`, `hronturek_ale_study.json`.
-OpenFOAM v2512, xenosim. No solid, no coupling, no `.tex` change.
+OpenFOAM v2512, LINUX_SERVER. No solid, no coupling, no `.tex` change.
 
 ### Setup
 
@@ -1316,7 +1316,7 @@ The code and compact results are on solids4foam branch
 `reference/energy_balance/`). The machine-readable files here are
 `hronturek_pr546_exposure.json`, `hronturek_energy_runs.json` and
 `hronturek_energy_balance.csv`. All runs used OpenFOAM v2512
-(`_87ed40d2-20251219`, Ubuntu package 2512.0-1) on xenosim (EPYC 9684X,
+(`_87ed40d2-20251219`, Ubuntu package 2512.0-1) on LINUX_SERVER (EPYC 9684X,
 Ubuntu 22.04), with GCC 11.4.0 at `-O3`. About 60 core-hours were spent,
 including A/B tests; no `.tex` file changed.
 
@@ -1327,7 +1327,7 @@ Every study in sections 1 to 15 ran a single binary. It was built on
 with GCC 11.4 `-O3` and PETSc.
 
 - **Aliasing defect.** The 3dTube alias reproducer fails at `-O3` on
-  xenosim (7.0e-4) and passes at `-O2`. The error is in z only, and it is
+  LINUX_SERVER (7.0e-4) and passes at `-O2`. The error is in z only, and it is
   exact for 2-D inputs (n_z = 0, D_xz = D_yz = 0).
 - **Barycentric weights.** FSI3 uses the default AMI transfer, but the
   degenerate branch (4A² < 1e-15 m⁴) cannot trigger. The smallest
@@ -1528,7 +1528,7 @@ Setup:
 - the same five-period window ending at 30.2 s.
 
 It ran on MeluXina with the same solids4foam commit and OpenFOAM v2512 (GCC 13.3, 128
-ranks). Over the 1.36 s overlap it agrees with a xenosim start (GCC 11.4, 64 ranks): Q_in
+ranks). Over the 1.36 s overlap it agrees with a LINUX_SERVER start (GCC 11.4, 64 ranks): Q_in
 82.184 against 82.127 N/m (0.07%).
 
 | level | 1x' | 2x' | 3x' | 4x' | 8x' |
@@ -1640,7 +1640,7 @@ sections "Task 3" and "Task 4" (commit 636d567c6). Data here:
 - Coupling at 8x': 16 000 coupled steps, 10.5 iterations per step, none at the cap, every step
   within the strict tolerance (r1 at most 1.0e-5).
 - Controls, all far below the 4x'→8x' changes:
-  - platform (MeluXina against xenosim, coupled 1x' and 2x' to 6 s): at most 8e-5 mm and 2e-4
+  - platform (MeluXina against LINUX_SERVER, coupled 1x' and 2x' to 6 s): at most 8e-5 mm and 2e-4
     relative;
   - the solid preconditioner used at 8x' (hypre against bjacobi/LU, 1x'): below 2e-5 mm;
   - one restart (solids4foam PR #562), before the analysis window: below 2e-5 mm at 1x'.

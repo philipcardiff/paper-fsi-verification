@@ -10,7 +10,7 @@ Arch   : "LSB;label=32;scalar=64"
 Exec   : blockMesh -region solid
 Date   : Nov 26 2026
 Time   : 20:04:53
-Host   : Mac-Studio.local
+Host   : NODE
 PID    : 91011
 --> FOAM Warning : 
     From Foam::fileName Foam::cwd_L()

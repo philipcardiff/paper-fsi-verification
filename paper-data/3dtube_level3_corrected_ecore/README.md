@@ -1,10 +1,10 @@
 # 3dTube level 3 on the corrected meshes, desktop (2026-11-20)
 
-Level 3 of the `3dTube` mesh study on the corrected meshes (full-precision arc and vertex points), as requested on issue #57 (17 Nov). Same machine as `../3dtube_level3_ecore/` (#64).
+Level 3 of the `3dTube` mesh study on the corrected meshes (full-precision arc and vertex points), as requested on issue #57 (17 Nov). Same machine as `../3dtube_level3_linux_server_2/` (#64).
 
 ## Platform
 
-- Host: ECORE, AMD Ryzen Threadripper 9970X, 32 cores / 64 threads, 125 GiB RAM, Ubuntu 24.04.4 LTS.
+- Host: LINUX_SERVER_2, AMD Ryzen Threadripper 9970X, 32 cores / 64 threads, 125 GiB RAM, Ubuntu 24.04.4 LTS.
 - GCC 13.3.0 (`linux64GccDPInt32Opt`), Open MPI 4.1.6, OpenFOAM v2512, PETSc 3.21.2 with hypre 2.31.0 (as in #64).
 - solids4foam: `development` at `206437983`, with `system/fluid/blockMeshDict` and `system/solid/blockMeshDict` replaced by the corrected files from `9b52c2303`. It was built into its own platforms directory, so the #64 build stays untouched (`scripts/env-tube-l3.sh`).
 - Environment: `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1` (recorded in `logs/log.environment`).

@@ -10,7 +10,7 @@ Arch   : "LSB;label=32;scalar=64"
 Exec   : checkMesh
 Date   : Nov 17 2026
 Time   : 17:29:30
-Host   : ECORE
+Host   : LINUX_SERVER_2
 PID    : 1351253
 I/O    : uncollated
 Case   : $HOME/OpenFOAM/balis-v2512/precice/hron-turek-fsi3/level1-dt1e-3/fluid-openfoam

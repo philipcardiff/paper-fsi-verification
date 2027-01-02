@@ -10,7 +10,7 @@ Arch   : "LSB;label=32;scalar=64"
 Exec   : checkMesh -region fluid -noFunctionObjects
 Date   : Nov 26 2026
 Time   : 20:05:20
-Host   : Mac-Studio.local
+Host   : NODE
 PID    : 91052
 --> FOAM Warning : 
     From Foam::fileName Foam::cwd_L()

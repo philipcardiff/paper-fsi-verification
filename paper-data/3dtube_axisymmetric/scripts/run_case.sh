@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -N 1
-#SBATCH --exclude=sonicgpu9
+#SBATCH --exclude=NODE
 # Axisymmetric 3dTube: generate and run one case on Sonic.
 # Submit with, e.g.:
 #   sbatch -p shared -n 4 -t 2-00:00:00 -J axiL3 \

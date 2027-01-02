@@ -1,6 +1,6 @@
 # 3dTube levels 1-3, second-platform replicate (2026-11-04)
 
-- Host: xenosim (Ubuntu, 24 ranks direct), OpenFOAM v2512 (system package), GCC 11.4 `-O3`, PETSc 3.24.1.
+- Host: LINUX_SERVER (Ubuntu, 24 ranks direct), OpenFOAM v2512 (system package), GCC 11.4 `-O3`, PETSc 3.24.1.
 - solids4foam: `b200718f4` (development, contains #546) plus the 3dTube verification directory from `c45b30b7e` (branch `verification/3dtube-level3`; probe shift `--probe-z-shift 7.8125e-5`; ported in solids4foam PR #660).
 - Command: `./Allverify` mesh study, robin coupling, backward time scheme, levels 1-3, dt halved with the mesh.
 - Wall clock: 268 s, 1689 s, 21184 s.

@@ -83,7 +83,7 @@ replicate (GCC 11.4 vs 13.3), not a test of the fix. No time history at
   original count. The case was meshed, decomposed (scotch) and run with
   `campaign/run_case.sh` (blockMesh, decomposePar, `mpirun -np 8 --bind-to
   none solids4Foam -parallel`).
-- Builds (xenosim, Slurm jobs 21856 and 21857; runs 21860 and 21861).
+- Builds (LINUX_SERVER, Slurm jobs 21856 and 21857; runs 21860 and 21861).
   Isolated in `~/OpenFOAM/s4f-issues/beamab/{A,B}`, with OpenFOAM v2412
   (system), GCC 11.4 and PETSc 3.24. A private copy of `wmake` sets
   `c++OPT = -O2 -fno-tree-vectorize -march=znver2`, the MeluXina flags

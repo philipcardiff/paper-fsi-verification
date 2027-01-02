@@ -11,9 +11,9 @@ not modified.
 
 | Run | From | To | Job | Node (CPU) | Ranks | Wall |
 |---|---|---|---|---|---|---|
-| L2 restart check `g2_np32_rstchk` | 11.25149454 s | 11.999897 s | 1270234 | sonic70 (Xeon Gold 6252) | 32 | 4.90 h |
-| L2 continuation `g2_np32_t16` | 11.751560964 s | 15.999863 s | 1270235 | sonic78 (Xeon Gold 6542Y) | 32 | 15.05 h |
-| L3 continuation `g3_np48_t16` | 12 s | 16 s | 1270236 | sonic74 (Xeon Gold 6252) | 48 | 94.03 h |
+| L2 restart check `g2_np32_rstchk` | 11.25149454 s | 11.999897 s | 1270234 | NODE (Xeon Gold 6252) | 32 | 4.90 h |
+| L2 continuation `g2_np32_t16` | 11.751560964 s | 15.999863 s | 1270235 | NODE (Xeon Gold 6542Y) | 32 | 15.05 h |
+| L3 continuation `g3_np48_t16` | 12 s | 16 s | 1270236 | NODE (Xeon Gold 6252) | 48 | 94.03 h |
 
 - Same build as the original runs: solids4foam `9e6d1bfb2` in `$SCRATCH/OpenFOAM/gmshpart-v2512`
   (binary unchanged since 17 Nov 2026, md5 `1f35280e…`), OpenFOAM v2512, GCC 11.5 `-O3` without
