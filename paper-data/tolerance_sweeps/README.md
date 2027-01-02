@@ -1,5 +1,8 @@
 # Coupling-tolerance sweeps with the strict test
 
+**Used in Table `tab:tol_sweeps`:** ring, `ring_high_order/`; collapsible channel, `../collapsible_strict/`. The files below are earlier
+sweeps with other settings (standard solid for the ring) and are not used in the paper.
+
 Iterative-error evidence for Section `sec:iterative_errors` (Table `tab:tol_sweeps`).
 Strict test (`requireAllResidualMeasures yes`), IQN-ILS `couplingReuse 0`.
 solids4foam `a421f063d`, OpenFOAM-v2512, MeluXina (jobs 5410800 ring, 5410835 collapsible), 2026-11-01.

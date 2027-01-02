@@ -14,6 +14,8 @@ OpenFOAM v2512, GCC 11.5, UCD Sonic. The case generator is in `../case/` and `..
 | `pressure_layer.txt`, `interface_pressure.txt` | pressure error in the interface cell row, in the interior and on the interface faces |
 | `alternation.txt` | step-to-step noise with and without the limiter |
 
+`outer_loop/`: tolerance of the fluid outer loop and a single outer corrector (text of Section 5.1.3).
+
 `figure_standard.py results OUT.pdf` draws Figure fig:mms_fsi_convergence. `../study_2026-12/` holds the earlier study without
 the time-derivative correction.
 

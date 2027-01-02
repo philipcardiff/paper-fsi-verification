@@ -2,7 +2,7 @@
 
 Data behind `tab:3dtube`, `fig:3dtube_histories`, the checks listed below them, `tab:refvals_3dtube`
 and the tube entries of Section 6. The comparison with BDF1 is in
-`../3dtube_level3_findings.md` and `../kratos_3dtube/`.
+`bdf1/` and `../kratos_3dtube/`.
 
 solids4foam `5456df797`, OpenFOAM v2512, GCC 11.5 `-O3`, UCD Sonic. St Venant-Kirchhoff wall,
 Robin-Neumann coupling, full interface pressure condition, all-measure coupling test at 1e-6,

@@ -9,6 +9,7 @@ the Poiseuille flow (checked from the first Courant number). The oomph-lib refer
 | `F1.dat` to `F4.dat` | wall-midpoint histories on L1-L4, tolerance 1e-4 (Figure fig:collapsible_mesh, Table tab:refvals_collapsible) |
 | `F1_dt40.dat`, `F1_dt80.dat`, `F1_dt320.dat` | L1 at dt = 1/40, 1/80 and 1/320 s |
 | `F3_all3.dat`, `F3_all5.dat`, `F3_all5tight.dat`, `F3_all6tight.dat` | L3 at tolerances 1e-3, 1e-5, and 1e-5 and 1e-6 with the solid and fluid solvers tightened |
+| `solid_mesh/` | contribution of the solid discretisation and static wall test |
 | `mesh_table.csv`, `time_table.csv`, `tolerance_table.csv` | differences, orders, extrema and iterations; the series used in the paper is `ifd_all4` (`paper`: the either-measure series of `../collapsible_mesh_study/`; no `ifd_` prefix: `inverseDistance` mesh motion) |
 | `iqn_vs_rn.csv` | IQN-ILS against Robin-Neumann, L1-L4, three wall densities. IQN-ILS: solids4foam `0f36ec601`, secants of three steps reused |
 | `viscous_term.csv` | effect of the interface pressure condition, 3 200 cells, dt = 0.025 s. Rows named `stored` include runs that started from a fluid at rest and are not used |

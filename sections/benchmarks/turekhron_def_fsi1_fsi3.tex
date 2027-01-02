@@ -136,6 +136,7 @@ The sequence is therefore not shown to be asymptotic: no Richardson value is giv
 On L1, a coupling tolerance of $10^{-7}$ changes every QoI of Table~\ref{tab:hronturek_gmsh} by at most $0.006\%$, and a halved time step changes the drag amplitude by $0.03\%$ and the others by at most $0.01\%$.
 Neither effect exceeds about a fifth of the corresponding L2-to-L3 change, so these changes are mainly spatial.
 The first coupled step after the release of the flag does not converge with the halved step; this run therefore starts from the L1 solution at $t = 4\,\mathrm{s}$, with the earlier time levels interpolated to the new step, and is compared with a run at the original step from the same state (\texttt{paper-data/hronturek\_l1\_checks/}).
+On L3, whose time step equals this halved step, the first coupled step converged only when the calculation was restarted from $t = 2\,\mathrm{s}$ with the same settings; the whole coupled motion is therefore a single run (\texttt{paper-data/hronturek\_fsi3\_gmsh\_v2/}).
 The flag-tip corners carry stress singularities, to which $u_x$ is sensitive, as in FSI1; its changes are not monotone and do not measure its discretisation error, so $u_x$ is not extrapolated.
 
 Against~\citet{Failer2020} the drag mean agrees to $0.12\%$ and the lift amplitude approaches the reference ($+4.1$, $+2.2$ and $+1.0\%$ on L1--L3), within its provisional GCI ($3.0\%$); its last change, $1.2\%$, exceeds the remaining difference, so this agreement is not evidence of convergence.
